@@ -120,9 +120,9 @@
   }
  },
  "basking_infrared_red": {
-  "date": "2026-11-26",
+  "date": "2026-11-28",
   "query": "赤外線 バスキングランプ 75W 爬虫類",
-  "resultCount": 2,
+  "resultCount": 4,
   "outcome": "KEPT_SEARCH_LEGACY_AMBIGUOUS",
   "reason": "score=3.2",
   "best": {
@@ -228,15 +228,15 @@
   }
  },
  "filter_canister_medium": {
-  "date": "2026-11-25",
+  "date": "2026-11-28",
   "query": "EHEIM クラシック 2213 外部フィルター",
-  "resultCount": 8,
+  "resultCount": 7,
   "outcome": "KEPT_SEARCH_LEGACY_REJECT",
-  "reason": "score=8.8 入数(2),消耗品(ろ材)",
+  "reason": "score=5.9 入数(2),消耗品(パッド),消耗品(ろ材),適合表記(2213)",
   "best": {
-   "itemName": "エーハイム クラシックフィルター 2213 2213320 ろ材付き 45〜75cm水槽用 外部フィルター 50/60Hz共通 1個／2個セット／フローパイプ＆",
-   "price": 15150,
-   "shop": "ミナトワークス"
+   "itemName": "【在庫限り】エーハイム 粗目フィルターパッド 2枚入 2213用 (2616131) 全国送料無料 EHEIM 純正 ろ材 ブルー 青 スポンジ クラシック 外",
+   "price": 1690,
+   "shop": "シンプルデイリーケア 楽天市場店"
   }
  },
  "filter_canister_premium": {
@@ -328,14 +328,14 @@
   "best": null
  },
  "filter_submersible_medium": {
-  "date": "2026-11-07",
+  "date": "2026-11-28",
   "query": "GEX AQUA FILTER e-ROKA PF701",
   "resultCount": 10,
   "outcome": "REFRESHED_STRONG",
   "reason": "maker:GEX,model:e-ROKA,series:aqua",
   "best": {
    "itemName": "ジェックス GEX AQUA FILTER e-ROKA イーロカ PF701 ロングシャワー方式 エアレーション機能 流量調整機能付き水中モーターフィルター幅",
-   "price": 2733,
+   "price": 2625,
    "shop": "セレクトショップ RST"
   }
  },
@@ -360,15 +360,15 @@
   "best": null
  },
  "fixture_exoterra_light_dome_14": {
-  "date": "2026-11-27",
+  "date": "2026-11-28",
   "query": "GEX エキゾテラ ライトドーム 14cm PT2055",
-  "resultCount": 1,
+  "resultCount": 2,
   "outcome": "KEPT_SEARCH_LEGACY_EXACT",
-  "reason": "score=4",
+  "reason": "score=6.2",
   "best": {
-   "itemName": "◇ジェックス ライトドーム14cm PT2055 | 爬虫類ライト 照明 爬虫類 照明器具 エキゾテラ ライトドーム GEX UV灯 白熱球 バスキング ランプ",
-   "price": 3960,
-   "shop": "ペットフォレスト 楽天市場店"
+   "itemName": "【全国送料無料】GEX エキゾテラ ライトドーム 14cm PT2055",
+   "price": 3900,
+   "shop": "レヨンベールアクア楽天市場店"
   }
  },
  "fixture_gex_light_stand": {
@@ -463,7 +463,7 @@
   "reason": "score=4.2",
   "best": {
    "itemName": "GEX EXOTERRA リクガメの栄養バランスフード 400g 毎日の健康食 高繊維質フード よく食べる 高嗜好性 送料無料",
-   "price": 2258,
+   "price": 2261,
    "shop": "SooTune"
   }
  },
@@ -1192,14 +1192,14 @@
   }
  },
  "supplement_probiotics": {
-  "date": "2026-11-18",
+  "date": "2026-11-28",
   "query": "ジェックス カメ元気 プロバイオフード 180g",
   "resultCount": 3,
   "outcome": "KEPT_SEARCH_LEGACY_STRONG",
   "reason": "score=3.6",
   "best": {
    "itemName": "ジェックス カメ元気 プロバイオフード 180g",
-   "price": 3210,
+   "price": 2952,
    "shop": "LINEAR shop"
   }
  },
@@ -1244,15 +1244,15 @@
   }
  },
  "thermometer_analog": {
-  "date": "2026-11-26",
+  "date": "2026-11-28",
   "query": "エキゾテラ アナログ温度計 爬虫類",
   "resultCount": 10,
   "outcome": "KEPT_SEARCH_LEGACY_EXACT",
   "reason": "score=7.7",
   "best": {
-   "itemName": "アナログ温度計 PT2465 ExoTerra（エキゾテラ） 爬虫類 両生類 温度管理 アナログ 両面テープ 温度計 トカゲ カエル ヘビ カメ",
-   "price": 710,
-   "shop": "ペットと園芸のホムセントックリ"
+   "itemName": "エキゾテラ GEX EXOTERRA アナログ温度計 PT2465 簡単設置 爬虫類・両生類の温度管理",
+   "price": 978,
+   "shop": "Homey Shop 楽天市場店"
   }
  },
  "thermometer_aqua": {
