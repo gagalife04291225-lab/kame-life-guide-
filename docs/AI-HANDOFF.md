@@ -146,12 +146,12 @@
 
 | 項目 | 値 |
 |------|-----|
-| 基準 | 種を選ぶ亀診断の修正作業開始時実測 main = **3f6bc64286dc4139dfe7a5ea3402fb160a769546**（2026-11-24）。 楽天定期同期後に実測 main `319f8a1470a2d73c9e57d658d08156e2d4bd0da1` へ積み直し。 |
+| 基準 | 水入れ比較の訂正作業開始時実測 main = **f1fb5148009e30e0edf4370539e461215b963e31**（2026-11-30 JST）。 |
 | サイトファイルの状態 | PR #235 のハッシュ対策は公開済み。法規 PR #240 と全119件用品 PR #241 は merge・Pages・本番確認済み。安全 #244/#242 と商品 #245 もmerge・本番確認済み。診断 #243 は本番確認済み。商品 #239 はmerge・Pages成功・公開本文HTTP200を確認済み。運営 #246 はmerge・公開確認済み。監査修正 #253 は本番確認済み。診断スマホ案内 #254 は本番確認済み。容器表記の横断修正 #255 は main・Pages 反映済み。追補PR #256はマージ・Pages成功済み。対象3ページの修正本文はOwner確認済み。飼育準備チェックの修正は候補で、公開確認前。 |
 | 確認方法 | 利用可能なら `origin/main`、なければ GitHub の `refs/heads/main` を読み取り専用で直接実測する |
-| 最終更新日 | 2026-11-24 JST |
+| 最終更新日 | 2026-11-30 JST |
 | 掲載種数 | **119種**（通常一覧 115 ＋ 参考掲載 4） |
-| 作業ブランチ | `chatgpt-ops-reliability-20261113` |
+| 作業ブランチ | `dot/dish-drinking-water-guide-20261130` |
 | 直近の ASIN 定期点検 | 2026-10-30 開始時 `origin/main` = **bc565b21017c2f73e13e8b7c9ff694f9c17ab5c4**／ブランチ `claude/asin-recheck-20261030` |
 
 ---
@@ -1399,6 +1399,11 @@ canonical path `brand/assets/mina/mina-master.png` の正本は、Owner 決定�
 2217 細目 B00E0GLA04 ／ サブストラットプロ 1L B005G0OUSW ／ メック 1L B075VM8C5P ／ GEX 6090 セット B076MDP7WD ／ GEX 2045 セット B077N2ZDLN ／ Fluval Bio-Foam A239 B00D6DRSK8。
 **NOT_FOUND_AMAZON**: Fluval BIOMAX / Polishing / Carbon A249 / Bio-Foam A228。**CANDIDATE_FOUND_UNVERIFIED**: EHEIM 2217 粗目パッド。
 **BLOCKED_EGRESS（再試行しない）**: eheim.jp / product.gex-fp.co.jp / fluvalaquatics.com / shopping-charm.jp / rva.jp / minatodenki-online.jp / aquatailors.jp / w-monster.com / topcreate.jp / aquahermit.com / sudo.jp。
+
+### GEX ウォーターディッシュ XS〜XL：用途と公表寸法
+
+- GEX 公式 https://product.gex-fp.co.jp/exoterra/?cid=413&id=1000&m=ProductListDetail のシリーズ寸法表で確認。PT2809 / PT2801 / PT2802 / PT2803 / PT2804 は水飲み皿で、表は本体の外寸。内寸・有効水深は未確認のため、個体が全身で入れるサイズは外寸から推奨しない。
+- 水入れ比較の早見表・該当 5 カード・導入・検索説明をこの基準にそろえた。購入リンク・計測はそのまま。公開反映は未確認。
 
 ### シェルター・陸場・水入れの実寸と対象（2026-09-08 確定 / 再測定しない）
 
