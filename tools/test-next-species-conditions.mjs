@@ -7,6 +7,14 @@ const old=data(base('shindan/species.js')),now=data(read('shindan/species.js')),
 const targets=['elongated-tortoise','red-footed-tortoise'];let count=0,changes=0;
 // Reviewed stage clarification only; preserve function sources and every other field.
 export function expectReviewedSpeciesCopy(expected) {
+ if (expected.slug === 'amazon-matamata') {
+  const temp = '通年約26℃（飼育資料の目安）';
+  const tank = '成体が無理なく向きを変えられる幅と奥行き';
+  expected.specs = {...expected.specs, '水温': temp, '水槽サイズ': tank};
+  expected.coreSpecs = {...expected.coreSpecs, temp};
+  expected.extraSpecs = {...expected.extraSpecs, tankSize: tank};
+  expected.links = [{label: 'オリノコマタマタの飼育環境・水温の出典', href: '../species/amazon-matamata.html'}, ...expected.links];
+ }
  if(expected.slug==='asian-black-marsh-turtle') expected.reason=reviewedMarshTurtleOrigin(expected.reason);
  if(expected.slug!=='red-cheeked-mud-turtle') return;
  assert.match(expected.reason,/温和な性格で45cm水槽から飼育可能。/);
