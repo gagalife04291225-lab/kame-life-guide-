@@ -1,0 +1,15 @@
+Ran 190 tests in 26.662s
+OK
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /data\/kid\.js:4 https:\/\/www\.amazon\.co\.jp\/dp\/B0TEST9876/. Input:
+    '- data\\kid.js:4 https://www.amazon.co.jp/dp/B0TEST9876\n' +
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /data\/kid\.js:5 https:\/\/www\.amazon\.co\.jp\/dp\/B00N3MTF8A/. Input:
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /data\/other\.js:4/. Input:
+AssertionError [ERR_ASSERTION]: species article links, JS and structured data stay byte-identical
++   '<script src="../data/products.js?v=4471bf5906ea"></script>',
+-   '<script src="../data/products.js?v=973afb88ae0c"></script>',
+    '<script src="../data/products.js?v=4471bf5906ea"></script>',
+    '<script src="../data/products.js?v=973afb88ae0c"></script>',
+Audited enclosure passages: PASS
+Offline checks: FAIL
+FAILED: node tools/test-asin-audit.mjs
+FAILED: node tools/test-diagnosis-preparation-guard.mjs

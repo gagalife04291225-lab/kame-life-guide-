@@ -1,0 +1,148 @@
+[
+ {
+  "width": 320,
+  "case": "restored",
+  "result": "PASS",
+  "states": [
+   {
+    "screen": "screen-result",
+    "cards": 0,
+    "jump": false,
+    "sale": false,
+    "retry": [],
+    "note": "再表示された結果：飼育の準備は未確認です\n\n共有リンクや再読み込みからは、住まい・留守中の世話・広さ・予算の回答を確認できません。この種は参考情報です。用品を選ぶ前に、チェックリストを確認するか、診断をやり直してください。\n\n迎える前のチェックリストを見る"
+   }
+  ]
+ },
+ {
+  "width": 320,
+  "case": "species",
+  "result": "PASS",
+  "states": [
+   {
+    "screen": "screen-start",
+    "cards": 0,
+    "jump": false,
+    "sale": false,
+    "retry": [
+     "btn-restore-load"
+    ],
+    "note": ""
+   },
+   {
+    "screen": "screen-result",
+    "cards": 0,
+    "jump": false,
+    "sale": false,
+    "retry": [],
+    "note": "再表示された結果：飼育の準備は未確認です\n\n共有リンクや再読み込みからは、住まい・留守中の世話・広さ・予算の回答を確認できません。この種は参考情報です。用品を選ぶ前に、チェックリストを確認するか、診断をやり直してください。\n\n迎える前のチェックリストを見る"
+   }
+  ]
+ },
+ {
+  "width": 320,
+  "case": "products",
+  "result": "PASS",
+  "states": [
+   {
+    "screen": "screen-result",
+    "cards": 0,
+    "jump": false,
+    "sale": false,
+    "retry": [
+     "btn-kit-load"
+    ],
+    "note": ""
+   },
+   {
+    "screen": "screen-result",
+    "cards": 27,
+    "jump": true,
+    "sale": true,
+    "retry": [],
+    "note": ""
+   },
+   {
+    "screen": "screen-start",
+    "cards": 0,
+    "jump": false,
+    "sale": false,
+    "retry": [],
+    "note": ""
+   }
+  ]
+ },
+ {
+  "width": 390,
+  "case": "restored",
+  "result": "PASS",
+  "states": [
+   {
+    "screen": "screen-result",
+    "cards": 0,
+    "jump": false,
+    "sale": false,
+    "retry": [],
+    "note": "再表示された結果：飼育の準備は未確認です\n\n共有リンクや再読み込みからは、住まい・留守中の世話・広さ・予算の回答を確認できません。この種は参考情報です。用品を選ぶ前に、チェックリストを確認するか、診断をやり直してください。\n\n迎える前のチェックリストを見る"
+   }
+  ]
+ },
+ {
+  "width": 390,
+  "case": "species",
+  "result": "PASS",
+  "states": [
+   {
+    "screen": "screen-start",
+    "cards": 0,
+    "jump": false,
+    "sale": false,
+    "retry": [
+     "btn-restore-load"
+    ],
+    "note": ""
+   },
+   {
+    "screen": "screen-result",
+    "cards": 0,
+    "jump": false,
+    "sale": false,
+    "retry": [],
+    "note": "再表示された結果：飼育の準備は未確認です\n\n共有リンクや再読み込みからは、住まい・留守中の世話・広さ・予算の回答を確認できません。この種は参考情報です。用品を選ぶ前に、チェックリストを確認するか、診断をやり直してください。\n\n迎える前のチェックリストを見る"
+   }
+  ]
+ },
+ {
+  "width": 390,
+  "case": "products",
+  "result": "PASS",
+  "states": [
+   {
+    "screen": "screen-result",
+    "cards": 0,
+    "jump": false,
+    "sale": false,
+    "retry": [
+     "btn-kit-load"
+    ],
+    "note": ""
+   },
+   {
+    "screen": "screen-result",
+    "cards": 27,
+    "jump": true,
+    "sale": true,
+    "retry": [],
+    "note": ""
+   },
+   {
+    "screen": "screen-start",
+    "cards": 0,
+    "jump": false,
+    "sale": false,
+    "retry": [],
+    "note": ""
+   }
+  ]
+ }
+]

@@ -1,0 +1,141 @@
+{
+  "base": "f1fb5148009e30e0edf4370539e461215b963e31",
+  "observed": "2026-11-30",
+  "fields": [
+    "file",
+    "audit",
+    "item",
+    "scope",
+    "result",
+    "evidence",
+    "action"
+  ],
+  "rows": [
+    [
+      "species/greek-tortoise.html",
+      "B",
+      "水入れの常設",
+      "本文416・注意418とFAQ495・JSON-LD137。飲水を見ないという観察から水皿を撤去する例外を設けている。餌・温浴と常時アクセスは別条件。",
+      "FAIL",
+      "species/greek-tortoise.html:137,416,418,495 | https://www.rvc.ac.uk/Media/Default/Beaumont%20Sainsbury%20Animal%20Hospital/EXOTICS/Animal%20Care%20Factsheets/Mediterranean%20tortoise%20care%202024%20jh.pdf#page=2",
+      "FAQ・検索向け回答を本文と合わせ、水を常時利用できる案内に修正。"
+    ],
+    [
+      "species/greek-tortoise.html",
+      "C",
+      "乾燥系ガイドと給水",
+      "同じ地中海性リクガメの飼育。乾燥系ガイドは浅い皿を置く。種記事FAQだけが観察状況による撤去を認める。RVC Diet/Water。",
+      "FAIL",
+      "guide-dry.html:425 | species/greek-tortoise.html:495 | https://www.rvc.ac.uk/Media/Default/Beaumont%20Sainsbury%20Animal%20Hospital/EXOTICS/Animal%20Care%20Factsheets/Mediterranean%20tortoise%20care%202024%20jh.pdf#page=2",
+      "給水案内の修正と同時にガイドからFAQまで再検査。"
+    ],
+    [
+      "species/greek-tortoise.html",
+      "B",
+      "UVBの条件",
+      "環境カードでUVB150クラスを適切と断定し、同じ記事後半ではコンパクト型の照度表確認を条件に特定製品を断定しない。製品の不適合そのものは未確定。",
+      "FAIL",
+      "species/greek-tortoise.html:402,404,442,448 | https://product.gex-fp.co.jp/exoterra/?cid=402&id=959&m=ProductListDetail",
+      "機器名だけで適否を断定せず、器具と設置条件をそろえる。"
+    ],
+    [
+      "species/russian-tortoise.html",
+      "B",
+      "UVBの条件",
+      "環境カードでスパイラルUVBデザート等を推奨する一方、後半は照度適合を確認中として特定製品の断定を保留。",
+      "FAIL",
+      "species/russian-tortoise.html:385,387,455,460 | https://product.gex-fp.co.jp/exoterra/?cid=402&id=959&m=ProductListDetail",
+      "環境カードにも条件を明記。"
+    ],
+    [
+      "species/greek-tortoise.html",
+      "C",
+      "食餌・果物",
+      "野草・葉野菜主体、糖の多い果物を基本食にしないという方向をRVC Dietと照合。給餌量・全亜種への比率は今回の判定外。",
+      "PASS",
+      "species/greek-tortoise.html:414,415 | https://www.rvc.ac.uk/Media/Default/Beaumont%20Sainsbury%20Animal%20Hospital/EXOTICS/Animal%20Care%20Factsheets/Mediterranean%20tortoise%20care%202024%20jh.pdf#page=2",
+      "この限定した判断の根拠を保持。"
+    ],
+    [
+      "dish-best10.html",
+      "B",
+      "全身浴と飲水の使い分け",
+      "水皿の選定基準は体が入る広さ。Mカードでは成体の飲水用と区別するが、XLカードで外寸を超える甲長でも全身浴可能と明記。",
+      "FAIL",
+      "dish-best10.html:203,290,321,322 | https://product.gex-fp.co.jp/exoterra/index.php?cid=413&id=996&m=ProductListDetail",
+      "表と各カードで飲水・全身浴の目的、実際に使える内寸を明示。"
+    ],
+    [
+      "dish-best10.html",
+      "C",
+      "ミツユビハコガメ成体",
+      "Sを成体が余裕をもって入れると記載。製品外寸9×7.9cmに対し通常甲長11.3〜15cm。15cm個体は外枠の対角線も超える。",
+      "FAIL",
+      "dish-best10.html:222,274 | species/three-toed-box-turtle.html:224 | https://webapps.fhsu.edu/cnah/kansas/species/terrapene-triunguis | https://product.gex-fp.co.jp/exoterra/index.php?cid=413&id=996&m=ProductListDetail",
+      "成体一律の適合案内を撤回。"
+    ],
+    [
+      "dish-best10.html",
+      "C",
+      "アカアシ・フチゾリ成体",
+      "Lの外寸21.4×17.5cmに対し、トロント動物園のアカアシ成体の通常甲長25〜35cm。フチゾリも地域差があり代表群の平均28.0/30.2cm。全成体への適合を支持しない。",
+      "FAIL",
+      "dish-best10.html:305,306 | species/red-footed-tortoise.html:239 | species/marginated-tortoise.html:394 | https://product.gex-fp.co.jp/exoterra/index.php?cid=413&id=996&m=ProductListDetail | https://www.torontozoo.com/animals/Red-footed%20Tortoise | https://iucn-tftsg.org/cbftt/species-accounts/testudo-marginata-122/",
+      "水皿Lで成体が体を浸せるという一律案内を撤回。"
+    ],
+    [
+      "dish-best10.html",
+      "D",
+      "PT2804・40cm以上の全身浴",
+      "GEXシリーズ寸法は28×23.2×7.1cm。外枠水平対角線約36.4cm。甲長40cmの全身が水皿に収まるとの明示は成立しない。",
+      "FAIL",
+      "dish-best10.html:321,322 | https://product.gex-fp.co.jp/exoterra/index.php?cid=413&id=996&m=ProductListDetail",
+      "XLの全身浴保証を削除し、実際の体格・内寸で案内。"
+    ],
+    [
+      "dish-best10.html",
+      "D",
+      "PT2801・PT2804の製品寸法",
+      "S掲載8×6×3cm／公式9×7.9×3cm。XL掲載27.5×23×6.5cm／公式28×23.2×7.1cm。本体外寸で比較。外寸高さは水深の根拠にならない。",
+      "FAIL",
+      "dish-best10.html:273,321 | https://product.gex-fp.co.jp/exoterra/index.php?cid=413&id=996&m=ProductListDetail",
+      "メーカー外寸に修正し、水深・内寸と区別。"
+    ],
+    [
+      "dish-best10.html",
+      "D",
+      "PT2809・PT2802のモデルと本体寸法",
+      "XSとMの掲載寸法はメーカーのシリーズ表と一致。XS公式JANは4972547026156。販売先バリエーションと使用可能水深は別途確認。",
+      "PASS",
+      "dish-best10.html:252,257,284,289 | https://product.gex-fp.co.jp/exoterra/index.php?cid=413&id=996&m=ProductListDetail",
+      "照合済みのモデル・外寸だけ再利用。"
+    ],
+    [
+      "cage-best10.html",
+      "D",
+      "PT2604の本体寸法",
+      "6030は61.5×46.5×33cmという外寸。GEXの仕様表の型番・本体サイズを確認。",
+      "PASS",
+      "cage-best10.html:502 | https://product.gex-fp.co.jp/exoterra/?cid=395&id=935&m=ProductListDetail",
+      "内寸・全生体への適合は別項目。"
+    ],
+    [
+      "before-keeping.html",
+      "C",
+      "アカミミガメの飼育・売買・放出",
+      "家庭での継続飼育、頒布に当たらない無償譲渡、販売・放出の禁止を種記事と準備チェックで照合。Kidsは店で買えず既飼育個体は飼い続けるという子供向けの範囲で整合。",
+      "PASS",
+      "before-keeping.html:323 | species/red-eared-slider.html:365,464 | kids/chuui.html:127-130 | https://www.env.go.jp/nature/intro/2outline/regulation/jokentsuki.html",
+      "家庭・用途・相手の数という条件を保持。"
+    ],
+    [
+      "dish-best10.html",
+      "C",
+      "皮膚吸収が野生で主な給水経路という説明",
+      "入浴行動の存在と、吸水経路・寄与率は別の主張。対象の陸棲種の主経路を実証する一次資料を確認できていない。",
+      "未確認",
+      "dish-best10.html:202 | https://www.rvc.ac.uk/Media/Default/Beaumont%20Sainsbury%20Animal%20Hospital/EXOTICS/Animal%20Care%20Factsheets/Mediterranean%20tortoise%20care%202024%20jh.pdf#page=2",
+      "飼育推奨から機序を推定せず、該当種の一次研究を照合。"
+    ]
+  ]
+}
