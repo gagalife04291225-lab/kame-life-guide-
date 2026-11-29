@@ -4,6 +4,8 @@ const PATH = '/api/amazon-product-images';
 const key = id => 'jp-primary-v3:' + id;
 const TAG = 'kamelife090e-22';
 const MAX_AGE = 18 * 60 * 60 * 1000;
+const SHARDS = 6;
+const HOUR_MS = 60 * 60 * 1000;
 const asin = x => typeof x === 'string' && /^[A-Z0-9]{10}$/.test(x);
 function matchUrl(raw, test) {
   try {
@@ -124,10 +126,21 @@ function validateBatch(data,keys) {
   if(seen.size!==keys.length)throw Error('official_api_incomplete_batch');
   return photos;
 }
-export async function refresh(env,{fetcher=fetch,clock=Date.now,sleep=wait}={}) {
-  const ids=[...allowed(env)];
-  if(!ids.length||!env.KLG_AMAZON_IMAGES||!env.KLG_CREATORS_CLIENT_ID||!env.KLG_CREATORS_CLIENT_SECRET)
+export async function refresh(env,{fetcher=fetch,clock=Date.now,sleep=wait,scheduledTime}={}) {
+  const approved=[...allowed(env)];
+  if(!approved.length||!env.KLG_AMAZON_IMAGES||!env.KLG_CREATORS_CLIENT_ID||!env.KLG_CREATORS_CLIENT_SECRET)
     throw Error('image_refresh_unconfigured');
+  const mode=env.KLG_IMAGE_REFRESH_MODE;
+  let ids=approved;
+  if(mode==='hourly-shards'){
+    if(!Number.isSafeInteger(scheduledTime)||scheduledTime<0)
+      throw Error('image_refresh_invalid_scheduled_time');
+    const shard=Math.floor(scheduledTime/HOUR_MS)%SHARDS;
+    ids=approved.sort().filter((_,idx)=>idx%SHARDS===shard);
+  }else if((mode!=null&&mode!=='pilot')||approved.length>40){
+    throw Error('image_refresh_invalid_schedule_configuration');
+  }
+  if(!ids.length)return {requested:0,available:0};
   const token=await post(fetcher,'https://api.amazon.co.jp/auth/o2/token',{
     grant_type:'client_credentials',client_id:env.KLG_CREATORS_CLIENT_ID,
     client_secret:env.KLG_CREATORS_CLIENT_SECRET,scope:'creatorsapi::default'
@@ -191,5 +204,9 @@ export async function refresh(env,{fetcher=fetch,clock=Date.now,sleep=wait}={}) 
 }
 export default{
   fetch(req,env){return serve(req,env);},
-  async scheduled(_event,env){console.log('Amazon image refresh',await refresh(env));}
+  async scheduled(event,env){
+    if(env.KLG_IMAGE_REFRESH_MODE==='hourly-shards'&&event.cron!=='17 * * * *')
+      throw Error('image_refresh_invalid_cron');
+    console.log('Amazon image refresh',await refresh(env,{scheduledTime:event.scheduledTime}));
+  }
 };
