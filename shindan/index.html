@@ -483,23 +483,49 @@ body {
   white-space: nowrap;
 }
 
-/* 診断結果の案内。飼う前の注意から読み進められるようにする。 */
+/* 診断結果から、知りたい内容へ直接移動できるようにする。 */
+.result-shortcuts {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 4px 12px;
+  margin: 0 0 16px;
+}
 .result-kit-jump:not([hidden]) {
-  align-self: center;
   display: inline-flex;
   align-items: center;
   min-height: 44px;
-  padding: 4px 8px;
-  margin: 0 0 16px;
+  padding: 4px 12px;
   color: var(--parchment-dark);
   font-size: .9rem;
   text-decoration: underline;
   text-underline-offset: .2em;
 }
+.result-kit-jump--primary {
+  border: 1px solid currentColor;
+  border-radius: 8px;
+  font-weight: 700;
+}
+.result-equipment-entry { margin: 0 0 12px; }
+.result-equipment-entry h2 { color: var(--parchment); font-size: 1.15rem; margin: 0 0 4px; }
+.result-equipment-entry p { color: var(--parchment-dark); font-size: .9rem; margin: 0; }
+.result-equipment-entry a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--parchment-dark);
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
 #important-notice,
+#commerce-lead,
+#result-equipment-list,
 #starter-kit-section { scroll-margin-top: calc(var(--klg-nav-h, 52px) + 12px); }
 .result-kit-jump:focus-visible,
 #important-notice:focus-visible,
+#commerce-lead:focus-visible,
+#result-equipment-list:focus-visible,
 #starter-kit-section:focus-visible { outline: 3px solid var(--accent-light); outline-offset: 3px; }
 #res-cta-top-link-sec[hidden],
 #res-cta-secondary[hidden] { display: none; }
@@ -1291,7 +1317,10 @@ body {
     <div class="badges" id="res-badges" aria-label="難易度・サイズ・規制情報"></div>
     <div class="res-barrier-badges" id="res-barrier-badges" style="display:none"></div>
   </div>
-  <a class="result-kit-jump" id="result-kit-jump" href="#important-notice" hidden>飼う前の注意と、用品・費用を見る</a>
+  <nav class="result-shortcuts" aria-label="診断結果の案内">
+    <a class="result-kit-jump result-kit-jump--primary" id="result-kit-jump" href="#starter-kit-section" hidden>飼育用品・費用を見る</a>
+    <a class="result-kit-jump" href="#important-notice">飼う前の注意を見る</a>
+  </nav>
   <!-- ════════ TRUST CONTENT（まず診断に納得してもらう）════════ -->
   <!-- Phase5-B: 収益要素（Starter Kit / Revenue CTA）を信頼コンテンツの下へ移動。
        「診断に納得 → 必要な用品を紹介」という自然な情報設計に再構成。
@@ -1327,7 +1356,7 @@ body {
 
   <!-- ════════ COMMERCE ZONE（納得したあとに必要な用品を紹介）════════ -->
   <!-- Phase5-B: 「必要になる飼育用品」導入見出し。診断結果への納得のあとに用品導線を置く -->
-  <div class="commerce-lead" id="commerce-lead" hidden>
+  <div class="commerce-lead" id="commerce-lead" tabindex="-1" hidden>
     <div class="commerce-lead-title">必要になる飼育用品</div>
     <p class="commerce-lead-desc">用品を価格帯ごとに比較できます。容器の広さや器具の性能は、飼う種と今の体格に合わせて選びましょう。</p>
   </div>
@@ -1450,7 +1479,7 @@ window.loadSpecies = function () {
 };
 window.loadResultAssets = function () {
   return Promise.all([
-    window.__loadScriptOnce('../data/products.js?v=4471bf5906ea', productDataReady),
+    window.__loadScriptOnce('../data/products.js?v=fd605a388ab1', productDataReady),
     window.__loadScriptOnce('../js/starter-kit.js?v=a2e45cc7db3c', kitEngineReady)
   ]);
 };
@@ -1639,7 +1668,7 @@ function clearResultUrl() {
     var url = new URL(location.href);
     url.searchParams.delete('r');
     url.searchParams.delete('s');
-    if (url.hash === '#important-notice' || url.hash === '#starter-kit-section') url.hash = '';
+    if (['#important-notice', '#starter-kit-section', '#commerce-lead', '#result-equipment-list'].includes(url.hash)) url.hash = '';
     if (url.href !== location.href) history.replaceState(null, '', url.toString());
   } catch(e){}
 }
@@ -2409,6 +2438,40 @@ function renderStarterKitV2(sp) {
     sourcePage:         'shindan',
     affiliateLocation:  'diagnosis_result',
   });
+
+  // 診断結果だけの近道。既存の用品、費用の内訳、注意書き、計測は変更しない。
+  var jump = document.getElementById('result-kit-jump');
+  if (jump && sec.nodeType === 1) {
+    jump.href = '#starter-kit-section';
+    var tabs = sec.querySelector('.sk-tabs');
+    if (tabs && sec.querySelector('.sk-card')) {
+      var entry = document.createElement('div');
+      entry.id = 'result-equipment-list';
+      entry.className = 'result-equipment-entry';
+      entry.tabIndex = -1;
+      var heading = document.createElement('h2');
+      heading.textContent = sp.name + 'の飼育用品';
+      entry.appendChild(heading);
+      var price = sec.querySelector('.sk-cost-value');
+      var scope = sec.querySelector('.sk-cost-sub');
+      if (price && scope && price.textContent.trim() !== '—') {
+        var summary = document.createElement('p');
+        summary.textContent = '標準価格帯の候補合計：' + price.textContent.trim() + '。' + scope.textContent.trim() + '。';
+        entry.appendChild(summary);
+      }
+      var conditions = document.createElement('a');
+      conditions.href = '#commerce-lead';
+      conditions.textContent = '用品選びの注意・費用の内訳';
+      entry.appendChild(conditions);
+      tabs.before(entry);
+      jump.href = '#result-equipment-list';
+      ['res-cta-top-link-sec', 'res-cta-secondary', 'ec-btn-sk'].forEach(function(id) {
+        var link = document.getElementById(id);
+        if (link && link.tagName === 'A' && link.getAttribute('href') === '#starter-kit-section')
+          link.href = '#result-equipment-list';
+      });
+    }
+  }
 
   // Reveal the section (mountStarterKit writes innerHTML but does not show the wrapper)
   sec.style.display = '';

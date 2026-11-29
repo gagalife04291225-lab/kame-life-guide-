@@ -14,7 +14,7 @@ function extract(name) {
 
 const ids = ['result-kit-jump', 'commerce-lead', 'res-cta-top-cost-note', 'res-cta-top-link-sec', 'res-cta-secondary', 'ec-btn-sk'];
 
-test('a native, focusable content jump follows the result badges and lands before kit and commerce', () => {
+test('separate native result jumps lead to notices and a mobile-friendly product list', () => {
   const order = ['smart-badges', 'result-kit-jump', 'why-section', 'important-notice', 'res-legal',
     'commerce-lead', 'species-equipment-conditions', 'starter-kit-section', 'res-cta-top', 'res-cta-block'];
   const indices = order.map(id => {
@@ -23,13 +23,20 @@ test('a native, focusable content jump follows the result badges and lands befor
     return matches[0].index;
   });
   assert.deepEqual(indices, indices.toSorted((a, b) => a - b));
-  assert.match(html, /<a class="result-kit-jump" id="result-kit-jump" href="#important-notice" hidden>飼う前の注意と、用品・費用を見る<\/a>/);
+  assert.match(html, /<a class="result-kit-jump result-kit-jump--primary" id="result-kit-jump" href="#starter-kit-section" hidden>飼育用品・費用を見る<\/a>/);
+  assert.match(html, /<a class="result-kit-jump" href="#important-notice">飼う前の注意を見る<\/a>/);
   assert.match(html, /id="important-notice" tabindex="-1" role="region" aria-labelledby="important-notice-title"/);
   assert.match(html, /id="starter-kit-section" tabindex="-1"/);
-  assert.match(html, /#important-notice,\s*#starter-kit-section\s*\{\s*scroll-margin-top:\s*calc\(var\(--klg-nav-h, 52px\) \+ 12px\)/);
+  assert.match(html, /#important-notice,\s*#commerce-lead,\s*#result-equipment-list,\s*#starter-kit-section\s*\{\s*scroll-margin-top:\s*calc\(var\(--klg-nav-h, 52px\) \+ 12px\)/);
   assert.match(html, /\.result-kit-jump:focus-visible,\s*#important-notice:focus-visible/);
   assert.match(html, /\.result-kit-jump:not\(\[hidden\]\)[\s\S]*?min-height: 44px/);
-  assert.match(html, /<div class="commerce-lead" id="commerce-lead" hidden>/);
+  assert.match(html, /<div class="commerce-lead" id="commerce-lead" tabindex="-1" hidden>/);
+  const renderer = extract('renderStarterKitV2');
+  assert.match(renderer, /entry.id = 'result-equipment-list'/);
+  assert.match(renderer, /entry.tabIndex = -1/);
+  assert.match(renderer, /scope.textContent.trim\(\)/);
+  assert.match(renderer, /conditions.href = '#commerce-lead'/);
+  assert.match(renderer, /tabs.before\(entry\);\s*jump.href = '#result-equipment-list'/);
 });
 
 test('both lower kit link targets persist and wording fits land or aquatic results', () => {
