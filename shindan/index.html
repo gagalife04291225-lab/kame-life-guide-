@@ -1475,7 +1475,7 @@ function productDataReady() {
 function kitEngineReady() { return typeof mountStarterKit === 'function'; }
 function resultAssetsReady() { return productDataReady() && kitEngineReady(); }
 window.loadSpecies = function () {
-  return window.__loadScriptOnce('species.js?v=554322076c8b', speciesDataReady);
+  return window.__loadScriptOnce('species.js?v=bc6f299011e9', speciesDataReady);
 };
 window.loadResultAssets = function () {
   return Promise.all([

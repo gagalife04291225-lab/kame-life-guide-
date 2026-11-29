@@ -51,6 +51,13 @@ class CareFollowup(unittest.TestCase):
         for surface in (note, entry):
             self.assertIn('約26℃', surface)
         self.assertIn('Schrift740.pdf', note)
+        data = (ROOT / 'shindan/species.js').read_text(encoding='utf8')
+        record = next(record for record in data.split("{ name: ") if "slug: 'amazon-matamata'" in record)
+        for field in ("'水温'", "temp"):
+            self.assertRegex(record, re.escape(field) + r": '[^']*約26℃")
+        for field in ("'水槽サイズ'", "tankSize"):
+            self.assertRegex(record, re.escape(field) + r": '[^']*幅と奥行き")
+        self.assertIn("../species/amazon-matamata.html", record)
         growth = re.search(r'10年後のサイズ感.*?</p>', page, re.S).group()
         for surface in (growth, note, entry):
             self.assertNotRegex(surface, r'(?:24|26)[〜～]30℃')
