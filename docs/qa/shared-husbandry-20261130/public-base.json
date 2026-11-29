@@ -1,0 +1,914 @@
+[
+  {
+    "path": "data/species-master.json",
+    "url": "https://kamelifeguide.com/data/species-master.json",
+    "utc": "2026-11-29T22:52:16.338696+00:00",
+    "status": 200,
+    "sha256": "42b0ce2c5e7a86a2a296d63fdb6b5ca2e36029798a9e02c5b1d29fcc4759f975",
+    "match": true
+  },
+  {
+    "path": "shindan/index.html",
+    "url": "https://kamelifeguide.com/shindan/index.html",
+    "utc": "2026-11-29T22:52:16.339692+00:00",
+    "status": 200,
+    "sha256": "5bb8b39c3dce2e84a35e162fa4a6e43be285ca70def78f54c508554f2bafd674",
+    "match": true
+  },
+  {
+    "path": "shindan/routes.js",
+    "url": "https://kamelifeguide.com/shindan/routes.js",
+    "utc": "2026-11-29T22:52:16.339692+00:00",
+    "status": 200,
+    "sha256": "b76ff7a3fb61138d71b14fdcdd479a9e840cd2de07c08f0c5a48282518c11c2d",
+    "match": true
+  },
+  {
+    "path": "shindan/species.js",
+    "url": "https://kamelifeguide.com/shindan/species.js",
+    "utc": "2026-11-29T22:52:16.339692+00:00",
+    "status": 200,
+    "sha256": "bc6f299011e9e7140930c75e846bbc9f545b3a26cc94a912bd9e38579fb6663c",
+    "match": true
+  },
+  {
+    "path": "species/african-helmeted-turtle.html",
+    "url": "https://kamelifeguide.com/species/african-helmeted-turtle.html",
+    "utc": "2026-11-29T22:52:16.886572+00:00",
+    "status": 200,
+    "sha256": "1e633f605876ecb3a7c125b758bf1a0ec71d3b48ddaf1a3d7c6adceb1401cab1",
+    "match": true
+  },
+  {
+    "path": "species/alabama-map-turtle.html",
+    "url": "https://kamelifeguide.com/species/alabama-map-turtle.html",
+    "utc": "2026-11-29T22:52:16.968188+00:00",
+    "status": 200,
+    "sha256": "8ac8475cd6e509f0b8e103e3e2af8f15576b5193be76363d4d70296c3397ceab",
+    "match": true
+  },
+  {
+    "path": "species/albino-chinese-softshell.html",
+    "url": "https://kamelifeguide.com/species/albino-chinese-softshell.html",
+    "utc": "2026-11-29T22:52:16.991187+00:00",
+    "status": 200,
+    "sha256": "c8a03075e9f1331e012dcb28fa859cec320b2d378f5e4e2298d330dc67ae58ef",
+    "match": true
+  },
+  {
+    "path": "species/aldabra-tortoise.html",
+    "url": "https://kamelifeguide.com/species/aldabra-tortoise.html",
+    "utc": "2026-11-29T22:52:16.993188+00:00",
+    "status": 200,
+    "sha256": "bd60bc49693597321ff13337b4735b244f1ea6fed97f32e4b98a6b97b2302633",
+    "match": true
+  },
+  {
+    "path": "species/amazon-matamata.html",
+    "url": "https://kamelifeguide.com/species/amazon-matamata.html",
+    "utc": "2026-11-29T22:52:17.426922+00:00",
+    "status": 200,
+    "sha256": "d4b95a0b0dfac339993d68be6c0a1ef03de2dbc14fd6b8863148b8097c62851b",
+    "match": true
+  },
+  {
+    "path": "species/annulated-wood-turtle.html",
+    "url": "https://kamelifeguide.com/species/annulated-wood-turtle.html",
+    "utc": "2026-11-29T22:52:17.518799+00:00",
+    "status": 200,
+    "sha256": "2f43db8975af60f8ffe201c43b264f230e9be88d86a218e6d06d768472d4ac0f",
+    "match": true
+  },
+  {
+    "path": "species/asian-black-marsh-turtle.html",
+    "url": "https://kamelifeguide.com/species/asian-black-marsh-turtle.html",
+    "utc": "2026-11-29T22:52:17.603800+00:00",
+    "status": 200,
+    "sha256": "a1d0edd6bb617b5aedebc3c5c4a2e54b78fc9caaefc82ad00b1807769fc8fd95",
+    "match": true
+  },
+  {
+    "path": "species/asian-leaf-turtle.html",
+    "url": "https://kamelifeguide.com/species/asian-leaf-turtle.html",
+    "utc": "2026-11-29T22:52:17.606801+00:00",
+    "status": 200,
+    "sha256": "5bd9f223dda6daec756381a6d49e8d2c78bdb4f8282974fb8111b1f89e24621b",
+    "match": true
+  },
+  {
+    "path": "species/bell-hinge-back-tortoise.html",
+    "url": "https://kamelifeguide.com/species/bell-hinge-back-tortoise.html",
+    "utc": "2026-11-29T22:52:17.958875+00:00",
+    "status": 200,
+    "sha256": "7421837fb6477df7029f02f41fbfcf52d2d1fd75838ad045fc3be7dda2c9035c",
+    "match": true
+  },
+  {
+    "path": "species/black-knobbed-map-turtle.html",
+    "url": "https://kamelifeguide.com/species/black-knobbed-map-turtle.html",
+    "utc": "2026-11-29T22:52:18.050753+00:00",
+    "status": 200,
+    "sha256": "d5926edb039f0a4650697f95e46de3ed4ec5fae336fc24d271c2fe882ccc05c1",
+    "match": true
+  },
+  {
+    "path": "species/blandings-turtle.html",
+    "url": "https://kamelifeguide.com/species/blandings-turtle.html",
+    "utc": "2026-11-29T22:52:18.130755+00:00",
+    "status": 200,
+    "sha256": "a18707529b37da20d90c2dd65d1140a9492e18c095e5abc1a33c7a8a367943e8",
+    "match": true
+  },
+  {
+    "path": "species/bowsprit-tortoise.html",
+    "url": "https://kamelifeguide.com/species/bowsprit-tortoise.html",
+    "utc": "2026-11-29T22:52:18.142755+00:00",
+    "status": 200,
+    "sha256": "f983910838a0519032be70ef5ed54a2916c5f872401cf14d6c8b6ff23b3ce988",
+    "match": true
+  },
+  {
+    "path": "species/brown-wood-turtle-manni.html",
+    "url": "https://kamelifeguide.com/species/brown-wood-turtle-manni.html",
+    "utc": "2026-11-29T22:52:18.456471+00:00",
+    "status": 200,
+    "sha256": "211391407e3b898c4871b7be158803bef8c11a33a309a718f8b83de65c8b0b7e",
+    "match": true
+  },
+  {
+    "path": "species/canton-reeves-turtle.html",
+    "url": "https://kamelifeguide.com/species/canton-reeves-turtle.html",
+    "utc": "2026-11-29T22:52:18.567579+00:00",
+    "status": 200,
+    "sha256": "3a849682258d0a98d6b3c496b2d561505ac22c27514017333cb1d473e9603e32",
+    "match": true
+  },
+  {
+    "path": "species/carolina-diamondback-terrapin.html",
+    "url": "https://kamelifeguide.com/species/carolina-diamondback-terrapin.html",
+    "utc": "2026-11-29T22:52:18.653581+00:00",
+    "status": 200,
+    "sha256": "c338d858b01807d3420cb8c62c9cca71c96137fec810f246e2c236d050c7135b",
+    "match": true
+  },
+  {
+    "path": "species/chaco-tortoise.html",
+    "url": "https://kamelifeguide.com/species/chaco-tortoise.html",
+    "utc": "2026-11-29T22:52:18.662581+00:00",
+    "status": 200,
+    "sha256": "951cd29d2dfe87ee14b9b8782ddc316a99235768ac466c779f172cac8e62d8ca",
+    "match": true
+  },
+  {
+    "path": "species/cherry-head-tortoise.html",
+    "url": "https://kamelifeguide.com/species/cherry-head-tortoise.html",
+    "utc": "2026-11-29T22:52:18.972589+00:00",
+    "status": 200,
+    "sha256": "38ec2005996c98735c1148a832c3abc6926786a013062386fcbdaf213ba400da",
+    "match": true
+  },
+  {
+    "path": "species/chinese-box-turtle.html",
+    "url": "https://kamelifeguide.com/species/chinese-box-turtle.html",
+    "utc": "2026-11-29T22:52:19.120757+00:00",
+    "status": 200,
+    "sha256": "af9ed1dcccceb186eda39686f8975a0f614a130303ce9c00f260d6795a16b240",
+    "match": true
+  },
+  {
+    "path": "species/chinese-softshell-turtle.html",
+    "url": "https://kamelifeguide.com/species/chinese-softshell-turtle.html",
+    "utc": "2026-11-29T22:52:19.181759+00:00",
+    "status": 200,
+    "sha256": "13c56db2738e251f50b8d277aa8af61c46b6e424d44ec955ca27e20e4d0420a4",
+    "match": true
+  },
+  {
+    "path": "species/collier-snake-necked-turtle.html",
+    "url": "https://kamelifeguide.com/species/collier-snake-necked-turtle.html",
+    "utc": "2026-11-29T22:52:19.214758+00:00",
+    "status": 200,
+    "sha256": "d8335d6d428feae9ad26913033bbf0d0bff9bf0db3d35c2a1ed797d4874da276",
+    "match": true
+  },
+  {
+    "path": "species/cumberland-slider.html",
+    "url": "https://kamelifeguide.com/species/cumberland-slider.html",
+    "utc": "2026-11-29T22:52:19.506766+00:00",
+    "status": 200,
+    "sha256": "d6c12b5a2a710debb0a11540827b20ae2995931b4563a0f7c78ae7ce26aa093c",
+    "match": true
+  },
+  {
+    "path": "species/desert-box-turtle.html",
+    "url": "https://kamelifeguide.com/species/desert-box-turtle.html",
+    "utc": "2026-11-29T22:52:19.636719+00:00",
+    "status": 200,
+    "sha256": "73c963ff2bd40da0c856fe7c04b4e0dbf55d4ad2d66499c439e8507ae7405d9e",
+    "match": true
+  },
+  {
+    "path": "species/eastern-box-turtle.html",
+    "url": "https://kamelifeguide.com/species/eastern-box-turtle.html",
+    "utc": "2026-11-29T22:52:19.718723+00:00",
+    "status": 200,
+    "sha256": "afb4dc007e42f9475c9575f3df1ccdae656fd6cee3429768f5919c469e520e73",
+    "match": true
+  },
+  {
+    "path": "species/eastern-hermann-tortoise.html",
+    "url": "https://kamelifeguide.com/species/eastern-hermann-tortoise.html",
+    "utc": "2026-11-29T22:52:19.735721+00:00",
+    "status": 200,
+    "sha256": "c250816925020fc59c65e547080044ca3c56a9bb0b2da65341b6c7b5ad9a95a5",
+    "match": true
+  },
+  {
+    "path": "species/eastern-long-necked-turtle.html",
+    "url": "https://kamelifeguide.com/species/eastern-long-necked-turtle.html",
+    "utc": "2026-11-29T22:52:19.990728+00:00",
+    "status": 200,
+    "sha256": "5fe0121c803b2453395bebebd8792233ebbc2de4ac47f72d10d36068058a1877",
+    "match": true
+  },
+  {
+    "path": "species/eastern-mud-turtle.html",
+    "url": "https://kamelifeguide.com/species/eastern-mud-turtle.html",
+    "utc": "2026-11-29T22:52:20.164745+00:00",
+    "status": 200,
+    "sha256": "b6609e1cd11c06586484cef1820a215cf3f81302ebd6f66862f984b9cbe7664e",
+    "match": true
+  },
+  {
+    "path": "species/eastern-painted-turtle.html",
+    "url": "https://kamelifeguide.com/species/eastern-painted-turtle.html",
+    "utc": "2026-11-29T22:52:20.228746+00:00",
+    "status": 200,
+    "sha256": "1409f79ad3025cfeb7e85b86fcf02a129fb333c15d1ce8eae8312b09e5d2d216",
+    "match": true
+  },
+  {
+    "path": "species/elongated-tortoise.html",
+    "url": "https://kamelifeguide.com/species/elongated-tortoise.html",
+    "utc": "2026-11-29T22:52:20.242748+00:00",
+    "status": 200,
+    "sha256": "f164c474fc556ad4761dba139ec88622e020d30ed441181b091d0464ec928479",
+    "match": true
+  },
+  {
+    "path": "species/european-pond-turtle.html",
+    "url": "https://kamelifeguide.com/species/european-pond-turtle.html",
+    "utc": "2026-11-29T22:52:20.522756+00:00",
+    "status": 200,
+    "sha256": "65de9b0b50edd004bc6cf2139099e1a1e39034265151af0168d16f5e321adbb0",
+    "match": true
+  },
+  {
+    "path": "species/false-map-turtle.html",
+    "url": "https://kamelifeguide.com/species/false-map-turtle.html",
+    "utc": "2026-11-29T22:52:20.688755+00:00",
+    "status": 200,
+    "sha256": "dfe108bd4a1f76d8f75182e791d01662696d6117f92c1968882d9e5a4c70ab6d",
+    "match": true
+  },
+  {
+    "path": "species/florida-box-turtle.html",
+    "url": "https://kamelifeguide.com/species/florida-box-turtle.html",
+    "utc": "2026-11-29T22:52:20.760757+00:00",
+    "status": 200,
+    "sha256": "77e5fa1bc28d1485346da4a2d6a0ae9ee4fe6f73ebd3e90fc742f1cf27a6c187",
+    "match": true
+  },
+  {
+    "path": "species/florida-mud-turtle.html",
+    "url": "https://kamelifeguide.com/species/florida-mud-turtle.html",
+    "utc": "2026-11-29T22:52:20.806756+00:00",
+    "status": 200,
+    "sha256": "53b104be9b3a5b51fabc9a301c24f1204f39a4379ed51bcda30c76a4fd4c4d15",
+    "match": true
+  },
+  {
+    "path": "species/florida-red-bellied-turtle.html",
+    "url": "https://kamelifeguide.com/species/florida-red-bellied-turtle.html",
+    "utc": "2026-11-29T22:52:21.055765+00:00",
+    "status": 200,
+    "sha256": "36cdbe343226636ce8458f04806009726259da8f02354932806c14c25af8b3e0",
+    "match": true
+  },
+  {
+    "path": "species/florida-softshell-turtle.html",
+    "url": "https://kamelifeguide.com/species/florida-softshell-turtle.html",
+    "utc": "2026-11-29T22:52:21.225768+00:00",
+    "status": 200,
+    "sha256": "fd7d1168ecfb06a6f852f64800ad71ba026725e38527bdefe3415f73946fd6d3",
+    "match": true
+  },
+  {
+    "path": "species/giant-musk-turtle-mx.html",
+    "url": "https://kamelifeguide.com/species/giant-musk-turtle-mx.html",
+    "utc": "2026-11-29T22:52:21.280771+00:00",
+    "status": 200,
+    "sha256": "c0ae3bcc6b8cc7d2d330aa61e1a9822313ccee3f6edc4728586cac621ad88367",
+    "match": true
+  },
+  {
+    "path": "species/giant-musk-turtle.html",
+    "url": "https://kamelifeguide.com/species/giant-musk-turtle.html",
+    "utc": "2026-11-29T22:52:21.339772+00:00",
+    "status": 200,
+    "sha256": "9377755786243129c069d244a6cde39a49b84eb5af31977508145acea50fea96",
+    "match": true
+  },
+  {
+    "path": "species/golden-greek-tortoise.html",
+    "url": "https://kamelifeguide.com/species/golden-greek-tortoise.html",
+    "utc": "2026-11-29T22:52:21.521776+00:00",
+    "status": 200,
+    "sha256": "5ff98ee8a2820248f70d485e463eb7e8004d5911ef3e355c501cc77e505b1f2d",
+    "match": true
+  },
+  {
+    "path": "species/greek-tortoise.html",
+    "url": "https://kamelifeguide.com/species/greek-tortoise.html",
+    "utc": "2026-11-29T22:52:21.766783+00:00",
+    "status": 200,
+    "sha256": "daad1998f775380336ddc8a6bc5563a13a5cd02d16bee5c4f5529da7184c2955",
+    "match": true
+  },
+  {
+    "path": "species/guerrero-wood-turtle.html",
+    "url": "https://kamelifeguide.com/species/guerrero-wood-turtle.html",
+    "utc": "2026-11-29T22:52:21.802781+00:00",
+    "status": 200,
+    "sha256": "584bf77166403114aeec8b3c9a652e7066eb0bdfd19ac056a6da3e43d96cabe8",
+    "match": true
+  },
+  {
+    "path": "species/gulf-coast-box-turtle.html",
+    "url": "https://kamelifeguide.com/species/gulf-coast-box-turtle.html",
+    "utc": "2026-11-29T22:52:21.873781+00:00",
+    "status": 200,
+    "sha256": "843c96e0bd5f7194f71e7252c0d4e1fc2936a69c27552c61bc75bd5177319354",
+    "match": true
+  },
+  {
+    "path": "species/hermann-tortoise.html",
+    "url": "https://kamelifeguide.com/species/hermann-tortoise.html",
+    "utc": "2026-11-29T22:52:22.025787+00:00",
+    "status": 200,
+    "sha256": "e9deb3423a086aaa0baa03601e3c246c34df0e99382191a8d46b1b10c0272cff",
+    "match": true
+  },
+  {
+    "path": "species/herrera-mud-turtle.html",
+    "url": "https://kamelifeguide.com/species/herrera-mud-turtle.html",
+    "utc": "2026-11-29T22:52:22.296738+00:00",
+    "status": 200,
+    "sha256": "b1bae7b5161da8e42a75803d47ff6e58bb5dd8c72b9d82447780146fac0e9c6a",
+    "match": true
+  },
+  {
+    "path": "species/hilaire-side-necked-turtle.html",
+    "url": "https://kamelifeguide.com/species/hilaire-side-necked-turtle.html",
+    "utc": "2026-11-29T22:52:22.340671+00:00",
+    "status": 200,
+    "sha256": "d4654d79b263bc8b72d0febdf3b6d47336d08a6457f805d8af446807f566268b",
+    "match": true
+  },
+  {
+    "path": "species/hirase-turtle.html",
+    "url": "https://kamelifeguide.com/species/hirase-turtle.html",
+    "utc": "2026-11-29T22:52:22.397672+00:00",
+    "status": 200,
+    "sha256": "9ca3e5bf12753f6c68c08e7fb8f9cfcf419a62e4a6f5af81b377c38b1efcef49",
+    "match": true
+  },
+  {
+    "path": "species/iberian-greek-tortoise.html",
+    "url": "https://kamelifeguide.com/species/iberian-greek-tortoise.html",
+    "utc": "2026-11-29T22:52:22.534674+00:00",
+    "status": 200,
+    "sha256": "7cb1a3a02cadfb2a5b2b2087534a70ba38751320e9570d48c0f6db3f1c0602bf",
+    "match": true
+  },
+  {
+    "path": "species/impressed-tortoise.html",
+    "url": "https://kamelifeguide.com/species/impressed-tortoise.html",
+    "utc": "2026-11-29T22:52:22.871197+00:00",
+    "status": 200,
+    "sha256": "72bfc663f321439592cb282f6d2a7051b4c0931e8148bc1206224172b408ff4d",
+    "match": true
+  },
+  {
+    "path": "species/indochinese-box-turtle.html",
+    "url": "https://kamelifeguide.com/species/indochinese-box-turtle.html",
+    "utc": "2026-11-29T22:52:22.892195+00:00",
+    "status": 200,
+    "sha256": "ee37a5f9e9c13b06d62e0267720005a3396f3d259c3a91334f8a4d431d5b89be",
+    "match": true
+  },
+  {
+    "path": "species/japanese-pond-turtle.html",
+    "url": "https://kamelifeguide.com/species/japanese-pond-turtle.html",
+    "utc": "2026-11-29T22:52:22.932639+00:00",
+    "status": 200,
+    "sha256": "b4eed4a402ee3e30fce4e96c21cbd6281f7dbf1c5667b4b83dbabdc0d652983d",
+    "match": true
+  },
+  {
+    "path": "species/leopard-tortoise.html",
+    "url": "https://kamelifeguide.com/species/leopard-tortoise.html",
+    "utc": "2026-11-29T22:52:23.022644+00:00",
+    "status": 200,
+    "sha256": "8611ec1ce70749ac4be27cdf556676cb94d9851cc884bfe41e437a2279732e99",
+    "match": true
+  },
+  {
+    "path": "species/libyan-greek-tortoise.html",
+    "url": "https://kamelifeguide.com/species/libyan-greek-tortoise.html",
+    "utc": "2026-11-29T22:52:23.417762+00:00",
+    "status": 200,
+    "sha256": "d88b672f74821c49c531096de01a27b3e6841edb95736829eecac407edbaf13c",
+    "match": true
+  },
+  {
+    "path": "species/loggerhead-musk-turtle.html",
+    "url": "https://kamelifeguide.com/species/loggerhead-musk-turtle.html",
+    "utc": "2026-11-29T22:52:23.419763+00:00",
+    "status": 200,
+    "sha256": "75ac413fb2983223e001f20afb4cddf637bf940d1ea97ccc6cb57e203ba81fff",
+    "match": true
+  },
+  {
+    "path": "species/malayan-box-turtle.html",
+    "url": "https://kamelifeguide.com/species/malayan-box-turtle.html",
+    "utc": "2026-11-29T22:52:23.571777+00:00",
+    "status": 200,
+    "sha256": "c7f576ccb22b5ccb37311607c2d9270a9f3428aa92e9eb89ac05a1d214f6a693",
+    "match": true
+  },
+  {
+    "path": "species/mangrove-diamondback-terrapin.html",
+    "url": "https://kamelifeguide.com/species/mangrove-diamondback-terrapin.html",
+    "utc": "2026-11-29T22:52:23.633779+00:00",
+    "status": 200,
+    "sha256": "c38c170f5f4d58bda399e901c2b39c169879be959f4cdd121e4dd46503aa5a02",
+    "match": true
+  },
+  {
+    "path": "species/marginated-tortoise.html",
+    "url": "https://kamelifeguide.com/species/marginated-tortoise.html",
+    "utc": "2026-11-29T22:52:23.928243+00:00",
+    "status": 200,
+    "sha256": "925dc6f30e7c540d68600d1b849e943c75f7fb61d9ac7700626408aa8135864c",
+    "match": true
+  },
+  {
+    "path": "species/matamata.html",
+    "url": "https://kamelifeguide.com/species/matamata.html",
+    "utc": "2026-11-29T22:52:23.947244+00:00",
+    "status": 200,
+    "sha256": "dc871d1e37764f3d1b7034a9cb4b6591cc3c2353769ee3e016b5db83acf6131b",
+    "match": true
+  },
+  {
+    "path": "species/mccords-snake-necked-turtle.html",
+    "url": "https://kamelifeguide.com/species/mccords-snake-necked-turtle.html",
+    "utc": "2026-11-29T22:52:24.141768+00:00",
+    "status": 200,
+    "sha256": "6e6b3a12fe76458d001e22f07f913468e939f0f69468b30521733df9ba600253",
+    "match": true
+  },
+  {
+    "path": "species/mexican-mud-turtle.html",
+    "url": "https://kamelifeguide.com/species/mexican-mud-turtle.html",
+    "utc": "2026-11-29T22:52:24.226771+00:00",
+    "status": 200,
+    "sha256": "0e78ae26a0e6c19fc20e60656d33e2dc45fa6a5b1364b33b557418ccc87344ab",
+    "match": true
+  },
+  {
+    "path": "species/midland-painted-turtle.html",
+    "url": "https://kamelifeguide.com/species/midland-painted-turtle.html",
+    "utc": "2026-11-29T22:52:24.455774+00:00",
+    "status": 200,
+    "sha256": "996fa6eed83115ec2725a892af0200aab43291572950c6a455ca3cf8cc5ead53",
+    "match": true
+  },
+  {
+    "path": "species/mississippi-diamondback-terrapin.html",
+    "url": "https://kamelifeguide.com/species/mississippi-diamondback-terrapin.html",
+    "utc": "2026-11-29T22:52:24.528775+00:00",
+    "status": 200,
+    "sha256": "858f750c17da4eb395f5bb693bc5711f83ab610c846600de3d1fdbb83b2b45cb",
+    "match": true
+  },
+  {
+    "path": "species/mississippi-map-turtle.html",
+    "url": "https://kamelifeguide.com/species/mississippi-map-turtle.html",
+    "utc": "2026-11-29T22:52:24.876820+00:00",
+    "status": 200,
+    "sha256": "dbd87159cfe0783534190c75b61bde5f439c88b1c0b491ea8025c8baa2c6a05e",
+    "match": true
+  },
+  {
+    "path": "species/mississippi-mud-turtle.html",
+    "url": "https://kamelifeguide.com/species/mississippi-mud-turtle.html",
+    "utc": "2026-11-29T22:52:24.913773+00:00",
+    "status": 200,
+    "sha256": "a8fac355e27f5df70bcf401b8833d0688bfc33a9681a2cbe67f04edbf1d1ec24",
+    "match": true
+  },
+  {
+    "path": "species/moroccan-greek-tortoise.html",
+    "url": "https://kamelifeguide.com/species/moroccan-greek-tortoise.html",
+    "utc": "2026-11-29T22:52:25.003778+00:00",
+    "status": 200,
+    "sha256": "93d5daaf739ae952c0559f8f51ccebeedfa84612ae0df216c273b1d4adc808dc",
+    "match": true
+  },
+  {
+    "path": "species/musk-turtle.html",
+    "url": "https://kamelifeguide.com/species/musk-turtle.html",
+    "utc": "2026-11-29T22:52:25.051781+00:00",
+    "status": 200,
+    "sha256": "55ab9142fa48db64e316e7b2d0243e93b4e00d96d95cacfdb10ed0e41d3d8c1b",
+    "match": true
+  },
+  {
+    "path": "species/narrow-bridged-mud-turtle.html",
+    "url": "https://kamelifeguide.com/species/narrow-bridged-mud-turtle.html",
+    "utc": "2026-11-29T22:52:25.379797+00:00",
+    "status": 200,
+    "sha256": "fd802db95b360ddcdcb9bebc5e2323329becbd980e2e4b344ae43dac2109d68c",
+    "match": true
+  },
+  {
+    "path": "species/nicaragua-wood-turtle.html",
+    "url": "https://kamelifeguide.com/species/nicaragua-wood-turtle.html",
+    "utc": "2026-11-29T22:52:25.469734+00:00",
+    "status": 200,
+    "sha256": "fc0d9ec78478efd9e74f59ef8a988c9a06bd9ca888623671c6c28cdc70447606",
+    "match": true
+  },
+  {
+    "path": "species/northern-diamondback-terrapin.html",
+    "url": "https://kamelifeguide.com/species/northern-diamondback-terrapin.html",
+    "utc": "2026-11-29T22:52:25.518734+00:00",
+    "status": 200,
+    "sha256": "63a745392f4c301a848ccc0f88310d3212e988c3aec43a8b3b7e8b3d06ec6553",
+    "match": true
+  },
+  {
+    "path": "species/northern-map-turtle.html",
+    "url": "https://kamelifeguide.com/species/northern-map-turtle.html",
+    "utc": "2026-11-29T22:52:25.830742+00:00",
+    "status": 200,
+    "sha256": "9651fcc2fe2c6753eecf506a677b76d35b58efc0001ccc4905908b456a7aa31f",
+    "match": true
+  },
+  {
+    "path": "species/obsti-hirase-turtle.html",
+    "url": "https://kamelifeguide.com/species/obsti-hirase-turtle.html",
+    "utc": "2026-11-29T22:52:26.215303+00:00",
+    "status": 200,
+    "sha256": "c1ccc3520b1efb7abdb5c23caf87dfccbc53276a15c93981687ae6abab19a809",
+    "match": true
+  },
+  {
+    "path": "species/ornate-box-turtle.html",
+    "url": "https://kamelifeguide.com/species/ornate-box-turtle.html",
+    "utc": "2026-11-29T22:52:26.228304+00:00",
+    "status": 200,
+    "sha256": "39040887e8077c73e0065c6d464df3e8a6be0c59e0d030701c89c32307384e35",
+    "match": true
+  },
+  {
+    "path": "species/ornate-diamondback-terrapin.html",
+    "url": "https://kamelifeguide.com/species/ornate-diamondback-terrapin.html",
+    "utc": "2026-11-29T22:52:26.387547+00:00",
+    "status": 200,
+    "sha256": "720e471353f74a49897fc03a99761f4db941d8d94556a1ae251693a2f68bf80a",
+    "match": true
+  },
+  {
+    "path": "species/ouachita-map-turtle-sp.html",
+    "url": "https://kamelifeguide.com/species/ouachita-map-turtle-sp.html",
+    "utc": "2026-11-29T22:52:26.859350+00:00",
+    "status": 200,
+    "sha256": "e7a0844aed39ac75ff291a486b3c57d999cd34fadb3c8e1315e2f527d8b33891",
+    "match": true
+  },
+  {
+    "path": "species/painted-turtle.html",
+    "url": "https://kamelifeguide.com/species/painted-turtle.html",
+    "utc": "2026-11-29T22:52:26.861351+00:00",
+    "status": 200,
+    "sha256": "11d46e8107d58d1449f930fc98fb26ffa7f5793b9e7d39dfa55cf6a9a411cb2d",
+    "match": true
+  },
+  {
+    "path": "species/painted-wood-turtle.html",
+    "url": "https://kamelifeguide.com/species/painted-wood-turtle.html",
+    "utc": "2026-11-29T22:52:26.886350+00:00",
+    "status": 200,
+    "sha256": "8a76d00d5b90a33cfe5ed355ffc41cca79f2bb62dda26ecaeabe1346e831ebbe",
+    "match": true
+  },
+  {
+    "path": "species/peninsula-cooter.html",
+    "url": "https://kamelifeguide.com/species/peninsula-cooter.html",
+    "utc": "2026-11-29T22:52:27.339412+00:00",
+    "status": 200,
+    "sha256": "c7fe1d3d99a7b25a0db438c3c0d57a583f096a967feb32716bd5eaf9e5bad8af",
+    "match": true
+  },
+  {
+    "path": "species/pig-nosed-turtle.html",
+    "url": "https://kamelifeguide.com/species/pig-nosed-turtle.html",
+    "utc": "2026-11-29T22:52:27.403047+00:00",
+    "status": 200,
+    "sha256": "44610e1fe8df8fb41e149ca84a558c2fe95cc6ed2fce6261bef391049429fce4",
+    "match": true
+  },
+  {
+    "path": "species/pink-bellied-side-necked-turtle.html",
+    "url": "https://kamelifeguide.com/species/pink-bellied-side-necked-turtle.html",
+    "utc": "2026-11-29T22:52:27.446047+00:00",
+    "status": 200,
+    "sha256": "9ad8bef499fbddb5464ea28243a1612776b9a3651e1687fc5c00ba498626b0ff",
+    "match": true
+  },
+  {
+    "path": "species/razorback-musk-turtle.html",
+    "url": "https://kamelifeguide.com/species/razorback-musk-turtle.html",
+    "utc": "2026-11-29T22:52:27.448047+00:00",
+    "status": 200,
+    "sha256": "53ca32cbcb2a6f8ee9cd53f5d7590f189f30a109e2ab24b77ef8446dec50a626",
+    "match": true
+  },
+  {
+    "path": "species/red-cheeked-mud-turtle.html",
+    "url": "https://kamelifeguide.com/species/red-cheeked-mud-turtle.html",
+    "utc": "2026-11-29T22:52:27.861056+00:00",
+    "status": 200,
+    "sha256": "f50c57339b2271b32ce97f1702a696f08e0ad2434264adfd0a56d5d3ce75c2a2",
+    "match": true
+  },
+  {
+    "path": "species/red-eared-slider.html",
+    "url": "https://kamelifeguide.com/species/red-eared-slider.html",
+    "utc": "2026-11-29T22:52:27.930741+00:00",
+    "status": 200,
+    "sha256": "062f10c40e34ca29e3ac63fdefc7e9329a029cb336679f3bab2ca7ccf98895ed",
+    "match": true
+  },
+  {
+    "path": "species/red-footed-tortoise.html",
+    "url": "https://kamelifeguide.com/species/red-footed-tortoise.html",
+    "utc": "2026-11-29T22:52:27.987742+00:00",
+    "status": 200,
+    "sha256": "0303132697860f7e8131c4ad8401b1e8eae77c37997dc3493c3d04f1e6d561ee",
+    "match": true
+  },
+  {
+    "path": "species/reeves-turtle.html",
+    "url": "https://kamelifeguide.com/species/reeves-turtle.html",
+    "utc": "2026-11-29T22:52:28.001744+00:00",
+    "status": 200,
+    "sha256": "522191984f2e820dae283ee6b9e53d5d0523996b010ecdb7ddac28ab999b67ad",
+    "match": true
+  },
+  {
+    "path": "species/ringed-map-turtle.html",
+    "url": "https://kamelifeguide.com/species/ringed-map-turtle.html",
+    "utc": "2026-11-29T22:52:28.495751+00:00",
+    "status": 200,
+    "sha256": "802543ca02a1c4d2a21ae74488efc671ecaac6438df6bffc5fc1d57eec60dd31",
+    "match": true
+  },
+  {
+    "path": "species/rio-grande-cooter.html",
+    "url": "https://kamelifeguide.com/species/rio-grande-cooter.html",
+    "utc": "2026-11-29T22:52:28.515751+00:00",
+    "status": 200,
+    "sha256": "fe6f840e3dabcea28c384f5d092a155748f5baa0179e4980fbae4fc5d8e75a96",
+    "match": true
+  },
+  {
+    "path": "species/river-cooter.html",
+    "url": "https://kamelifeguide.com/species/river-cooter.html",
+    "utc": "2026-11-29T22:52:28.553753+00:00",
+    "status": 200,
+    "sha256": "fbc6ab74ab129764968590253975b36c91753fbdb9a1bda93fa2fe0612d262c2",
+    "match": true
+  },
+  {
+    "path": "species/russian-tortoise.html",
+    "url": "https://kamelifeguide.com/species/russian-tortoise.html",
+    "utc": "2026-11-29T22:52:28.616758+00:00",
+    "status": 200,
+    "sha256": "770863a7ad35052df82cada3a050903ee0184ff3de4cced0892cd78d5f89afa9",
+    "match": true
+  },
+  {
+    "path": "species/scorpion-mud-turtle.html",
+    "url": "https://kamelifeguide.com/species/scorpion-mud-turtle.html",
+    "utc": "2026-11-29T22:52:29.011512+00:00",
+    "status": 200,
+    "sha256": "22e281ab3baf8409e1cfeec2dfe4465d5087ae3e6e26ba218d7c903dd14fd6b9",
+    "match": true
+  },
+  {
+    "path": "species/siebenrocks-snake-necked-turtle.html",
+    "url": "https://kamelifeguide.com/species/siebenrocks-snake-necked-turtle.html",
+    "utc": "2026-11-29T22:52:29.069258+00:00",
+    "status": 200,
+    "sha256": "ae17876e77de54425b32b4157d8d5c1e01e0749478ffb02ce7ffb4954e897693",
+    "match": true
+  },
+  {
+    "path": "species/smooth-softshell-turtle.html",
+    "url": "https://kamelifeguide.com/species/smooth-softshell-turtle.html",
+    "utc": "2026-11-29T22:52:29.077259+00:00",
+    "status": 200,
+    "sha256": "4b0a91ebf0dc3ee2a635d689cb90e4868344cb5fc3d83b990a16382dc88c7cce",
+    "match": true
+  },
+  {
+    "path": "species/sonora-wood-turtle.html",
+    "url": "https://kamelifeguide.com/species/sonora-wood-turtle.html",
+    "utc": "2026-11-29T22:52:29.137258+00:00",
+    "status": 200,
+    "sha256": "ade3da4726f785596aa10627c998bab12508568007ae4711dc4084de5b5a3251",
+    "match": true
+  },
+  {
+    "path": "species/spenglers-leaf-turtle.html",
+    "url": "https://kamelifeguide.com/species/spenglers-leaf-turtle.html",
+    "utc": "2026-11-29T22:52:29.514029+00:00",
+    "status": 200,
+    "sha256": "151bdcb6e759df0ae34f7f1dec5a74e63a5088af6595ef8f129949b8861bd323",
+    "match": true
+  },
+  {
+    "path": "species/spiny-softshell-turtle.html",
+    "url": "https://kamelifeguide.com/species/spiny-softshell-turtle.html",
+    "utc": "2026-11-29T22:52:29.602776+00:00",
+    "status": 200,
+    "sha256": "65efb7aaf1995aabe5b83cb1ae89462cb0cd5a0b703af94e2cee86c571bf42fa",
+    "match": true
+  },
+  {
+    "path": "species/spotted-turtle.html",
+    "url": "https://kamelifeguide.com/species/spotted-turtle.html",
+    "utc": "2026-11-29T22:52:29.608777+00:00",
+    "status": 200,
+    "sha256": "8001141717c47dfb064946e72f0a3a56aeb9e188ba37185b4e6e483e9fcf6ae6",
+    "match": true
+  },
+  {
+    "path": "species/stripe-necked-musk-turtle.html",
+    "url": "https://kamelifeguide.com/species/stripe-necked-musk-turtle.html",
+    "utc": "2026-11-29T22:52:29.653779+00:00",
+    "status": 200,
+    "sha256": "cd88ccebafecbe7a3d4e1f59be3555ba41ab0c0a8118c73adf1ce0a14e317237",
+    "match": true
+  },
+  {
+    "path": "species/striped-mud-turtle.html",
+    "url": "https://kamelifeguide.com/species/striped-mud-turtle.html",
+    "utc": "2026-11-29T22:52:30.040789+00:00",
+    "status": 200,
+    "sha256": "a3936635540742237481f0531a75d2f597151af58042bbc7c71b77ed18b89eff",
+    "match": true
+  },
+  {
+    "path": "species/sulcata-tortoise.html",
+    "url": "https://kamelifeguide.com/species/sulcata-tortoise.html",
+    "utc": "2026-11-29T22:52:30.139285+00:00",
+    "status": 200,
+    "sha256": "ee3b79109c819797ee4988adc5b5e349e1a73c549f92a5d8abe66d9572bd280c",
+    "match": true
+  },
+  {
+    "path": "species/suwannee-cooter.html",
+    "url": "https://kamelifeguide.com/species/suwannee-cooter.html",
+    "utc": "2026-11-29T22:52:30.144283+00:00",
+    "status": 200,
+    "sha256": "2efe739f1788afd6f987401a6074e5b03cbb747619b75cde533bc8ca818ed28e",
+    "match": true
+  },
+  {
+    "path": "species/taiwan-box-turtle.html",
+    "url": "https://kamelifeguide.com/species/taiwan-box-turtle.html",
+    "utc": "2026-11-29T22:52:30.173286+00:00",
+    "status": 200,
+    "sha256": "c25f5d7910a4b234eb1d49d43d39536f0a4355dcef2ce2a59478ab3ea0d74c3e",
+    "match": true
+  },
+  {
+    "path": "species/texas-diamondback-terrapin.html",
+    "url": "https://kamelifeguide.com/species/texas-diamondback-terrapin.html",
+    "utc": "2026-11-29T22:52:30.640674+00:00",
+    "status": 200,
+    "sha256": "91a9089472076dd8d66b5be41a38b8538cbd6a8e4a6d885fce63026a986933db",
+    "match": true
+  },
+  {
+    "path": "species/three-striped-box-turtle.html",
+    "url": "https://kamelifeguide.com/species/three-striped-box-turtle.html",
+    "utc": "2026-11-29T22:52:30.695503+00:00",
+    "status": 200,
+    "sha256": "5150dfd23145a58c3615bfd5a5d1f9e2780d0275bf2dd2c6a6e32affba5f23a7",
+    "match": true
+  },
+  {
+    "path": "species/three-toed-box-turtle.html",
+    "url": "https://kamelifeguide.com/species/three-toed-box-turtle.html",
+    "utc": "2026-11-29T22:52:30.701503+00:00",
+    "status": 200,
+    "sha256": "d2f412a2d9c2cd67a567ed246e7c61fe48a86231a1891be3505e657ac47692f5",
+    "match": true
+  },
+  {
+    "path": "species/tunisian-greek-tortoise.html",
+    "url": "https://kamelifeguide.com/species/tunisian-greek-tortoise.html",
+    "utc": "2026-11-29T22:52:30.709503+00:00",
+    "status": 200,
+    "sha256": "c731a2510ba1d4b8b84ba1287816b83eb7f630b51d062cbe9b17da73d383a0bc",
+    "match": true
+  },
+  {
+    "path": "species/west-african-mud-turtle.html",
+    "url": "https://kamelifeguide.com/species/west-african-mud-turtle.html",
+    "utc": "2026-11-29T22:52:31.167990+00:00",
+    "status": 200,
+    "sha256": "d4f6e13f09c797019e71bb5aafbbd127f3b5a6c4b2c251c4d317e05a95c357bf",
+    "match": true
+  },
+  {
+    "path": "species/western-hermann-tortoise.html",
+    "url": "https://kamelifeguide.com/species/western-hermann-tortoise.html",
+    "utc": "2026-11-29T22:52:31.244954+00:00",
+    "status": 200,
+    "sha256": "21c1fad7d863e0bf84e36d4d4a597611c1a3438c156ca1c33d80be6c64e9423f",
+    "match": true
+  },
+  {
+    "path": "species/western-painted-turtle.html",
+    "url": "https://kamelifeguide.com/species/western-painted-turtle.html",
+    "utc": "2026-11-29T22:52:31.250958+00:00",
+    "status": 200,
+    "sha256": "445689edb4069f6e031ab48dcb686da378aa9cd7528c6d40f9778f19f0f663a8",
+    "match": true
+  },
+  {
+    "path": "species/white-lipped-mud-turtle.html",
+    "url": "https://kamelifeguide.com/species/white-lipped-mud-turtle.html",
+    "utc": "2026-11-29T22:52:31.257954+00:00",
+    "status": 200,
+    "sha256": "8ad4fc3205abcea402a326fc026d23bf46d454d817ca2cad5c0a30928e62ff16",
+    "match": true
+  },
+  {
+    "path": "species/wood-turtle.html",
+    "url": "https://kamelifeguide.com/species/wood-turtle.html",
+    "utc": "2026-11-29T22:52:31.676846+00:00",
+    "status": 200,
+    "sha256": "10196b56e90aa9ea6d002258b0a52f62ed3013e994fbb49f9d36c902530298b6",
+    "match": true
+  },
+  {
+    "path": "species/yaeyama-pond-turtle.html",
+    "url": "https://kamelifeguide.com/species/yaeyama-pond-turtle.html",
+    "utc": "2026-11-29T22:52:31.766878+00:00",
+    "status": 200,
+    "sha256": "9cbfef82baf63c6d3b30ce58869230272a1651ce247faadd2a1c1ab3cf081198",
+    "match": true
+  },
+  {
+    "path": "species/yellow-bellied-slider.html",
+    "url": "https://kamelifeguide.com/species/yellow-bellied-slider.html",
+    "utc": "2026-11-29T22:52:31.782877+00:00",
+    "status": 200,
+    "sha256": "4316b333a639f9ac5af5b2415c9e81d15f7ab5e289743b3d665fb14fbd1083db",
+    "match": true
+  },
+  {
+    "path": "species/yellow-mud-turtle.html",
+    "url": "https://kamelifeguide.com/species/yellow-mud-turtle.html",
+    "utc": "2026-11-29T22:52:31.791879+00:00",
+    "status": 200,
+    "sha256": "086513aff05dbf4356978a10b4804a878a1cf04348674c3397c658493ebe55f3",
+    "match": true
+  },
+  {
+    "path": "species/yellow-pond-turtle.html",
+    "url": "https://kamelifeguide.com/species/yellow-pond-turtle.html",
+    "utc": "2026-11-29T22:52:32.223231+00:00",
+    "status": 200,
+    "sha256": "46861501122a60ac9c553bd17e074047f46d7253cf5230e95375b8cd169f5391",
+    "match": true
+  }
+]

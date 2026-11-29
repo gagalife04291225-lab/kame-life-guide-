@@ -4567,16 +4567,18 @@
           "sources": []
         },
         "enclosure_jp": {
-          "value": "成体メスは120cm級",
+          "value": "成体メスの水槽は長さ150〜200cmが目安",
           "verification": "LIKELY",
           "provenance": "expert_consensus",
           "japan_fit": {
-            "judgment": "adjusted_for_japan",
-            "basis": "",
-            "jp_note": ""
+            "judgment": "same_as_source",
+            "basis": "成体メス向けの水槽長。",
+            "jp_note": "成体メスの水槽は長さ150〜200cmが目安"
           },
-          "last_verified": "2026-08-17",
-          "sources": []
+          "last_verified": "2026-11-30",
+          "sources": [
+            "https://bfn.bsz-bw.de/files/1987/Schrift740.pdf#page=373"
+          ]
         }
       }
     },
@@ -4667,16 +4669,18 @@
           "sources": []
         },
         "enclosure_jp": {
-          "value": "成体メスは120cm級",
+          "value": "成体メスの水槽は長さ150〜200cmが目安",
           "verification": "LIKELY",
           "provenance": "expert_consensus",
           "japan_fit": {
-            "judgment": "adjusted_for_japan",
-            "basis": "",
-            "jp_note": ""
+            "judgment": "same_as_source",
+            "basis": "成体メス向けの水槽長。",
+            "jp_note": "成体メスの水槽は長さ150〜200cmが目安"
           },
-          "last_verified": "2026-08-17",
-          "sources": []
+          "last_verified": "2026-11-30",
+          "sources": [
+            "https://bfn.bsz-bw.de/files/1987/Schrift740.pdf#page=373"
+          ]
         }
       }
     },
@@ -4749,16 +4753,18 @@
       },
       "care": {
         "enclosure_jp": {
-          "value": "成体は120cm級以上＋強力ろ過",
+          "value": "成体メスの水槽は長さ150〜200cmが目安",
           "verification": "LIKELY",
           "provenance": "expert_consensus",
           "japan_fit": {
-            "judgment": "adjusted_for_japan",
-            "basis": "",
-            "jp_note": "特にメスの大型化前提で計画"
+            "judgment": "same_as_source",
+            "basis": "成体メス向けの水槽長。",
+            "jp_note": "成体メスの水槽は長さ150〜200cmが目安"
           },
-          "last_verified": "2026-08-17",
-          "sources": []
+          "last_verified": "2026-11-30",
+          "sources": [
+            "https://bfn.bsz-bw.de/files/1987/Schrift740.pdf#page=373"
+          ]
         },
         "substrate": {
           "value": "細かい砂（潜行習性）",
@@ -9785,15 +9791,18 @@
           "sources": []
         },
         "enclosure_jp": {
-          "value": "成体は120cm級以上（底面積優先）＋強力ろ過",
+          "value": "成体が動き回れる広い底面。体格に合わせて特注も検討",
           "verification": "LIKELY",
           "provenance": "expert_consensus",
           "japan_fit": {
-            "judgment": "adjusted_for_japan",
-            "basis": "甲長45cm級・遊泳より底での待機が主。床面積を優先して国内規格へ換算",
-            "jp_note": "成体は120cm級以上（底面積優先）＋強力ろ過"
+            "judgment": "same_as_source",
+            "basis": "資料は一律の最小寸法を示していない。",
+            "jp_note": "成体が動き回れる広い底面。体格に合わせて特注も検討"
           },
-          "last_verified": "2026-09-12"
+          "last_verified": "2026-11-30",
+          "sources": [
+            "https://bfn.bsz-bw.de/files/1987/Schrift740.pdf#page=161"
+          ]
         }
       }
     },
@@ -9895,15 +9904,18 @@
           "sources": []
         },
         "enclosure_jp": {
-          "value": "成体は120cm級以上（底面積優先）＋強力ろ過",
+          "value": "成体が動き回れる広い底面。体格に合わせて特注も検討",
           "verification": "LIKELY",
           "provenance": "expert_consensus",
           "japan_fit": {
-            "judgment": "adjusted_for_japan",
-            "basis": "甲長45〜50cm級。床面積を優先して国内規格へ換算",
-            "jp_note": "成体は120cm級以上（底面積優先）＋強力ろ過"
+            "judgment": "same_as_source",
+            "basis": "資料は一律の最小寸法を示していない。",
+            "jp_note": "成体が動き回れる広い底面。体格に合わせて特注も検討"
           },
-          "last_verified": "2026-09-12"
+          "last_verified": "2026-11-30",
+          "sources": [
+            "https://bfn.bsz-bw.de/files/1987/Schrift740.pdf#page=161"
+          ]
         }
       }
     },
@@ -10097,15 +10109,18 @@
           "sources": []
         },
         "enclosure_jp": {
-          "value": "成体は90〜120cm（首の長さ込み）",
+          "value": "室内の成体は約120cmが目安。甲長に合わせて水域と陸場を確保",
           "verification": "LIKELY",
           "provenance": "expert_consensus",
           "japan_fit": {
-            "judgment": "adjusted_for_japan",
-            "basis": "最大甲長30cm。首が甲長の約6割あり、実際の遊泳長は甲長を大きく上回るため大きめに換算【算出経緯】ここに残す数値は既存の国内目安を作った当時の計算。今回の記録最大値から安全な最小寸法を確定したものではない。",
-            "jp_note": "成体は90〜120cm（首の長さ込み）"
+            "judgment": "same_as_source",
+            "basis": "NSW州教育省が示す成体の室内水槽の目安4フィート。最大の個体の甲長を使い水域の広さも確認する。",
+            "jp_note": "室内の成体は約120cmが目安。甲長に合わせて水域と陸場を確保"
           },
-          "last_verified": "2026-09-12"
+          "last_verified": "2026-11-30",
+          "sources": [
+            "https://education.nsw.gov.au/teaching-and-learning/animals-in-schools/animals-in-schools-species/australian-native-animals/eastern-snake-necked-turtle/eastern-snake-necked-turtle-enclosure"
+          ]
         }
       }
     },
