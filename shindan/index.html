@@ -1401,7 +1401,7 @@ body {
   <div class="footer-note">
     ※ 本診断はカメライフガイドが独自に作成したものです。<br>
     購入前に必ず最新の法規制・入手可能状況をご確認ください。<br>
-    CITES II種はCBインボイス付き国内個体のみ購入を推奨します。<br><br>
+    迎える前に、どこで繁殖した個体か、輸入個体ならどのような経路で来たのかを販売店に尋ねてください。<br><br>
     <a href="https://note.com/proper_bison2362" target="_blank" rel="noopener noreferrer" style="color:var(--accent-light);text-decoration:underline;">カメライフガイド on note</a>
     &nbsp;｜&nbsp;
     <a href="../index.html" style="color:var(--accent-light);text-decoration:underline;">← サイトトップへ戻る</a>
@@ -1475,7 +1475,7 @@ function productDataReady() {
 function kitEngineReady() { return typeof mountStarterKit === 'function'; }
 function resultAssetsReady() { return productDataReady() && kitEngineReady(); }
 window.loadSpecies = function () {
-  return window.__loadScriptOnce('species.js?v=a33ebe666800', speciesDataReady);
+  return window.__loadScriptOnce('species.js?v=554322076c8b', speciesDataReady);
 };
 window.loadResultAssets = function () {
   return Promise.all([
@@ -1887,7 +1887,7 @@ function buildCautionPoints(sp, sc, routeId) {
   } else if (points.length < 2 && sp.legalNote) {
     points.push(sp.legalNote);
   } else if (points.length < 2 && sp.cites) {
-    points.push('CITES対象種のため、CB個体（国内繁殖）であることを購入前に確認してください。');
+    points.push('販売店に個体の由来を尋ね、その種の取引に必要な手続きを確認してください。');
   }
 
   if (points.length === 0) {
@@ -4143,7 +4143,7 @@ function showResult(sp, pct, runners, restored) {
   } else if (sp.legal === 'cites_ii' || sp.legal === 'cites_ii_cb_only') {
     legalBox.style.display = '';
     legalBox.className = 'legal-box';
-    legalBox.textContent = '⚠️ この種はCITES IIです。国内で合法的に流通しているCB個体（国内繁殖個体）には取引証明書が発行されます。購入時は書類の有無を必ず確認してください。';
+    legalBox.textContent = 'この種はワシントン条約附属書IIに掲載されています。国境を越える取引には手続きが必要です。日本国内で迎えるときは、その種に国内の取引規制があるかを確かめ、繁殖地や輸入の経緯を販売店に尋ねてください。';
   } else if (sp.legal === 'conditional_invasive') {
     legalBox.style.display = '';
     legalBox.className = 'legal-box';
