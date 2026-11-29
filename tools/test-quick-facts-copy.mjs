@@ -1,3 +1,4 @@
+import { reviewedMarshTurtleOrigin } from './reviewed-marsh-turtle-origin.mjs';
 import { applyCommittedRakutenSync, RAKUTEN_FEED_KEYS, reviewedShrimpText } from './commerce-identity-baseline.mjs';
 import { fileURLToPath } from 'node:url';
 import fs from 'node:fs';
@@ -34,7 +35,7 @@ const historicalProducts = old('data/products.js'), currentProducts = read('data
 assert.equal(withoutFeed(currentProducts), withoutFeed(reviewedShrimpText(historicalProducts)), 'product data outside Rakuten feed fields unchanged');
 applyCommittedRakutenSync(productObjects(historicalProducts), productObjects(currentProducts), fileURLToPath(root));
 assert.equal(read('js/starter-kit.js'),old('js/starter-kit.js'),'kit engine unchanged');
-const priorSpecies = old('shindan/species.js');
+const priorSpecies = reviewedMarshTurtleOrigin(old('shindan/species.js'));
 const redCheekStart = priorSpecies.indexOf("{ name: 'ホオアカドロガメ'");
 const redCheekEnd = priorSpecies.indexOf('\n  },', redCheekStart);
 assert.ok(redCheekStart >= 0 && redCheekEnd > redCheekStart);
@@ -42,7 +43,7 @@ const redCheek = priorSpecies.slice(redCheekStart, redCheekEnd)
  .replace('温和な性格で45cm水槽から飼育可能。','水槽は開始時60cm級、成体90cm級が当サイトの目安です。体の小さな子亀は、甲長に合った小さめの容器から始めることもできます。')
  .replaceAll("'45cm〜'","'開始時60cm級・成体90cm級（当サイトの目安）'");
 assert.equal(read('shindan/species.js'),priorSpecies.slice(0,redCheekStart)+redCheek+priorSpecies.slice(redCheekEnd),
- 'only the approved red-cheeked enclosure copy differs');
+ 'only reviewed enclosure and origin copy differs');
 // The maintenance wording cannot prescribe a frequency or say an external filter replaces water changes;
 // every other question, choice and numerical score stays byte-for-byte stable.
 const reviewedRoutes = old('shindan/routes.js')
