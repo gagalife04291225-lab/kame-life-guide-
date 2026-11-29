@@ -1,0 +1,77 @@
+name: One-time Tetra image API check
+on:
+  push:
+    branches: ['dot/tetra-image-pilot-20261129']
+    paths: ['.github/workflows/tetra-image-pilot.yml']
+permissions: {}
+jobs:
+  probe:
+    if: github.repository == 'gagalife04291225-lab/kame-life-guide-' && github.event.repository.private == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Fetch and verify the reviewed public Worker source
+        shell: bash
+        working-directory: ${{ runner.temp }}
+        run: |
+          mkdir -p workers/amazon-product-images/src
+          curl --fail --silent --show-error --max-time 25 https://raw.githubusercontent.com/gagalife04291225-lab/kame-life-guide-/0995e3a5e935127275ed94f932604283bb41b677/workers/amazon-product-images/src/index.mjs --output workers/amazon-product-images/src/index.mjs
+          echo '7b2d3ec18b7d7cf7e108ee4f806d031d6fe5efccb9740ef8fc67db44e4d93eba  workers/amazon-product-images/src/index.mjs' | sha256sum --check --status
+      - name: Verify one result using the existing Amazon secrets
+        shell: bash
+        working-directory: ${{ runner.temp }}
+        env:
+          AMAZON_CREATORS_CREDENTIAL_ID: ${{ secrets.AMAZON_CREATORS_CREDENTIAL_ID }}
+          AMAZON_CREATORS_CREDENTIAL_SECRET: ${{ secrets.AMAZON_CREATORS_CREDENTIAL_SECRET }}
+          AMAZON_CREATORS_CREDENTIAL_VERSION: ${{ secrets.AMAZON_CREATORS_CREDENTIAL_VERSION }}
+        run: |
+          node --input-type=module <<'TETRA_PROBE'
+          import assert from 'node:assert/strict';
+          import { refresh, serve } from './workers/amazon-product-images/src/index.mjs';
+          
+          const ASIN='B000NGQZU0';
+          const tokenEndpoint='https://api.amazon.co.jp/auth/o2/token';
+          const itemEndpoint='https://creatorsapi.amazon/catalog/v1/getItems';
+          const test=process.argv.includes('--simulate');
+          const clock=()=>Date.now();
+          const records=new Map();
+          const id=test?'simulation-id':process.env.AMAZON_CREATORS_CREDENTIAL_ID;
+          const secret=test?'simulation-secret':process.env.AMAZON_CREATORS_CREDENTIAL_SECRET;
+          const version=test?'3.3':process.env.AMAZON_CREATORS_CREDENTIAL_VERSION;
+          const env={
+            KLG_APPROVED_ASINS:ASIN,KLG_CREATORS_CLIENT_ID:id,KLG_CREATORS_CLIENT_SECRET:secret,
+            KLG_AMAZON_IMAGES:{
+              put:async(k,v,o)=>records.set(k,{v,expiry:o.expiration*1000}),
+              get:async(keys)=>new Map(keys.filter(k=>records.has(k)).map(k=>[k,JSON.parse(records.get(k).v)])),
+              delete:async(k)=>records.delete(k)
+            }
+          };
+          async function guardedFetch(input,init){
+            assert.ok(input===tokenEndpoint||input===itemEndpoint);
+            if(test){
+              if(input===tokenEndpoint)return Response.json({access_token:'mock-token'});
+              return Response.json({itemsResult:{items:[{asin:ASIN,detailPageUrl:'https://www.amazon.co.jp/dp/'+ASIN+'?tag=kamelife090e-22',images:{primary:{large:{url:'https://m.media-amazon.com/images/I/mock-fixture.jpg'}}}}]}});
+            }
+            return fetch(input,{...init,redirect:'error',signal:AbortSignal.timeout(12000)});
+          }
+          try{
+            if(!id||!secret||version!=='3.3')throw new Error('missing_or_wrong_version');
+            const result=await refresh(env,{fetcher:guardedFetch,clock});
+            assert.equal(result.requested,1);
+            assert.equal(result.available,1);
+            const request=()=>new Request('https://kamelifeguide.com/api/amazon-product-images?items='+ASIN);
+            const response=await serve(request(),env);
+            assert.match(response.headers.get('cache-control')??'',/no-store/);
+            assert.equal((await response.json()).photos[ASIN].asin,ASIN);
+            const [{expiry}]=records.values();
+            const expired=await serve(request(),env,expiry+999);
+            assert.deepEqual((await expired.json()).photos,{});
+            const verdict=test?'SIMULATION_PASS':'OFFICIAL_API_PASS';
+            console.log(verdict+' items=1 sameASIN=true noStore=true expiry=true');
+          }catch(e){
+            const name=String(e?.message??'');
+            const safe=/^(missing_or_wrong_version|official_api_http_[1-5][0-9]{2})$/.test(name)?name:'failed';
+            console.error('PILOT_CHECK_'+safe);
+            process.exitCode=1;
+          }
+          TETRA_PROBE
