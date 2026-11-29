@@ -2798,14 +2798,14 @@ const PRODUCTS = {
 
   food_dried_shrimp: {
     id: 'food_dried_shrimp',
-    name: 'キョーリン カメのごほうび 乾燥川エビ 12g×3個',
+    name: 'キョーリン カメのごほうび 乾燥川エビ',
     category: 'food',
     tier: 'budget',
     priceRange: '¥300–800',
     affiliateUrl: 'https://www.amazon.co.jp/dp/B0CKBKF2ZH?tag=kamelife090e-22',
     asin: 'B0CKBKF2ZH',
     image: '/assets/products/placeholder.webp',
-    why: 'たんぱく質補給のおやつ。水棲・半水棲ガメが好んで食べる',
+    why: '水棲ガメのおやつに。楽天の掲載品は12g入り1袋です。Amazonでは注文前にセット数を確認してください。',
     rating: 4.1,
     badge: 'Budget Pick',
     recommendedFor: ['semi_aquatic_small', 'beginner'],
