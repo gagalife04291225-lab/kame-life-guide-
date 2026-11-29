@@ -1,0 +1,27 @@
+[
+  {
+    "revision": "before",
+    "sha": "209b93c8cca498a3186ba9b5536db40754a85ff9",
+    "equivalentRelease": "7a63f0830502054e417d34a867e26c7611fd1557",
+    "failures": [
+      "test_source_and_conditions_appear_in_all_three_surfaces (care.SharedCare.test_source_and_conditions_appear_in_all_three_surfaces)"
+    ],
+    "errors": [
+      "test_source_and_conditions_appear_in_all_three_surfaces (care.SharedCare.test_source_and_conditions_appear_in_all_three_surfaces) (slug='spiny-softshell-turtle')",
+      "test_source_and_conditions_appear_in_all_three_surfaces (care.SharedCare.test_source_and_conditions_appear_in_all_three_surfaces) (slug='smooth-softshell-turtle')",
+      "test_source_and_conditions_appear_in_all_three_surfaces (care.SharedCare.test_source_and_conditions_appear_in_all_three_surfaces) (slug='florida-softshell-turtle')",
+      "test_source_and_conditions_appear_in_all_three_surfaces (care.SharedCare.test_source_and_conditions_appear_in_all_three_surfaces) (slug='matamata')",
+      "test_source_and_conditions_appear_in_all_three_surfaces (care.SharedCare.test_source_and_conditions_appear_in_all_three_surfaces) (slug='amazon-matamata')",
+      "test_source_and_conditions_appear_in_all_three_surfaces (care.SharedCare.test_source_and_conditions_appear_in_all_three_surfaces) (slug='eastern-long-necked-turtle')"
+    ],
+    "passed": false
+  },
+  {
+    "revision": "after",
+    "sha": "827c07a8b54737c8e09923202578560fc7b7d131",
+    "equivalentRelease": "ca02897bb67ec0883261da6818bff0131271ffcd",
+    "failures": [],
+    "errors": [],
+    "passed": true
+  }
+]

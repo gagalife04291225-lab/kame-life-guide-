@@ -1,0 +1,245 @@
+[
+  {
+    "url": "https://kamelifeguide.com/annainin/index.html",
+    "status": 200,
+    "match": true,
+    "sha256": "2e9e2cc1ec8d9570a5d2e9caaef2bfebabe3ab5bde84cb952c16e91f8e5e91ce",
+    "expected": "2e9e2cc1ec8d9570a5d2e9caaef2bfebabe3ab5bde84cb952c16e91f8e5e91ce",
+    "utc": "2026-11-29T23:06:50.983350+00:00",
+    "commit": "ca02897bb67ec0883261da6818bff0131271ffcd"
+  },
+  {
+    "url": "https://kamelifeguide.com/data/species-master.json",
+    "status": 200,
+    "match": true,
+    "sha256": "1b398a997fe105b1cc25b0bd88f5eca8a835bdf3da8c78dbe51af7df7e85ba7d",
+    "expected": "1b398a997fe105b1cc25b0bd88f5eca8a835bdf3da8c78dbe51af7df7e85ba7d",
+    "utc": "2026-11-29T23:06:51.038350+00:00",
+    "commit": "ca02897bb67ec0883261da6818bff0131271ffcd"
+  },
+  {
+    "url": "https://kamelifeguide.com/guide-softshell.html",
+    "status": 200,
+    "match": true,
+    "sha256": "d96d35978859034e8a266187a55ddf5d6288c46c0c5b4e04a1d7273fb3d8fe2d",
+    "expected": "d96d35978859034e8a266187a55ddf5d6288c46c0c5b4e04a1d7273fb3d8fe2d",
+    "utc": "2026-11-29T23:06:50.991348+00:00",
+    "commit": "ca02897bb67ec0883261da6818bff0131271ffcd"
+  },
+  {
+    "url": "https://kamelifeguide.com/shindan/index.html",
+    "status": 200,
+    "match": true,
+    "sha256": "e09fb37147881349a56d0bea7d44fdaa47d8d6cf8b03889f15a2ce8a4f47cbd9",
+    "expected": "e09fb37147881349a56d0bea7d44fdaa47d8d6cf8b03889f15a2ce8a4f47cbd9",
+    "utc": "2026-11-29T23:06:51.134352+00:00",
+    "commit": "ca02897bb67ec0883261da6818bff0131271ffcd"
+  },
+  {
+    "url": "https://kamelifeguide.com/shindan/species.js",
+    "status": 200,
+    "match": true,
+    "sha256": "333bf8145365ff2cda7b552478ddfdf9b73eec2ce0850dc56398ba541b8bac57",
+    "expected": "333bf8145365ff2cda7b552478ddfdf9b73eec2ce0850dc56398ba541b8bac57",
+    "utc": "2026-11-29T23:06:51.666363+00:00",
+    "commit": "ca02897bb67ec0883261da6818bff0131271ffcd"
+  },
+  {
+    "url": "https://kamelifeguide.com/species-list.html",
+    "status": 200,
+    "match": true,
+    "sha256": "31f4dbb7edd26a3d8dcf555c53c874dfe9379799dbb60c4db8e5d8b2ac405cbb",
+    "expected": "31f4dbb7edd26a3d8dcf555c53c874dfe9379799dbb60c4db8e5d8b2ac405cbb",
+    "utc": "2026-11-29T23:06:51.722365+00:00",
+    "commit": "ca02897bb67ec0883261da6818bff0131271ffcd"
+  },
+  {
+    "url": "https://kamelifeguide.com/species/african-helmeted-turtle.html",
+    "status": 200,
+    "match": true,
+    "sha256": "68c8135e56462f41b1b2b29d9074dbb49a77b893869de4a6ba8342e671216772",
+    "expected": "68c8135e56462f41b1b2b29d9074dbb49a77b893869de4a6ba8342e671216772",
+    "utc": "2026-11-29T23:06:51.760366+00:00",
+    "commit": "ca02897bb67ec0883261da6818bff0131271ffcd"
+  },
+  {
+    "url": "https://kamelifeguide.com/species/albino-chinese-softshell.html",
+    "status": 200,
+    "match": true,
+    "sha256": "6712544ba937e8079bfda2bd743e13488978be3aa326d156065e8633c66b871b",
+    "expected": "6712544ba937e8079bfda2bd743e13488978be3aa326d156065e8633c66b871b",
+    "utc": "2026-11-29T23:06:51.852368+00:00",
+    "commit": "ca02897bb67ec0883261da6818bff0131271ffcd"
+  },
+  {
+    "url": "https://kamelifeguide.com/species/amazon-matamata.html",
+    "status": 200,
+    "match": true,
+    "sha256": "0ceebdd86e4b467df4a81db5ebd18d9d539c487292f6dce2de6bbe1cc04795b2",
+    "expected": "0ceebdd86e4b467df4a81db5ebd18d9d539c487292f6dce2de6bbe1cc04795b2",
+    "utc": "2026-11-29T23:06:52.532384+00:00",
+    "commit": "ca02897bb67ec0883261da6818bff0131271ffcd"
+  },
+  {
+    "url": "https://kamelifeguide.com/species/carolina-diamondback-terrapin.html",
+    "status": 200,
+    "match": true,
+    "sha256": "e47c2add2bc0827e5cbed1076dbac395466059a9ab0a380ee9c5bdee34df92b1",
+    "expected": "e47c2add2bc0827e5cbed1076dbac395466059a9ab0a380ee9c5bdee34df92b1",
+    "utc": "2026-11-29T23:06:52.578383+00:00",
+    "commit": "ca02897bb67ec0883261da6818bff0131271ffcd"
+  },
+  {
+    "url": "https://kamelifeguide.com/species/chinese-softshell-turtle.html",
+    "status": 200,
+    "match": true,
+    "sha256": "871a74622f53357b1c5efb06a5089461336aa976a651472d6e913421db1b87b2",
+    "expected": "871a74622f53357b1c5efb06a5089461336aa976a651472d6e913421db1b87b2",
+    "utc": "2026-11-29T23:06:52.603384+00:00",
+    "commit": "ca02897bb67ec0883261da6818bff0131271ffcd"
+  },
+  {
+    "url": "https://kamelifeguide.com/species/collier-snake-necked-turtle.html",
+    "status": 200,
+    "match": true,
+    "sha256": "c77f80a773457598b77d44e09a694e0cfef322c1bba626714c6f631130e304e5",
+    "expected": "c77f80a773457598b77d44e09a694e0cfef322c1bba626714c6f631130e304e5",
+    "utc": "2026-11-29T23:06:52.766389+00:00",
+    "commit": "ca02897bb67ec0883261da6818bff0131271ffcd"
+  },
+  {
+    "url": "https://kamelifeguide.com/species/eastern-long-necked-turtle.html",
+    "status": 200,
+    "match": true,
+    "sha256": "c49ec62cfdf52f40d3543437f6947e809d475a204f941369ee62882e547a4981",
+    "expected": "c49ec62cfdf52f40d3543437f6947e809d475a204f941369ee62882e547a4981",
+    "utc": "2026-11-29T23:06:53.384433+00:00",
+    "commit": "ca02897bb67ec0883261da6818bff0131271ffcd"
+  },
+  {
+    "url": "https://kamelifeguide.com/species/florida-softshell-turtle.html",
+    "status": 200,
+    "match": true,
+    "sha256": "e7f8090971f8941f599075620695205477cf4e4f721dff841f1565fb1dfd268e",
+    "expected": "e7f8090971f8941f599075620695205477cf4e4f721dff841f1565fb1dfd268e",
+    "utc": "2026-11-29T23:06:53.460435+00:00",
+    "commit": "ca02897bb67ec0883261da6818bff0131271ffcd"
+  },
+  {
+    "url": "https://kamelifeguide.com/species/giant-musk-turtle-mx.html",
+    "status": 200,
+    "match": true,
+    "sha256": "7b516cac574b4861d8eb36d677f49f970da8922d0333a523dfa8853d38fd772c",
+    "expected": "7b516cac574b4861d8eb36d677f49f970da8922d0333a523dfa8853d38fd772c",
+    "utc": "2026-11-29T23:06:53.476435+00:00",
+    "commit": "ca02897bb67ec0883261da6818bff0131271ffcd"
+  },
+  {
+    "url": "https://kamelifeguide.com/species/giant-musk-turtle.html",
+    "status": 200,
+    "match": true,
+    "sha256": "63fa666e85bd5eccf91989ae286f92e2ebb458c2dfc523ee4c5b65a52c1f3a20",
+    "expected": "63fa666e85bd5eccf91989ae286f92e2ebb458c2dfc523ee4c5b65a52c1f3a20",
+    "utc": "2026-11-29T23:06:53.878445+00:00",
+    "commit": "ca02897bb67ec0883261da6818bff0131271ffcd"
+  },
+  {
+    "url": "https://kamelifeguide.com/species/herrera-mud-turtle.html",
+    "status": 200,
+    "match": true,
+    "sha256": "a1559ac1ce39d6131a1c0d3ba8bbbf58890d3ebc26f0142a59f87747cf5f2aa3",
+    "expected": "a1559ac1ce39d6131a1c0d3ba8bbbf58890d3ebc26f0142a59f87747cf5f2aa3",
+    "utc": "2026-11-29T23:06:54.246452+00:00",
+    "commit": "ca02897bb67ec0883261da6818bff0131271ffcd"
+  },
+  {
+    "url": "https://kamelifeguide.com/species/hilaire-side-necked-turtle.html",
+    "status": 200,
+    "match": true,
+    "sha256": "f1b55776a1bc6df7159455ee543018ab2764d34f49d90eeef975d29f7a3d4167",
+    "expected": "f1b55776a1bc6df7159455ee543018ab2764d34f49d90eeef975d29f7a3d4167",
+    "utc": "2026-11-29T23:06:54.358455+00:00",
+    "commit": "ca02897bb67ec0883261da6818bff0131271ffcd"
+  },
+  {
+    "url": "https://kamelifeguide.com/species/matamata.html",
+    "status": 200,
+    "match": true,
+    "sha256": "ab4cf298864f8afa154c130f2bca57a4415bf263979abece7a2a96b3232155e9",
+    "expected": "ab4cf298864f8afa154c130f2bca57a4415bf263979abece7a2a96b3232155e9",
+    "utc": "2026-11-29T23:06:54.410455+00:00",
+    "commit": "ca02897bb67ec0883261da6818bff0131271ffcd"
+  },
+  {
+    "url": "https://kamelifeguide.com/species/mccords-snake-necked-turtle.html",
+    "status": 200,
+    "match": true,
+    "sha256": "af3213d2b4838e0aa73b5d16bfe87247f4647b8edc718e158be153d363bdc71f",
+    "expected": "af3213d2b4838e0aa73b5d16bfe87247f4647b8edc718e158be153d363bdc71f",
+    "utc": "2026-11-29T23:06:54.942468+00:00",
+    "commit": "ca02897bb67ec0883261da6818bff0131271ffcd"
+  },
+  {
+    "url": "https://kamelifeguide.com/species/northern-diamondback-terrapin.html",
+    "status": 200,
+    "match": true,
+    "sha256": "02d2e6ac4521462893b4dfc260414cc3d9a5ebbd6b116b76862d7933b2005c1d",
+    "expected": "02d2e6ac4521462893b4dfc260414cc3d9a5ebbd6b116b76862d7933b2005c1d",
+    "utc": "2026-11-29T23:06:55.113471+00:00",
+    "commit": "ca02897bb67ec0883261da6818bff0131271ffcd"
+  },
+  {
+    "url": "https://kamelifeguide.com/species/ornate-diamondback-terrapin.html",
+    "status": 200,
+    "match": true,
+    "sha256": "563960430bbd2822de741905323d96a74b8fc8244fdf2cd15f6b926312a6eac5",
+    "expected": "563960430bbd2822de741905323d96a74b8fc8244fdf2cd15f6b926312a6eac5",
+    "utc": "2026-11-29T23:06:55.212476+00:00",
+    "commit": "ca02897bb67ec0883261da6818bff0131271ffcd"
+  },
+  {
+    "url": "https://kamelifeguide.com/species/pig-nosed-turtle.html",
+    "status": 200,
+    "match": true,
+    "sha256": "17f0fa3e618c21db2eebb6df567ef0b940f20b8b09416dec9b0f8b9b1cb3e4b9",
+    "expected": "17f0fa3e618c21db2eebb6df567ef0b940f20b8b09416dec9b0f8b9b1cb3e4b9",
+    "utc": "2026-11-29T23:06:55.293476+00:00",
+    "commit": "ca02897bb67ec0883261da6818bff0131271ffcd"
+  },
+  {
+    "url": "https://kamelifeguide.com/species/scorpion-mud-turtle.html",
+    "status": 200,
+    "match": true,
+    "sha256": "53b31875a9482098b0b9b206dfab1c155588a36763c40f4471b43b91d51602fc",
+    "expected": "53b31875a9482098b0b9b206dfab1c155588a36763c40f4471b43b91d51602fc",
+    "utc": "2026-11-29T23:06:56.144493+00:00",
+    "commit": "ca02897bb67ec0883261da6818bff0131271ffcd"
+  },
+  {
+    "url": "https://kamelifeguide.com/species/siebenrocks-snake-necked-turtle.html",
+    "status": 200,
+    "match": true,
+    "sha256": "1c69b8b9b7ed5a4ffe430e44131e67c6b3da4eea1c56b481c2ad4af5bd051406",
+    "expected": "1c69b8b9b7ed5a4ffe430e44131e67c6b3da4eea1c56b481c2ad4af5bd051406",
+    "utc": "2026-11-29T23:06:56.055492+00:00",
+    "commit": "ca02897bb67ec0883261da6818bff0131271ffcd"
+  },
+  {
+    "url": "https://kamelifeguide.com/species/smooth-softshell-turtle.html",
+    "status": 200,
+    "match": true,
+    "sha256": "d17388ea087f59b468fd6e4068ae576faba9cff39fe03cc3e0f7a0f1ee8316f1",
+    "expected": "d17388ea087f59b468fd6e4068ae576faba9cff39fe03cc3e0f7a0f1ee8316f1",
+    "utc": "2026-11-29T23:06:56.138494+00:00",
+    "commit": "ca02897bb67ec0883261da6818bff0131271ffcd"
+  },
+  {
+    "url": "https://kamelifeguide.com/species/spiny-softshell-turtle.html",
+    "status": 200,
+    "match": true,
+    "sha256": "7918a9c316c154aa7305be6f36763e992e34ccfff097885e2a606f67845afba4",
+    "expected": "7918a9c316c154aa7305be6f36763e992e34ccfff097885e2a606f67845afba4",
+    "utc": "2026-11-29T23:06:56.220499+00:00",
+    "commit": "ca02897bb67ec0883261da6818bff0131271ffcd"
+  }
+]
