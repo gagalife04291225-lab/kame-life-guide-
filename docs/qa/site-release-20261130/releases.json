@@ -1,0 +1,176 @@
+[
+  {
+    "pr": {
+      "headRefOid": "7b1a34cc0fddcdc635a94789854bb470d33427d8",
+      "mergeCommit": {
+        "oid": "4db07efaf238f87871e8aa28e2d99dc22e43618e"
+      },
+      "mergedAt": "2026-11-29T22:16:07Z",
+      "number": 264,
+      "state": "MERGED",
+      "title": "水入れ比較：飲み水用と水場を分け、GEXの外寸を訂正",
+      "url": "https://github.com/gagalife04291225-lab/kame-life-guide-/pull/264"
+    },
+    "workflows": [
+      {
+        "conclusion": "success",
+        "headSha": "4db07efaf238f87871e8aa28e2d99dc22e43618e",
+        "name": "pages build and deployment",
+        "status": "completed",
+        "url": "https://github.com/gagalife04291225-lab/kame-life-guide-/actions/runs/46316832508"
+      },
+      {
+        "conclusion": "success",
+        "headSha": "4db07efaf238f87871e8aa28e2d99dc22e43618e",
+        "name": "Site offline checks",
+        "status": "completed",
+        "url": "https://github.com/gagalife04291225-lab/kame-life-guide-/actions/runs/46316832379"
+      }
+    ]
+  },
+  {
+    "pr": {
+      "headRefOid": "2415bbf86bc4f2606af5f1cf226eea220268408f",
+      "mergeCommit": {
+        "oid": "6c4b5d8031d0aee132b32dfea855f010d40e2c51"
+      },
+      "mergedAt": "2026-11-29T22:17:28Z",
+      "number": 265,
+      "state": "MERGED",
+      "title": "監査で見つかった飼育説明とテンプレート導線を訂正",
+      "url": "https://github.com/gagalife04291225-lab/kame-life-guide-/pull/265"
+    },
+    "workflows": [
+      {
+        "conclusion": "success",
+        "headSha": "6c4b5d8031d0aee132b32dfea855f010d40e2c51",
+        "name": "pages build and deployment",
+        "status": "completed",
+        "url": "https://github.com/gagalife04291225-lab/kame-life-guide-/actions/runs/46316958664"
+      },
+      {
+        "conclusion": "success",
+        "headSha": "6c4b5d8031d0aee132b32dfea855f010d40e2c51",
+        "name": "Site offline checks",
+        "status": "completed",
+        "url": "https://github.com/gagalife04291225-lab/kame-life-guide-/actions/runs/46316958646"
+      }
+    ]
+  },
+  {
+    "pr": {
+      "headRefOid": "67af45cdb9b3aee63c044594975d436224bfa7a9",
+      "mergeCommit": {
+        "oid": "c19694fe63f76906b4833dcc4544e6ebad804b9a"
+      },
+      "mergedAt": "2026-11-29T22:19:05Z",
+      "number": 269,
+      "state": "MERGED",
+      "title": "カメの食欲不振・泳ぎ方の異常と、診断の飼育・取引案内を訂正",
+      "url": "https://github.com/gagalife04291225-lab/kame-life-guide-/pull/269"
+    },
+    "workflows": [
+      {
+        "conclusion": "success",
+        "headSha": "c19694fe63f76906b4833dcc4544e6ebad804b9a",
+        "name": "pages build and deployment",
+        "status": "completed",
+        "url": "https://github.com/gagalife04291225-lab/kame-life-guide-/actions/runs/46317107401"
+      },
+      {
+        "conclusion": "success",
+        "headSha": "c19694fe63f76906b4833dcc4544e6ebad804b9a",
+        "name": "Site offline checks",
+        "status": "completed",
+        "url": "https://github.com/gagalife04291225-lab/kame-life-guide-/actions/runs/46317107765"
+      }
+    ]
+  },
+  {
+    "pr": {
+      "headRefOid": "56bde2d1e44b49201ac43042cfd28dc9870db5a9",
+      "mergeCommit": {
+        "oid": "1e8baf900532d5b9dc2a324d5a32c56b24d00aed"
+      },
+      "mergedAt": "2026-11-29T22:21:41Z",
+      "number": 267,
+      "state": "MERGED",
+      "title": "飼育ガイド3ページのUVB表記を訂正",
+      "url": "https://github.com/gagalife04291225-lab/kame-life-guide-/pull/267"
+    },
+    "workflows": [
+      {
+        "conclusion": "success",
+        "headSha": "1e8baf900532d5b9dc2a324d5a32c56b24d00aed",
+        "name": "Site offline checks",
+        "status": "completed",
+        "url": "https://github.com/gagalife04291225-lab/kame-life-guide-/actions/runs/46317351980"
+      },
+      {
+        "conclusion": "success",
+        "headSha": "1e8baf900532d5b9dc2a324d5a32c56b24d00aed",
+        "name": "pages build and deployment",
+        "status": "completed",
+        "url": "https://github.com/gagalife04291225-lab/kame-life-guide-/actions/runs/46317351638"
+      }
+    ]
+  },
+  {
+    "pr": {
+      "headRefOid": "ece7816c3608ba1559837ca8df943a723cc82d81",
+      "mergeCommit": {
+        "oid": "8f859e75cfe421526f2697617cb794457f0b4931"
+      },
+      "mergedAt": "2026-11-29T22:29:07Z",
+      "number": 270,
+      "state": "MERGED",
+      "title": "ベルセオレガメなど3ページに残った食欲不振の受診目安を訂正",
+      "url": "https://github.com/gagalife04291225-lab/kame-life-guide-/pull/270"
+    },
+    "workflows": [
+      {
+        "conclusion": "success",
+        "headSha": "8f859e75cfe421526f2697617cb794457f0b4931",
+        "name": "Site offline checks",
+        "status": "completed",
+        "url": "https://github.com/gagalife04291225-lab/kame-life-guide-/actions/runs/46318026244"
+      },
+      {
+        "conclusion": "success",
+        "headSha": "8f859e75cfe421526f2697617cb794457f0b4931",
+        "name": "pages build and deployment",
+        "status": "completed",
+        "url": "https://github.com/gagalife04291225-lab/kame-life-guide-/actions/runs/46318026204"
+      }
+    ]
+  },
+  {
+    "pr": {
+      "headRefOid": "209b93c8cca498a3186ba9b5536db40754a85ff9",
+      "mergeCommit": {
+        "oid": "7a63f0830502054e417d34a867e26c7611fd1557"
+      },
+      "mergedAt": "2026-11-29T22:37:23Z",
+      "number": 271,
+      "state": "MERGED",
+      "title": "オリノコマタマタの診断に残った水温と水槽寸法を訂正",
+      "url": "https://github.com/gagalife04291225-lab/kame-life-guide-/pull/271"
+    },
+    "workflows": [
+      {
+        "conclusion": "success",
+        "headSha": "7a63f0830502054e417d34a867e26c7611fd1557",
+        "name": "Site offline checks",
+        "status": "completed",
+        "url": "https://github.com/gagalife04291225-lab/kame-life-guide-/actions/runs/46318820821"
+      },
+      {
+        "conclusion": "success",
+        "headSha": "7a63f0830502054e417d34a867e26c7611fd1557",
+        "name": "pages build and deployment",
+        "status": "completed",
+        "url": "https://github.com/gagalife04291225-lab/kame-life-guide-/actions/runs/46318820861"
+      }
+    ]
+  }
+]

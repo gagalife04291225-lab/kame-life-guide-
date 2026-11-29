@@ -1,0 +1,47 @@
+[
+  {
+    "url": "https://kamelifeguide.com/shindan/species.js",
+    "requested": "https://kamelifeguide.com/shindan/species.js",
+    "utc": "2026-11-29T22:38:09.429443+00:00",
+    "status": 200,
+    "commit": "7a63f0830502054e417d34a867e26c7611fd1557",
+    "sha256": "bc6f299011e9e7140930c75e846bbc9f545b3a26cc94a912bd9e38579fb6663c",
+    "match": true
+  },
+  {
+    "url": "https://kamelifeguide.com/shindan/index.html",
+    "requested": "https://kamelifeguide.com/shindan/index.html",
+    "utc": "2026-11-29T22:38:10.032461+00:00",
+    "status": 200,
+    "commit": "7a63f0830502054e417d34a867e26c7611fd1557",
+    "sha256": "5bb8b39c3dce2e84a35e162fa4a6e43be285ca70def78f54c508554f2bafd674",
+    "match": true
+  },
+  {
+    "url": "https://kamelifeguide.com/species-list.html",
+    "requested": "https://kamelifeguide.com/species-list.html",
+    "utc": "2026-11-29T22:38:10.568479+00:00",
+    "status": 200,
+    "commit": "7a63f0830502054e417d34a867e26c7611fd1557",
+    "sha256": "572de2dbaf9fc8f0e219f9c2e8bbdc46a6d85c17b67487b859334da3158e8b60",
+    "match": true
+  },
+  {
+    "url": "https://kamelifeguide.com/annainin/index.html",
+    "requested": "https://kamelifeguide.com/annainin/index.html",
+    "utc": "2026-11-29T22:38:11.145495+00:00",
+    "status": 200,
+    "commit": "7a63f0830502054e417d34a867e26c7611fd1557",
+    "sha256": "7d378115e991439970c6cd192f6a235117eee20adab3f4d413528b3cbe58072e",
+    "match": true
+  },
+  {
+    "url": "https://kamelifeguide.com/species/amazon-matamata.html",
+    "requested": "https://kamelifeguide.com/species/amazon-matamata.html",
+    "utc": "2026-11-29T22:38:11.686511+00:00",
+    "status": 200,
+    "commit": "7a63f0830502054e417d34a867e26c7611fd1557",
+    "sha256": "d4b95a0b0dfac339993d68be6c0a1ef03de2dbc14fd6b8863148b8097c62851b",
+    "match": true
+  }
+]

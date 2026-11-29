@@ -1,0 +1,11 @@
+test_explicit_taxa_and_temporary_cleaning (test_regression.Regression.test_explicit_taxa_and_temporary_cleaning) ... ok
+test_historical_snapshot (test_regression.Regression.test_historical_snapshot) ... ok
+test_scope (test_regression.Regression.test_scope) ... ok
+test_stale_search_answer (test_regression.Regression.test_stale_search_answer) ... ok
+test_synonyms_table (test_regression.Regression.test_synonyms_table) ... ok
+test_visible_only_edit_on_archived_structured_article (test_regression.Regression.test_visible_only_edit_on_archived_structured_article) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.271s
+
+OK

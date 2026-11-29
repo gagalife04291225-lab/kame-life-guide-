@@ -1,0 +1,32 @@
+{
+  "old404": [
+    "https://kamelifeguide.com/guide-forest.html",
+    "https://kamelifeguide.com/species/SLUG2.html",
+    "https://kamelifeguide.com/species/SLUG3.html",
+    "https://kamelifeguide.com/species/SLUG4.html"
+  ],
+  "publicPages": 218,
+  "rendered200": 214,
+  "shareURLs": 238,
+  "sitemapLocs": 197,
+  "sitemapURL": "https://kamelifeguide.com/sitemap.xml",
+  "sitemapSha256": "9332ffc05b34631a04fa485a432ff2b92a486163129b07f5a99b4d8d67c01155",
+  "inboundSitemap": 0,
+  "inboundSource": 0,
+  "inboundDOM": 0,
+  "inboundShare": 0,
+  "gitGrepArgs": [
+    "grep",
+    "-niE",
+    "SLUG[2-4][.]html|guide-forest[.]html",
+    "209b93c8cca498a3186ba9b5536db40754a85ff9",
+    "--",
+    "*.html",
+    "*.js",
+    "*.xml"
+  ],
+  "gitGrepCommit": "209b93c8cca498a3186ba9b5536db40754a85ff9",
+  "gitGrepMatches": 0,
+  "utc": "2026-11-29T22:37:03.285795+00:00",
+  "positiveControlBaselineHits": 8
+}

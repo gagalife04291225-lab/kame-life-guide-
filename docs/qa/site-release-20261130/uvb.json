@@ -1,0 +1,38 @@
+[
+  {
+    "url": "https://kamelifeguide.com/guide-arid.html",
+    "requested": "https://kamelifeguide.com/guide-arid.html",
+    "utc": "2026-11-29T22:22:47.320626+00:00",
+    "status": 200,
+    "commit": "1e8baf900532d5b9dc2a324d5a32c56b24d00aed",
+    "sha256": "fe31940ce8f74f5261d5be4dffe870d1f525cf2400500feb82512e0a9e472ea5",
+    "match": true
+  },
+  {
+    "url": "https://kamelifeguide.com/guide-brackish.html",
+    "requested": "https://kamelifeguide.com/guide-brackish.html",
+    "utc": "2026-11-29T22:22:47.820640+00:00",
+    "status": 200,
+    "commit": "1e8baf900532d5b9dc2a324d5a32c56b24d00aed",
+    "sha256": "8f82f80360f75cb2bbfa7c4de891b566e0dbd1adb31010a9e948244c50144650",
+    "match": true
+  },
+  {
+    "url": "https://kamelifeguide.com/guide-water-full.html",
+    "requested": "https://kamelifeguide.com/guide-water-full.html",
+    "utc": "2026-11-29T22:22:48.312655+00:00",
+    "status": 200,
+    "commit": "1e8baf900532d5b9dc2a324d5a32c56b24d00aed",
+    "sha256": "895818109b44fd09333a71bdf076e9f3c3f54ea579c423d12d3a3e42e866139b",
+    "match": true
+  },
+  {
+    "url": "https://kamelifeguide.com/data/products.js",
+    "requested": "https://kamelifeguide.com/data/products.js",
+    "utc": "2026-11-29T22:22:48.924673+00:00",
+    "status": 200,
+    "commit": "1e8baf900532d5b9dc2a324d5a32c56b24d00aed",
+    "sha256": "fd605a388ab1e203a1c6925d0a77313c0647fad80df82cfe0671719ff9457933",
+    "match": true
+  }
+]
