@@ -35,7 +35,11 @@ const historicalProducts = old('data/products.js'), currentProducts = read('data
 assert.equal(withoutFeed(currentProducts), withoutFeed(reviewedShrimpText(historicalProducts)), 'product data outside Rakuten feed fields unchanged');
 applyCommittedRakutenSync(productObjects(historicalProducts), productObjects(currentProducts), fileURLToPath(root));
 assert.equal(read('js/starter-kit.js'),old('js/starter-kit.js'),'kit engine unchanged');
-const priorSpecies = reviewedMarshTurtleOrigin(old('shindan/species.js'));
+const sourcedSpecies = reviewedMarshTurtleOrigin(old('shindan/species.js'));
+const priorSpecies = sourcedSpecies.replace(/\{ name: 'オリノコマタマタ'[\s\S]*?\n  \},/, record => record
+ .replaceAll("'26〜30℃'", "'通年約26℃（飼育資料の目安）'")
+ .replaceAll("'90cm〜'", "'成体が無理なく向きを変えられる幅と奥行き'")
+ .replace("links: [", "links: [{ label: 'オリノコマタマタの飼育環境・水温の出典', href: '../species/amazon-matamata.html' }, "));
 const redCheekStart = priorSpecies.indexOf("{ name: 'ホオアカドロガメ'");
 const redCheekEnd = priorSpecies.indexOf('\n  },', redCheekStart);
 assert.ok(redCheekStart >= 0 && redCheekEnd > redCheekStart);
