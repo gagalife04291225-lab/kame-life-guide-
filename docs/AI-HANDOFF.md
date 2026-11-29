@@ -2116,6 +2116,13 @@ Owner 指示「信用問題になるのでしっかり調べてすぐ直して�
 - ギリシャリクガメの記事で飲水 FAQ と JSON-LD を本文に揃える。日々の換水は [RVCの飼育資料 p.2](https://www.rvc.ac.uk/Media/Default/Beaumont%20Sainsbury%20Animal%20Hospital/EXOTICS/Animal%20Care%20Factsheets/Mediterranean%20tortoise%20care%202024%20jh.pdf#page=2)。UVB機材の断定を外す根拠は [UV-Tool](https://jzar.org/jzar/article/view/150)。
 - [楽天の指定先](https://item.rakuten.co.jp/chanet/14730/)は乾燥川エビ12g入り1袋。Amazon指定ASINの現在のセット数は未確認。リンクを変えず、共通名から3個の断定を削除し、販売先ごとの案内にする。配信HTML 125件の商品データ参照番号を更新（ギリシャ記事以外は本文変更0）。公開検証前。
 
+### 2026-11-30 公開監査で確認した飼育案内とテンプレートの訂正候補
+
+- 作業開始時の main 実測: `f1fb5148009e30e0edf4370539e461215b963e31`。水入れ比較の PR #264 とは別。公開は未反映。
+- ギリシャリクガメの水を常設する案内に FAQ と検索用回答をそろえた。根拠: [Royal Veterinary College、地中海性リクガメの飼育資料 p.2](https://www.rvc.ac.uk/Media/Default/Beaumont%20Sainsbury%20Animal%20Hospital/EXOTICS/Animal%20Care%20Factsheets/Mediterranean%20tortoise%20care%202024%20jh.pdf#page=2)。
+- ギリシャ／ロシアの UVB 機種断定と、乾燥系／森林系ガイドの製品表示と UVI の同一視を修正。新しい推奨数値・機種は入れていない。根拠: [UV-Tool](https://jzar.org/jzar/article/view/150) と [Arcadia の照射距離別ガイド](https://arcadialumenize.com/lighting-guide/)。
+- テンプレートの仮リンクはクリック不可にし、旧ガイドへのリンク2箇所は現行の森林・ハコガメ飼育ガイドへ。検索非掲載設定は維持。
+
 ## NEXT — ASIN構造監査の修正後、初回の定期実行を確認
 
 - 対象: `.github/workflows/asin-audit.yml` の結果分岐。旧実行（2026-11-23、job 137495524948）は要対応11件（NEW 5／RENAMED 4／NO_TAG 2）でも、監査の終了コード1が `tee` に隠れ、Issue通知がスキップされていた。本変更は「差分なし」「要対応」「処理失敗」を分離する。対象の実データ再現と異常経路はローカルで検証済み。GitHubでの修正後の実行は未確認。
