@@ -1,3 +1,4 @@
+import {applyReviewedWaterSpaceText} from './shared-water-space-baseline.mjs';
 import { reviewedMarshTurtleOrigin } from './reviewed-marsh-turtle-origin.mjs';
 import { applyCommittedRakutenSync, RAKUTEN_FEED_KEYS, reviewedShrimpText } from './commerce-identity-baseline.mjs';
 import { fileURLToPath } from 'node:url';
@@ -46,7 +47,7 @@ assert.ok(redCheekStart >= 0 && redCheekEnd > redCheekStart);
 const redCheek = priorSpecies.slice(redCheekStart, redCheekEnd)
  .replace('温和な性格で45cm水槽から飼育可能。','水槽は開始時60cm級、成体90cm級が当サイトの目安です。体の小さな子亀は、甲長に合った小さめの容器から始めることもできます。')
  .replaceAll("'45cm〜'","'開始時60cm級・成体90cm級（当サイトの目安）'");
-assert.equal(read('shindan/species.js'),priorSpecies.slice(0,redCheekStart)+redCheek+priorSpecies.slice(redCheekEnd),
+assert.equal(read('shindan/species.js'),applyReviewedWaterSpaceText(priorSpecies.slice(0,redCheekStart)+redCheek+priorSpecies.slice(redCheekEnd)),
  'only reviewed enclosure and origin copy differs');
 // The maintenance wording cannot prescribe a frequency or say an external filter replaces water changes;
 // every other question, choice and numerical score stays byte-for-byte stable.

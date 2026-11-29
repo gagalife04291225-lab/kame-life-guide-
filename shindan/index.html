@@ -1475,7 +1475,7 @@ function productDataReady() {
 function kitEngineReady() { return typeof mountStarterKit === 'function'; }
 function resultAssetsReady() { return productDataReady() && kitEngineReady(); }
 window.loadSpecies = function () {
-  return window.__loadScriptOnce('species.js?v=bc6f299011e9', speciesDataReady);
+  return window.__loadScriptOnce('species.js?v=333bf8145365', speciesDataReady);
 };
 window.loadResultAssets = function () {
   return Promise.all([
@@ -4188,6 +4188,12 @@ function showResult(sp, pct, runners, restored) {
     lifeSource.rel = 'noopener';
     lifeNoteEl.appendChild(lifeSource);
     specGrid.appendChild(lifeNoteEl);
+  }
+  if (/^Sternotherus /.test(sp.latin || '') && sp.extraSpecs && /50×30cm/.test(sp.extraSpecs.tankSize || '')) {
+    var tankSource = document.createElement('a');
+    tankSource.href = 'https://bfn.bsz-bw.de/files/1987/Schrift740.pdf#page=352';
+    tankSource.textContent = 'ニオイガメ属の水槽の広さについて（BfN飼育資料）';
+    specGrid.appendChild(tankSource);
   }
   // 最大甲長の注記（資料に記録された上限か・一般的な成体サイズはどのくらいか）。種データに sizeNote がある種だけ表示
   if (sp.sizeNote) {

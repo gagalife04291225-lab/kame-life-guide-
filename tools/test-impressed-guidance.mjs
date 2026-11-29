@@ -69,5 +69,14 @@ for(const slug of ['tunisian-greek-tortoise','moroccan-greek-tortoise']){
   a.note=b.note;
  }
 }
+// The source-specific test checks the revised values and citations for these six records.
+for (const slug of ['spiny-softshell-turtle','smooth-softshell-turtle','florida-softshell-turtle','matamata','amazon-matamata','eastern-long-necked-turtle']) {
+ const old = prior.species.find(s => s.slug === slug).care.enclosure_jp;
+ const current = normalized.species.find(s => s.slug === slug).care.enclosure_jp;
+ for (const key of ['value','sources','last_verified','japan_fit']) {
+  if (Object.hasOwn(old, key)) current[key] = old[key];
+  else delete current[key];
+ }
+}
 assert.deepEqual(normalized,prior,'all other master species/fields unchanged');
 console.log('PASS impressed guidance: FAQ JSON-LD, old failure, temperature meanings, existing links/scripts unchanged, master scope/verification preserved');

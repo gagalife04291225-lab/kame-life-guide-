@@ -1,3 +1,4 @@
+import {applyReviewedWaterSpace} from './shared-water-space-baseline.mjs';
 import { reviewedMarshTurtleOrigin } from './reviewed-marsh-turtle-origin.mjs';
 import {normalizeSourcedLifespan} from './lifespan-baseline.mjs';
 import fs from 'node:fs';import vm from 'node:vm';import assert from 'node:assert/strict';import {execFileSync} from 'node:child_process';import {fileURLToPath} from 'node:url';
@@ -7,6 +8,7 @@ const old=data(base('shindan/species.js')),now=data(read('shindan/species.js')),
 const targets=['elongated-tortoise','red-footed-tortoise'];let count=0,changes=0;
 // Reviewed stage clarification only; preserve function sources and every other field.
 export function expectReviewedSpeciesCopy(expected) {
+ applyReviewedWaterSpace(expected);
  if (expected.slug === 'amazon-matamata') {
   const temp = '通年約26℃（飼育資料の目安）';
   const tank = '成体が無理なく向きを変えられる幅と奥行き';
