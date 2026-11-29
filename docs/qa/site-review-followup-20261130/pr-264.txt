@@ -1,0 +1,7 @@
+3dcbbe07c97a3024149240f8f8e13f34b7d30766
+test_water_dish_drinking_use_and_official_exterior_dimensions (__main__.CommerceGuidanceTest.test_water_dish_drinking_use_and_official_exterior_dimensions) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.021s
+
+OK

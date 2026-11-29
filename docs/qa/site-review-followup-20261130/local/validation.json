@@ -1,0 +1,73 @@
+{
+  "before": "3 methods failed, 4 failures including subtests on cb6b1724",
+  "after": "3 passed",
+  "pages": [
+    [
+      320,
+      "guides/turtle-trouble-guide.html",
+      [
+        "肺炎など。泳ぎ方だけでは原因は分かりません",
+        "無理に沈めず、爬虫類を診ている動物病院にすぐ連絡"
+      ]
+    ],
+    [
+      320,
+      "species/amazon-matamata.html",
+      [
+        "年間を通じて約26℃",
+        "成体の水槽の目安は下の「推奨機材セット」"
+      ]
+    ],
+    [
+      320,
+      "species/elongated-tortoise.html",
+      [
+        "ワシントン条約附属書IIは国際取引の区分",
+        "国内購入にCB証明書が一律に義務付けられているわけではありません"
+      ]
+    ],
+    [
+      320,
+      "species/asian-black-marsh-turtle.html",
+      [
+        "野生から捕獲された個体は避け",
+        "登録票やCB証明書が一律に求められるわけではありません"
+      ]
+    ],
+    [
+      390,
+      "guides/turtle-trouble-guide.html",
+      [
+        "肺炎など。泳ぎ方だけでは原因は分かりません",
+        "無理に沈めず、爬虫類を診ている動物病院にすぐ連絡"
+      ]
+    ],
+    [
+      390,
+      "species/amazon-matamata.html",
+      [
+        "年間を通じて約26℃",
+        "成体の水槽の目安は下の「推奨機材セット」"
+      ]
+    ],
+    [
+      390,
+      "species/elongated-tortoise.html",
+      [
+        "ワシントン条約附属書IIは国際取引の区分",
+        "国内購入にCB証明書が一律に義務付けられているわけではありません"
+      ]
+    ],
+    [
+      390,
+      "species/asian-black-marsh-turtle.html",
+      [
+        "野生から捕獲された個体は避け",
+        "登録票やCB証明書が一律に求められるわけではありません"
+      ]
+    ]
+  ],
+  "shared": 238,
+  "legal_fixed": 90,
+  "species": 45
+}

@@ -1,0 +1,218 @@
+[
+  {
+    "url": "https://kamelifeguide.com/species/greek-tortoise.html",
+    "time": "2026-11-29T21:57:42.999197+00:00",
+    "http": 200,
+    "final": "https://kamelifeguide.com/species/greek-tortoise.html",
+    "sha256": "daad1998f775380336ddc8a6bc5563a13a5cd02d16bee5c4f5529da7184c2955",
+    "base_match": true
+  },
+  {
+    "url": "https://kamelifeguide.com/species/russian-tortoise.html",
+    "time": "2026-11-29T21:57:44.422469+00:00",
+    "http": 200,
+    "final": "https://kamelifeguide.com/species/russian-tortoise.html",
+    "sha256": "0293a0135ffd00fc9121943699bf2ea5d0a1de36908dc4452930a9668116db6d",
+    "base_match": true
+  },
+  {
+    "url": "https://kamelifeguide.com/species/amazon-matamata.html",
+    "time": "2026-11-29T21:57:42.984196+00:00",
+    "http": 200,
+    "final": "https://kamelifeguide.com/species/amazon-matamata.html",
+    "sha256": "2f51b6ce44b3222a81f4532b51e6534e5f0b29a7fdbb98aeb7185c92be54ce6a",
+    "base_match": true
+  },
+  {
+    "url": "https://kamelifeguide.com/data/products.js",
+    "time": "2026-11-29T21:57:42.855634+00:00",
+    "http": 200,
+    "final": "https://kamelifeguide.com/data/products.js",
+    "sha256": "fd605a388ab1e203a1c6925d0a77313c0647fad80df82cfe0671719ff9457933",
+    "base_match": true
+  },
+  {
+    "url": "https://kamelifeguide.com/dish-best10.html",
+    "time": "2026-11-29T21:57:43.174209+00:00",
+    "http": 200,
+    "final": "https://kamelifeguide.com/dish-best10.html",
+    "sha256": "83ebb4b8bd08d4e2db73039004c35153e1fe2d67be59ec279dd71a693c69b5ae",
+    "base_match": true
+  },
+  {
+    "url": "https://kamelifeguide.com/shindan/index.html",
+    "time": "2026-11-29T21:57:43.424241+00:00",
+    "http": 200,
+    "final": "https://kamelifeguide.com/shindan/index.html",
+    "sha256": "66069551e341d9ec41f31d172d5054cdd14d7e03175f844f9cbed37b532bcbca",
+    "base_match": true
+  },
+  {
+    "url": "https://kamelifeguide.com/guide-dry.html",
+    "time": "2026-11-29T21:57:43.541676+00:00",
+    "http": 200,
+    "final": "https://kamelifeguide.com/guide-dry.html",
+    "sha256": "5d8ac1d10046f17bb530c34deec17ae705c40bf78aab3b7dbeb457191486b0b9",
+    "base_match": true
+  },
+  {
+    "url": "https://kamelifeguide.com/species/_template-monetized.html",
+    "time": "2026-11-29T21:57:43.702686+00:00",
+    "http": 200,
+    "final": "https://kamelifeguide.com/species/_template-monetized.html",
+    "sha256": "daaf46fafa584aa4eacdc55ae929702ea113b1fcd768c0f4a313442ba826eb19",
+    "base_match": true
+  },
+  {
+    "url": "https://kamelifeguide.com/species/three-toed-box-template.html",
+    "time": "2026-11-29T21:57:43.949697+00:00",
+    "http": 200,
+    "final": "https://kamelifeguide.com/species/three-toed-box-template.html",
+    "sha256": "167fa07ef23e86b3ec431a9422c882e56070d5fd149b6a9969bcacc2439a83e1",
+    "base_match": true
+  },
+  {
+    "url": "https://kamelifeguide.com/guide-forest.html",
+    "time": "2026-11-29T21:57:44.042453+00:00",
+    "http": 404,
+    "final": "https://kamelifeguide.com/guide-forest.html",
+    "sha256": "382318e294c1acdfb1c349b172bc10e3d8af4ef1111002951fe70d60fd55df10",
+    "base_match": false
+  },
+  {
+    "url": "https://kamelifeguide.com/species/SLUG2.html",
+    "time": "2026-11-29T21:57:44.211459+00:00",
+    "http": 404,
+    "final": "https://kamelifeguide.com/species/SLUG2.html",
+    "sha256": "382318e294c1acdfb1c349b172bc10e3d8af4ef1111002951fe70d60fd55df10",
+    "base_match": false
+  },
+  {
+    "url": "https://kamelifeguide.com/species/SLUG3.html",
+    "time": "2026-11-29T21:57:44.462470+00:00",
+    "http": 404,
+    "final": "https://kamelifeguide.com/species/SLUG3.html",
+    "sha256": "382318e294c1acdfb1c349b172bc10e3d8af4ef1111002951fe70d60fd55df10",
+    "base_match": false
+  },
+  {
+    "url": "https://kamelifeguide.com/species/SLUG4.html",
+    "time": "2026-11-29T21:57:44.542473+00:00",
+    "http": 404,
+    "final": "https://kamelifeguide.com/species/SLUG4.html",
+    "sha256": "382318e294c1acdfb1c349b172bc10e3d8af4ef1111002951fe70d60fd55df10",
+    "base_match": false
+  },
+  {
+    "url": "https://kamelifeguide.com/compare/hermann-vs-greek.html",
+    "time": "2026-11-29T21:57:44.711481+00:00",
+    "http": 200,
+    "final": "https://kamelifeguide.com/compare/hermann-vs-greek.html",
+    "sha256": "1aa941fd84e2b8dfb517df049ab5ccf2ca608f50b994c08c531f2bfa817d6a8a",
+    "base_match": true
+  },
+  {
+    "url": "https://kamelifeguide.com/compare/musk-vs-razorback.html",
+    "time": "2026-11-29T21:57:45.017496+00:00",
+    "http": 200,
+    "final": "https://kamelifeguide.com/compare/musk-vs-razorback.html",
+    "sha256": "b01b391e6dc5a84414043b85d204f00c8c15904c167f05f43b34d2b88f44bdfa",
+    "base_match": true
+  },
+  {
+    "url": "https://kamelifeguide.com/compare/reeves-vs-japanese-pond.html",
+    "time": "2026-11-29T21:57:44.994498+00:00",
+    "http": 200,
+    "final": "https://kamelifeguide.com/compare/reeves-vs-japanese-pond.html",
+    "sha256": "07f068410dd79f141cb7c61b26f131091a1a897cef44469070bcaa3d2a746675",
+    "base_match": true
+  },
+  {
+    "url": "https://kamelifeguide.com/guides/beginner-best-turtles.html",
+    "time": "2026-11-29T21:57:45.069498+00:00",
+    "http": 200,
+    "final": "https://kamelifeguide.com/guides/beginner-best-turtles.html",
+    "sha256": "92a8cdd6788c71b48ad624adb6d7e45737603be639e84d75d14b329c2fc69074",
+    "base_match": true
+  },
+  {
+    "url": "https://kamelifeguide.com/guides/low-odor-turtles.html",
+    "time": "2026-11-29T21:57:45.221505+00:00",
+    "http": 200,
+    "final": "https://kamelifeguide.com/guides/low-odor-turtles.html",
+    "sha256": "34d3c232cf1458d29302eb32a16d60a9fd5d5de74f458d03d1799de4e9e156f9",
+    "base_match": true
+  },
+  {
+    "url": "https://kamelifeguide.com/guides/turtle-not-eating.html",
+    "time": "2026-11-29T21:57:45.541216+00:00",
+    "http": 200,
+    "final": "https://kamelifeguide.com/guides/turtle-not-eating.html",
+    "sha256": "37c15c2a1fd9b5b5068b9a049df86b33d57d0d09778f6e87288086313380d377",
+    "base_match": true
+  },
+  {
+    "url": "https://kamelifeguide.com/guides/turtle-shell-white.html",
+    "time": "2026-11-29T21:57:45.574228+00:00",
+    "http": 200,
+    "final": "https://kamelifeguide.com/guides/turtle-shell-white.html",
+    "sha256": "e56187475cebc23e886a454e294c2d945f23caf21cc8e882d2e40b328a889261",
+    "base_match": true
+  },
+  {
+    "url": "https://kamelifeguide.com/guides/turtle-trouble-guide.html",
+    "time": "2026-11-29T21:57:45.614490+00:00",
+    "http": 200,
+    "final": "https://kamelifeguide.com/guides/turtle-trouble-guide.html",
+    "sha256": "93796f29edc53b51fcadd6718f9f05bcc83ca128200b4e1bd568ba714c09bc45",
+    "base_match": true
+  },
+  {
+    "url": "https://kamelifeguide.com/species/obsti-hirase-turtle.html",
+    "time": "2026-11-29T21:57:45.719462+00:00",
+    "http": 200,
+    "final": "https://kamelifeguide.com/species/obsti-hirase-turtle.html",
+    "sha256": "c1ccc3520b1efb7abdb5c23caf87dfccbc53276a15c93981687ae6abab19a809",
+    "base_match": true
+  },
+  {
+    "url": "https://kamelifeguide.com/trouble/lethargy.html",
+    "time": "2026-11-29T22:02:05.218666+00:00",
+    "http": 200,
+    "final": "https://kamelifeguide.com/trouble/lethargy.html",
+    "sha256": "d9489d3ee02028188d430cd886aa575fe37cde3ab959cd975603b8f2df0fb1e5",
+    "base_match": true
+  },
+  {
+    "url": "https://kamelifeguide.com/food-best10.html",
+    "time": "2026-11-29T22:02:05.702519+00:00",
+    "http": 200,
+    "final": "https://kamelifeguide.com/food-best10.html",
+    "sha256": "668b577d5e0f564d1b6d612b78cf93bfcd1f740bca7b9bc7442f647a6558e3a1",
+    "base_match": true
+  },
+  {
+    "url": "https://kamelifeguide.com/shindan/species.js",
+    "time": "2026-11-29T22:04:09.933063+00:00",
+    "http": 200,
+    "final": "https://kamelifeguide.com/shindan/species.js",
+    "sha256": "a33ebe6668001f75831e55f03447fa14cfffec08db89088fbf81e5dc1d66ff33",
+    "base_match": true
+  },
+  {
+    "url": "https://kamelifeguide.com/species/elongated-tortoise.html",
+    "time": "2026-11-29T22:04:10.542104+00:00",
+    "http": 200,
+    "final": "https://kamelifeguide.com/species/elongated-tortoise.html",
+    "sha256": "fc941a26285c46bce713976ba43e8306b56abd9503db040776e661446ae1c5a3",
+    "base_match": true
+  },
+  {
+    "url": "https://kamelifeguide.com/species/asian-black-marsh-turtle.html",
+    "time": "2026-11-29T22:04:11.130118+00:00",
+    "http": 200,
+    "final": "https://kamelifeguide.com/species/asian-black-marsh-turtle.html",
+    "sha256": "7588134d87e929ff6078a9948f68e5c204fe0518d79dd454bb13090c72cbabb0",
+    "base_match": true
+  }
+]

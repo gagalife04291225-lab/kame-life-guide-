@@ -848,7 +848,7 @@ aquatic: [
     availability: 'common'
   },
   { name: 'ホオジロクロガメ', latin: 'Siebenrockiella crassicollis', emoji: '🖤', difficulty: '中〜上級', size: 'M（16〜20cm）', cites: 'CITES II', legal: 'cites_ii',
-    reason: '東南アジア産の黒い水棲ガメ。全身真っ黒の独特の容姿が魅力で、低地の沼・湿地・溜池に生息。高水温と水質管理が重要。CITES II種のため国内CBの取引証明書確認が必要。',
+    reason: '東南アジア産の黒い水棲ガメ。全身真っ黒の独特の容姿が魅力で、低地の沼・湿地・溜池に生息。高水温と水質管理が重要。迎える前に、繁殖地や輸入の経緯を販売店に確認してください。',
     specs: { '最大甲長': '20cm', '水槽サイズ': '60cm〜', '水温': '24〜30℃', '難易度': '中〜上級' },
     coreSpecs: { size: '20cm', temp: '24〜30℃', lifespan: "成体から16年8か月の飼育記録", diet: '雑食（動物食強め）' },
     lifespanEvidence: {"note": "原記録集には、野生由来の雌を成体から16年8か月飼育した例があります。学名はSiebenrockiella crassicollis。生まれた年は分からないため、実際の年齢はこの期間より上です。平均や最長寿命は、この一例からは分かりません。", "url": "https://webapps.fhsu.edu/ksherp/bibFiles/21870.pdf", "source": "Snider・Bowler 飼育下長寿記録集（1992、p14）"},
