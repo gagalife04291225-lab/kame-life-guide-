@@ -15,6 +15,10 @@
 ---
 
 
+## 11月30日　種別記事に残った食欲不振の回答
+
+公開版の食欲不振ガイドを確認したあと、ベルセオレガメ、ニシキマゲクビガメ、ミツユビハコガメの公開テンプレートに「2週間待つ」と読める回答が残っていた。表示FAQと検索回答を各ページで同時に訂正。獣医師の診察につなぐ際に伝える体調と飼育記録を案内した。[VCA 水棲ガメ](https://vcahospitals.com/know-your-pet/turtles-aquatic-diseases)・[VCA リクガメ](https://vcahospitals.com/know-your-pet/common-diseases-of-tortoises)
+
 ## 11月30日　飼育案内の追跡修正
 
 開始時mainは `cb6b17246df7d73344bbb45d66659a736c9d68d9`、公開候補の基準は `6c4b5d8031d0aee132b32dfea855f010d40e2c51`。飼育トラブルの受診目安、オリノコマタマタの水温、附属書IIの国内購入と輸出入の案内を修正した。食欲不振の記事と総合ガイドでは受診を数週間先延ばしにする案内を撤回し、突然の変化や呼吸の異常があるときの連絡先を表と検索回答にそろえた。[水棲ガメの病気と受診の目安（VCA）](https://vcahospitals.com/know-your-pet/turtles-aquatic-diseases)

@@ -8,6 +8,15 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 class CareFollowup(unittest.TestCase):
+    def test_species_appetite_answers_do_not_delay_veterinary_advice(self):
+        wait = re.compile(r'(?:[1１][〜～][2２]週間様子を見|[2２]週間以上(?:全く)?食べない.{0,20}(?:場合|体重).{0,30}(?:相談|受診))')
+        for path in (ROOT / 'species').glob('*.html'):
+            html = path.read_text(encoding='utf8')
+            for tag in re.findall(r'<script[^>]*type="application/ld\+json"[^>]*>(.*?)</script>|<details\b[^>]*>(.*?)</details>', html, re.S):
+                block = ''.join(tag)
+                if re.search('拒食|食べない|食欲', block):
+                    self.assertNotRegex(block, wait, path.name)
+
     def test_appetite_advice_in_table_and_search_answers(self):
         for path in ('guides/turtle-not-eating.html', 'guides/turtle-trouble-guide.html'):
             text = (ROOT / path).read_text(encoding='utf8')
