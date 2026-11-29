@@ -15,6 +15,30 @@ export function applyReviewedAmazonHolds(before,after){
  }
 }
 
+// Owner-approved seller-specific quantity copy; no other fields are exempt.
+const SHRIMP_COPY = Object.freeze({
+ name: ['キョーリン カメのごほうび 乾燥川エビ 12g×3個','キョーリン カメのごほうび 乾燥川エビ'],
+ why: ['たんぱく質補給のおやつ。水棲・半水棲ガメが好んで食べる','水棲ガメのおやつに。楽天の掲載品は12g入り1袋です。Amazonでは注文前にセット数を確認してください。'],
+});
+export function applyReviewedShrimpCopy(before,after){
+ const id='food_dried_shrimp';
+ for(const [key,[oldValue,newValue]] of Object.entries(SHRIMP_COPY)){
+  assert.equal(before[id][key],oldValue,id+' historical copy '+key);
+  assert.equal(after[id][key],newValue,id+' reviewed seller copy '+key);
+  before[id][key]=newValue;
+ }
+}
+export function reviewedShrimpText(source){
+ return source.replace(/(^  food_dried_shrimp: {\r?\n)[\s\S]*?(?=^  },)/m,block=>{
+  for(const [key,[oldValue,newValue]] of Object.entries(SHRIMP_COPY)){
+   const oldLine=`    ${key}: '${oldValue}',`;
+   assert.equal(block.split(oldLine).length,2,'expected one reviewed shrimp source field: '+key);
+   block=block.replace(oldLine,`    ${key}: '${newValue}',`);
+  }
+  return block;
+ });
+}
+
 // Only these feed-owned fields can advance. All identity/search/safety fields
 // continue to be checked against the historical fixtures by the calling suites.
 export const RAKUTEN_FEED_KEYS=Object.freeze(['rakutenLastUpdated','rakutenUrl','rakutenStatus','rakutenItemCode','rakutenPrice','rakutenShop','rakutenConfidence','rakutenImageUrl']);

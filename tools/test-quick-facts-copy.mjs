@@ -1,12 +1,12 @@
-import { applyCommittedRakutenSync, RAKUTEN_FEED_KEYS } from './commerce-identity-baseline.mjs';
+import { applyCommittedRakutenSync, RAKUTEN_FEED_KEYS, reviewedShrimpText } from './commerce-identity-baseline.mjs';
 import { fileURLToPath } from 'node:url';
 import fs from 'node:fs';
 import vm from 'node:vm';
 import assert from 'node:assert/strict';
 import {execFileSync} from 'node:child_process';
 const root=new URL('../',import.meta.url), base='5c2b665555dc513072b7385f66786bc49f5ac154';
-const read=p=>fs.readFileSync(new URL(p,root),'utf8');
-const old=p=>execFileSync('git',['show',base+':'+p],{cwd:root,encoding:'utf8'});
+const read=p=>fs.readFileSync(new URL(p,root),'utf8').replace(/\r\n/g,'\n');
+const old=p=>execFileSync('git',['show',base+':'+p],{cwd:root,encoding:'utf8'}).replace(/\r\n/g,'\n');
 function context(qf){let c=vm.createContext({console,window:{},document:{}});vm.runInContext(read('data/products.js')+'\n'+read('js/starter-kit.js')+'\n'+qf,c);return c;}
 const before=context(old('js/quick-facts.js')),after=context(read('js/quick-facts.js'));
 const opts={equipmentKey:'semi_aquatic_small',name:'ミシシッピニオイガメ',difficulty:'入門'};
@@ -31,7 +31,7 @@ const withoutFeed = source => source.replace(
  new RegExp('^    (?:' + RAKUTEN_FEED_KEYS.join('|') + '): [^\\r\\n]+,\\r?\\n', 'gm'), '');
 const productObjects = source => JSON.parse(JSON.stringify(vm.runInNewContext(source+'\nPRODUCTS;')));
 const historicalProducts = old('data/products.js'), currentProducts = read('data/products.js');
-assert.equal(withoutFeed(currentProducts), withoutFeed(historicalProducts), 'product data outside Rakuten feed fields unchanged');
+assert.equal(withoutFeed(currentProducts), withoutFeed(reviewedShrimpText(historicalProducts)), 'product data outside Rakuten feed fields unchanged');
 applyCommittedRakutenSync(productObjects(historicalProducts), productObjects(currentProducts), fileURLToPath(root));
 assert.equal(read('js/starter-kit.js'),old('js/starter-kit.js'),'kit engine unchanged');
 const priorSpecies = old('shindan/species.js');
