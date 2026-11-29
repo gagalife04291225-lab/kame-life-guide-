@@ -1,5 +1,6 @@
 // Offline integration fixture for the live route, result, saved URL and share handlers.
 import fs from 'node:fs';
+import { createHash } from 'node:crypto';
 import vm from 'node:vm';
 import assert from 'node:assert/strict';
 import path from 'node:path';
@@ -239,7 +240,15 @@ assert.match(currentGuide,/開始時60cm級、成体90cm級が当サイトの目
 assert.match(currentGuide,/<td>開始時60cm級・成体90cm級<\/td><td>本種・熱帯系中型/);
 assert.match(currentGuide,/45cmなら11cm/); // Existing body-size-dependent exception must not become a universal juvenile minimum.
 const preserved=source=>[...source.matchAll(/<a\b[^>]*>|<script\b[^>]*>[\s\S]*?<\/script>/gi)].map(([token])=>token);
-assert.deepEqual(preserved(currentGuide),preserved(guideBefore),'species article links, JS and structured data stay byte-identical');
+// Rakuten sync bumps the shared product asset version without changing the script itself.
+const productScript=/<script src="\.\.\/data\/products\.js\?v=([a-f0-9]{12})"><\/script>/g;
+const currentProductScripts=[...currentGuide.matchAll(productScript)];
+assert.equal(currentProductScripts.length,1,'exactly one product script in the species article');
+const productVersion=createHash('sha256').update(read('data/products.js').replace(/\r\n/g,'\n'),'utf8').digest('hex').slice(0,12);
+assert.equal(currentProductScripts[0][1],productVersion,'the cache key must match the current product asset');
+const withoutProductVersion=source=>source.replace(/\r\n/g,'\n').replace(productScript,'<script src="../data/products.js?v=PRODUCT_HASH"></script>');
+assert.deepEqual(preserved(withoutProductVersion(currentGuide)),preserved(withoutProductVersion(guideBefore)),
+ 'species article links, JS and structured data stay byte-identical apart from the verified product cache key');
 
 for (const [route,options] of [
  ['land',[2,0,0,0,0,2,2]],
