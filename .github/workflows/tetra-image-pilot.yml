@@ -1,4 +1,4 @@
-name: One-time Tetra image API check
+name: One-time Tetra mobile image check
 on:
   push:
     branches: ['dot/tetra-image-pilot-20261129']
@@ -8,7 +8,7 @@ jobs:
   probe:
     if: github.repository == 'gagalife04291225-lab/kame-life-guide-' && github.event.repository.private == false
     runs-on: ubuntu-latest
-    timeout-minutes: 3
+    timeout-minutes: 4
     steps:
       - name: Fetch and verify the reviewed public Worker source
         shell: bash
@@ -17,7 +17,22 @@ jobs:
           mkdir -p workers/amazon-product-images/src
           curl --fail --silent --show-error --max-time 25 https://raw.githubusercontent.com/gagalife04291225-lab/kame-life-guide-/0995e3a5e935127275ed94f932604283bb41b677/workers/amazon-product-images/src/index.mjs --output workers/amazon-product-images/src/index.mjs
           echo '7b2d3ec18b7d7cf7e108ee4f806d031d6fe5efccb9740ef8fc67db44e4d93eba  workers/amazon-product-images/src/index.mjs' | sha256sum --check --status
-      - name: Verify one result using the existing Amazon secrets
+          export NVM_DIR="$HOME/.nvm"
+          if ! node -e 'if(typeof WebSocket!=="function")process.exit(1)'; then
+            . "$NVM_DIR/nvm.sh"
+            nvm use 22
+          fi
+          node -e 'if(typeof WebSocket!=="function")process.exit(1)'
+          dirname "$(command -v node)" >> "$GITHUB_PATH"
+          command -v google-chrome >/dev/null
+          test -d /dev/shm
+          mkdir -p js css
+          BASE=https://raw.githubusercontent.com/gagalife04291225-lab/kame-life-guide-/0995e3a5e935127275ed94f932604283bb41b677
+          for f in js/amazon-product-images.js css/amazon-product-images.css workers/amazon-product-images/tetra-pilot.html.tmpl; do
+            curl --fail --silent --show-error --max-time 25 "$BASE/$f" --output "$f"
+          done
+          printf '%s\n' '062755a50d427e6f48a640a53bbb05404699e81370f2795848553e939e0cb66b  js/amazon-product-images.js' '671f3d2629f0a88f3fb427e98e3ed7e60382c15de075266b1c9082ebf8e7764c  css/amazon-product-images.css' '8e77ac4b793a0cd27ace130a4eb1968e0d36b8958476fd0da61bd44202a16b40  workers/amazon-product-images/tetra-pilot.html.tmpl' | sha256sum --check --status
+      - name: Render one genuine Amazon image at mobile widths
         shell: bash
         working-directory: ${{ runner.temp }}
         env:
@@ -54,6 +69,97 @@ jobs:
             }
             return fetch(input,{...init,redirect:'error',signal:AbortSignal.timeout(12000)});
           }
+          
+          import {readFileSync,mkdtempSync,rmSync,existsSync} from 'node:fs';
+          import {createServer} from 'node:http';
+          import {spawn} from 'node:child_process';
+          import {once} from 'node:events';
+          import {join} from 'node:path';
+          import {tmpdir} from 'node:os';
+          const pause=ms=>new Promise(r=>setTimeout(r,ms));
+          async function until(fn,ms=14000){
+           const end=Date.now()+ms;
+           while(Date.now()<end){const x=await fn();if(x)return x;await pause(100);}
+           throw Error('probe_timeout');
+          }
+          async function verifyMobile(record){
+           const urlOf=n=>new URL(n,'https://kamelifeguide.com');
+           const root=mkdtempSync(join(process.platform==='linux'?'/dev/shm':tmpdir(),'klg-photo-'));
+           const template=readFileSync('workers/amazon-product-images/tetra-pilot.html.tmpl','utf8');
+           assert.ok(template.includes('<!-- KLG_PILOT_ENDPOINT -->'));
+           const html=template.replace('<!-- KLG_PILOT_ENDPOINT -->','<meta name="klg-amazon-image-service" content="/api/amazon-product-images">');
+           const table={
+            '/':['text/html; charset=utf-8',html],
+            '/js/amazon-product-images.js':['application/javascript',readFileSync('js/amazon-product-images.js')],
+            '/css/amazon-product-images.css':['text/css',readFileSync('css/amazon-product-images.css')]
+           };
+           let outage=false,hits=0;
+           const server=createServer((req,res)=>{
+            const u=urlOf(req.url);
+            res.setHeader('Cache-Control','no-store');
+            if(u.pathname==='/api/amazon-product-images'&&u.searchParams.get('items')===ASIN){
+             hits++;
+             if(outage){res.writeHead(503).end();return;}
+             res.setHeader('Content-Type','application/json');
+             res.end(JSON.stringify({photos:{[ASIN]:record}}));return;
+            }
+            const row=table[u.pathname];
+            if(!row){res.writeHead(404).end();return;}
+            res.setHeader('Content-Type',row[0]);res.end(row[1]);
+           });
+           let child,ws;
+           try{
+            server.listen(0,'127.0.0.1');await once(server,'listening');
+            const chromium=process.platform==='win32'?'C:/Program Files/Google/Chrome/Application/chrome.exe':'google-chrome';
+            const env=Object.fromEntries(['PATH','Path','SystemRoot','WINDIR','TEMP','TMP','LANG','LC_ALL'].filter(k=>process.env[k]).map(k=>[k,process.env[k]]));
+            env.HOME=root;env.XDG_CACHE_HOME=root;env.XDG_CONFIG_HOME=root;
+            child=spawn(chromium,['--headless','--no-sandbox','--incognito','--disable-gpu','--disable-application-cache','--disable-extensions','--disable-background-networking','--no-first-run','--no-proxy-server','--disk-cache-size=1','--remote-debugging-port=0','--user-data-dir='+root,'about:blank'],{env,stdio:'ignore',windowsHide:true});
+            let spawnError=false;child.once('error',()=>{spawnError=true;});
+            const port=await until(()=>{if(spawnError||child.exitCode!==null)throw Error('browser_start');const f=join(root,'DevToolsActivePort');return existsSync(f)&&readFileSync(f,'utf8').split(/\r?\n/)[0];});
+            const pages=await (await fetch('http://127.0.0.1:'+port+'/json/list',{signal:AbortSignal.timeout(3000)})).json();
+            ws=new WebSocket(pages.find(x=>x.type==='page').webSocketDebuggerUrl);
+            await new Promise((ok,fail)=>{ws.addEventListener('open',ok,{once:true});ws.addEventListener('error',fail,{once:true});});
+            let seq=0;const waiting=new Map();
+            ws.addEventListener('message',ev=>{const p=JSON.parse(ev.data);waiting.get(p.id)?.(p);});
+            function call(method,params={}){
+             const id=++seq;
+             return new Promise((ok,fail)=>{
+              const timer=setTimeout(()=>{waiting.delete(id);fail(Error('devtools_timeout'));},5000);
+              waiting.set(id,p=>{clearTimeout(timer);waiting.delete(id);p.error?fail(Error('devtools_failure')):ok(p.result);});
+              ws.send(JSON.stringify({id,method,params}));
+             });
+            }
+            const evaluate=async expression=>(await call('Runtime.evaluate',{expression,returnByValue:true})).result?.value;
+            await call('Network.enable');
+            await call('Network.setCacheDisabled',{cacheDisabled:true});
+            if(test){
+             await call('Fetch.enable',{patterns:[{urlPattern:'https://m.media-amazon.com/*'}]});
+             ws.addEventListener('message',ev=>{const p=JSON.parse(ev.data);if(p.method==='Fetch.requestPaused')void call('Fetch.fulfillRequest',{requestId:p.params.requestId,responseCode:200,responseHeaders:[{name:'Content-Type',value:'image/png'},{name:'Cache-Control',value:'no-store'}],body:'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+jE2sAAAAASUVORK5CYII='}).catch(()=>{});});
+            }
+            const local='http://127.0.0.1:'+server.address().port;
+            const metrics=[];
+            for(const width of [320,390]){
+             await call('Emulation.setDeviceMetricsOverride',{width,height:844,deviceScaleFactor:1,mobile:true});
+             await call('Page.navigate',{url:local+'/?w='+width});
+             const expr="(()=>{if(location.search!=='?w="+width+"')return null;const a=document.querySelector('article a'),i=a?.querySelector('img'),f=i?.parentElement;if(!i?.naturalWidth||!f||f.hidden)return null;const b=f.getBoundingClientRect();return {width:innerWidth,natural:[i.naturalWidth,i.naturalHeight],frame:[Math.round(b.width),Math.round(b.height)],fits:document.documentElement.scrollWidth===innerWidth&&b.left>=0&&b.right<=innerWidth,link:a.getAttribute('href')==="+JSON.stringify(record.detailUrl)+",tracked:a.dataset.clickUrl==="+JSON.stringify(record.detailUrl)+",count:document.querySelectorAll('article a[href]').length};})()";
+             const info=await until(()=>evaluate(expr));
+             assert.ok(info.width===width&&info.fits&&info.link&&info.tracked&&info.count===1&&info.frame.every(x=>x>0&&x<=260));metrics.push(info);
+            }
+            outage=true;const oldHits=hits;
+            await call('Page.navigate',{url:local+'/?outage=1'});
+            await until(()=>hits>oldHits);
+            const base='https://www.amazon.co.jp/dp/'+ASIN+'?tag=kamelife090e-22';
+            await until(()=>evaluate("(()=>{const a=document.querySelector('article a');return location.search==='?outage=1'&&a?.getAttribute('href')==="+JSON.stringify(base)+"&&a?.dataset.clickUrl==="+JSON.stringify(base)+"&&document.querySelectorAll('article img').length===0;})()"));
+            for(const v of metrics)console.log('MOBILE_WIDTH_'+v.width+' natural='+v.natural.join('x')+' frame='+v.frame.join('x')+' fit=true matchingLink=true');
+            console.log('MOBILE_OUTAGE_FALLBACK_PASS');
+           }finally{
+            try{ws?.close();}catch{}
+            if(child&&child.exitCode===null){child.kill();await Promise.race([once(child,'exit').catch(()=>{}),pause(2500)]);}
+            server.closeAllConnections();server.close();
+            try{if(root.startsWith(join(process.platform==='linux'?'/dev/shm':tmpdir(),'klg-photo-')))rmSync(root,{recursive:true,force:true});}catch{}
+           }
+          }
+          
           try{
             if(!id||!secret||version!=='3.3')throw new Error('missing_or_wrong_version');
             const result=await refresh(env,{fetcher:guardedFetch,clock});
@@ -62,7 +168,7 @@ jobs:
             const request=()=>new Request('https://kamelifeguide.com/api/amazon-product-images?items='+ASIN);
             const response=await serve(request(),env);
             assert.match(response.headers.get('cache-control')??'',/no-store/);
-            assert.equal((await response.json()).photos[ASIN].asin,ASIN);
+            const record=(await response.json()).photos[ASIN]; assert.equal(record.asin,ASIN); await verifyMobile(record);
             const [{expiry}]=records.values();
             const expired=await serve(request(),env,expiry+999);
             assert.deepEqual((await expired.json()).photos,{});
