@@ -11,5 +11,15 @@ for(const [id,asin,model] of [['uvb_t5_desert_std','B00AQU8HAO','OS5-24'],['uvb_
  assert.doesNotMatch(card,/掲載先を確認中/);assert.match(card,/data-provider="amazon"/);assert.match(card,/search.rakuten.co.jp/);assert.ok(card.includes(asin));
 }
 const article=read('uvb-light-best10.html');assert.doesNotMatch(article,/掲載先を確認中/);assert.match(article,/data-asin="B00AQU8GF0"/);assert.match(article,/PT2340/);assert.match(article,/購入候補には含めていません/);
-assert.equal(Object.values(c.products).filter(p=>p.amazonLinkStatus==='identity_review').length,0);
-console.log('PASS: exact T5 24W replacement tubes verified; UVB200 is reference-only; no pending identities');
+const expectedHolds=['basking_hid_70w','enclosure_tortoise_120'];
+const held=Object.values(c.products).filter(p=>p.amazonLinkStatus==='identity_review').map(p=>p.id).sort();
+assert.deepEqual(Array.from(held),expectedHolds);
+for(const id of expectedHolds){
+ const p=c.products[id];
+ assert.equal(p.asin,null);assert.equal(p.affiliateUrl,null);assert.equal(p.rakutenStatus,'search');
+ const card=c.renderSkCard({cat:p.category,tier:'premium',product:p},'test','tortoise_dry_large');
+ assert.match(card,/掲載先を確認中/);assert.doesNotMatch(card,/data-provider="amazon"/);assert.match(card,/search.rakuten.co.jp/);
+}
+assert.match(c.products.enclosure_tortoise_120.name,/120cm/);
+assert.match(c.products.basking_hid_70w.name,/ソラリウムセット.*50W/);
+console.log('PASS: exact T5 24W replacement tubes verified; UVB200 is reference-only; only exact documented identity holds');
