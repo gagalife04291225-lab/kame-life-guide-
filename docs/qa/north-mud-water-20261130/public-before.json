@@ -1,0 +1,93 @@
+[
+  {
+    "url": "https://kamelifeguide.com/species/mississippi-mud-turtle.html",
+    "utc": "2026-11-30T00:31:04.221570+00:00",
+    "status": 200,
+    "sha256": "3d247b910e1a4402f8e48bad1ff944d23ddfcaefe9bebcd61480efac37a52e4f",
+    "match": true
+  },
+  {
+    "url": "https://kamelifeguide.com/species/eastern-mud-turtle.html",
+    "utc": "2026-11-30T00:31:04.348571+00:00",
+    "status": 200,
+    "sha256": "8bfde1bbf5a23453c766202c167950ab24bc711a6ced68c435942a3bda7256bc",
+    "match": true
+  },
+  {
+    "url": "https://kamelifeguide.com/species/striped-mud-turtle.html",
+    "utc": "2026-11-30T00:31:04.196569+00:00",
+    "status": 200,
+    "sha256": "b626426e64b8ce8026a2ed3700975fb3610ba9412f5805a48efd03e7c4d1d116",
+    "match": true
+  },
+  {
+    "url": "https://kamelifeguide.com/species/yellow-mud-turtle.html",
+    "utc": "2026-11-30T00:31:04.196569+00:00",
+    "status": 200,
+    "sha256": "99129289a8844eaabf01e6e62fcc359267df0db618aa25a7c69392038dc8ddb3",
+    "match": true
+  },
+  {
+    "url": "https://kamelifeguide.com/species/florida-mud-turtle.html",
+    "utc": "2026-11-30T00:31:04.750984+00:00",
+    "status": 200,
+    "sha256": "9524762c230faa8d756f86e2205ca920a0d1d38ec7c138be6ec8879158b75e2f",
+    "match": true
+  },
+  {
+    "url": "https://kamelifeguide.com/data/species-master.json",
+    "utc": "2026-11-30T00:31:04.811679+00:00",
+    "status": 200,
+    "sha256": "1b398a997fe105b1cc25b0bd88f5eca8a835bdf3da8c78dbe51af7df7e85ba7d",
+    "match": true
+  },
+  {
+    "url": "https://kamelifeguide.com/shindan/species.js",
+    "utc": "2026-11-30T00:31:04.844671+00:00",
+    "status": 200,
+    "sha256": "333bf8145365ff2cda7b552478ddfdf9b73eec2ce0850dc56398ba541b8bac57",
+    "match": true
+  },
+  {
+    "url": "https://kamelifeguide.com/shindan/index.html",
+    "utc": "2026-11-30T00:31:04.998638+00:00",
+    "status": 200,
+    "sha256": "bfbdc2c360cc6ae463408f627980885f0818ad6f4dd3c6fc9c211482113f563f",
+    "match": true
+  },
+  {
+    "url": "https://kamelifeguide.com/species/red-cheeked-mud-turtle.html",
+    "status": 200,
+    "utc": "2026-11-30T00:36:06.628291+00:00",
+    "sha256": "aea611d7f315f374ae6a5423a03b1347eaff9cc2e087d1482811abe71f639d6b",
+    "match": true
+  },
+  {
+    "url": "https://kamelifeguide.com/species/white-lipped-mud-turtle.html",
+    "status": 200,
+    "utc": "2026-11-30T00:36:06.946716+00:00",
+    "sha256": "be992ce6fc50643558dbb497514f70585fce22aa4a3f42ef977dbd762445041d",
+    "match": true
+  },
+  {
+    "url": "https://kamelifeguide.com/species/herrera-mud-turtle.html",
+    "status": 200,
+    "utc": "2026-11-30T00:36:07.238975+00:00",
+    "sha256": "245e56d3df4b42bc8093c93c56cd27a1cd7f7270bb0e3166963157f887a3be2d",
+    "match": true
+  },
+  {
+    "url": "https://kamelifeguide.com/annainin/index.html",
+    "status": 200,
+    "utc": "2026-11-30T00:36:07.516491+00:00",
+    "sha256": "b14a63790470d9e98bb714bd8bc9895d3abdfb0055803f9424e722e9ba084716",
+    "match": true
+  },
+  {
+    "url": "https://kamelifeguide.com/species-list.html",
+    "status": 200,
+    "utc": "2026-11-30T00:36:07.961372+00:00",
+    "sha256": "31f4dbb7edd26a3d8dcf555c53c874dfe9379799dbb60c4db8e5d8b2ac405cbb",
+    "match": true
+  }
+]

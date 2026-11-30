@@ -2188,7 +2188,7 @@
           "sources": []
         },
         "brumation": {
-          "value": "温帯産だが国内は加温が安全",
+          "value": "北米群の繁殖飼育で休眠例あり。家庭での一律の越冬水温は未確認",
           "verification": "LIKELY",
           "provenance": "expert_consensus",
           "japan_fit": {
@@ -2196,8 +2196,10 @@
             "basis": "",
             "jp_note": ""
           },
-          "last_verified": "2026-08-17",
-          "sources": []
+          "last_verified": "2026-11-30",
+          "sources": [
+            "https://bfn.bsz-bw.de/files/1987/Schrift740.pdf#page=306"
+          ]
         }
       }
     },
@@ -2291,7 +2293,7 @@
           "sources": []
         },
         "brumation": {
-          "value": "温帯産だが国内は加温が安全",
+          "value": "北米群の繁殖飼育で休眠例あり。家庭での一律の越冬水温は未確認",
           "verification": "LIKELY",
           "provenance": "expert_consensus",
           "japan_fit": {
@@ -2299,8 +2301,10 @@
             "basis": "",
             "jp_note": ""
           },
-          "last_verified": "2026-08-17",
-          "sources": []
+          "last_verified": "2026-11-30",
+          "sources": [
+            "https://bfn.bsz-bw.de/files/1987/Schrift740.pdf#page=306"
+          ]
         }
       }
     },
@@ -2389,7 +2393,7 @@
           "sources": []
         },
         "brumation": {
-          "value": "フロリダ産・通年加温",
+          "value": "北米群の繁殖飼育で休眠例あり。家庭での一律の越冬水温は未確認",
           "verification": "LIKELY",
           "provenance": "expert_consensus",
           "japan_fit": {
@@ -2397,8 +2401,10 @@
             "basis": "",
             "jp_note": ""
           },
-          "last_verified": "2026-08-17",
-          "sources": []
+          "last_verified": "2026-11-30",
+          "sources": [
+            "https://bfn.bsz-bw.de/files/1987/Schrift740.pdf#page=306"
+          ]
         }
       }
     },
@@ -2586,7 +2592,7 @@
       },
       "care": {
         "brumation": {
-          "value": "中米熱帯産・冬眠不可",
+          "value": "熱帯群の飼育水温23〜28℃。種別の越冬下限は未確認",
           "verification": "LIKELY",
           "provenance": "expert_consensus",
           "japan_fit": {
@@ -2594,8 +2600,10 @@
             "basis": "",
             "jp_note": "通年加温"
           },
-          "last_verified": "2026-08-17",
-          "sources": []
+          "last_verified": "2026-11-30",
+          "sources": [
+            "https://bfn.bsz-bw.de/files/1987/Schrift740.pdf#page=306"
+          ]
         },
         "water_depth_cm": {
           "value": "浅め＋足がかり",
@@ -3044,7 +3052,7 @@
           ]
         },
         "brumation": {
-          "value": "heated_year_round（冬眠不可）",
+          "value": "熱帯群の飼育水温23〜28℃。種別の越冬下限は未確認",
           "verification": "LIKELY",
           "provenance": "expert_consensus",
           "japan_fit": {
@@ -3052,9 +3060,9 @@
             "basis": "中米〜南米熱帯低地産",
             "jp_note": "通年加温"
           },
-          "last_verified": "2026-08-17",
+          "last_verified": "2026-11-30",
           "sources": [
-            "https://nas.er.usgs.gov/queries/FactSheet.aspx?SpeciesID=3913"
+            "https://bfn.bsz-bw.de/files/1987/Schrift740.pdf#page=306"
           ]
         },
         "water_depth_cm": {

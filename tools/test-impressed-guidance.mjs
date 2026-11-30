@@ -78,5 +78,14 @@ for (const slug of ['spiny-softshell-turtle','smooth-softshell-turtle','florida-
   else delete current[key];
  }
 }
+for (const slug of ['mississippi-mud-turtle', 'eastern-mud-turtle', 'florida-mud-turtle', 'red-cheeked-mud-turtle', 'white-lipped-mud-turtle']) {
+ const current = normalized.species.find(s => s.slug === slug).care.brumation;
+ const old = prior.species.find(s => s.slug === slug).care.brumation;
+ const tropical = ['red-cheeked-mud-turtle', 'white-lipped-mud-turtle'].includes(slug);
+ assert.equal(current.value, tropical ? '熱帯群の飼育水温23〜28℃。種別の越冬下限は未確認' : '北米群の繁殖飼育で休眠例あり。家庭での一律の越冬水温は未確認');
+ assert.deepEqual(current.sources, ['https://bfn.bsz-bw.de/files/1987/Schrift740.pdf#page=306']);
+ assert.equal(current.last_verified, '2026-11-30');
+ for (const key of ['value', 'sources', 'last_verified']) current[key] = old[key];
+}
 assert.deepEqual(normalized,prior,'all other master species/fields unchanged');
 console.log('PASS impressed guidance: FAQ JSON-LD, old failure, temperature meanings, existing links/scripts unchanged, master scope/verification preserved');
