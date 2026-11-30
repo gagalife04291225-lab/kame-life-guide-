@@ -1,0 +1,136 @@
+{
+  "base": "a7a3fb524980873430f38b49fd1b2530e419f2fa",
+  "published": "c5e146fe80075ee285294e8f290559bf4be837b6",
+  "files": [
+    {
+      "url": "https://kamelifeguide.com/annainin/",
+      "path": "annainin/index.html",
+      "status": 200,
+      "final_url": "https://kamelifeguide.com/annainin/",
+      "utc": "2026-11-30T00:43:11.065567+00:00",
+      "sha256": "7c583c0ff143368027deac60c241e13da5b9f965e85dc33fe063e395cd8f4018",
+      "expected_sha256": "7c583c0ff143368027deac60c241e13da5b9f965e85dc33fe063e395cd8f4018",
+      "matches": true
+    },
+    {
+      "url": "https://kamelifeguide.com/data/species-master.json",
+      "path": "data/species-master.json",
+      "status": 200,
+      "final_url": "https://kamelifeguide.com/data/species-master.json",
+      "utc": "2026-11-30T00:43:11.171569+00:00",
+      "sha256": "1d373e563d3f7517190ba6e56c4689598e8afdba05de6251be36ed01999bef7a",
+      "expected_sha256": "1d373e563d3f7517190ba6e56c4689598e8afdba05de6251be36ed01999bef7a",
+      "matches": true
+    },
+    {
+      "url": "https://kamelifeguide.com/shindan/",
+      "path": "shindan/index.html",
+      "status": 200,
+      "final_url": "https://kamelifeguide.com/shindan/",
+      "utc": "2026-11-30T00:43:11.107567+00:00",
+      "sha256": "5eef1ef3173011a5b04a63d2889912345051f4417fb973be98e699b1d27b11c6",
+      "expected_sha256": "5eef1ef3173011a5b04a63d2889912345051f4417fb973be98e699b1d27b11c6",
+      "matches": true
+    },
+    {
+      "url": "https://kamelifeguide.com/shindan/species.js",
+      "path": "shindan/species.js",
+      "status": 200,
+      "final_url": "https://kamelifeguide.com/shindan/species.js",
+      "utc": "2026-11-30T00:43:11.131570+00:00",
+      "sha256": "5c6e3044650ceaf36597a1763cee6ebbabfe0e05448e5cf06a208930d1e5abfa",
+      "expected_sha256": "5c6e3044650ceaf36597a1763cee6ebbabfe0e05448e5cf06a208930d1e5abfa",
+      "matches": true
+    },
+    {
+      "url": "https://kamelifeguide.com/species-list.html",
+      "path": "species-list.html",
+      "status": 200,
+      "final_url": "https://kamelifeguide.com/species-list.html",
+      "utc": "2026-11-30T00:43:11.384613+00:00",
+      "sha256": "91402130274a71697b9ea0ee10530f9c07fc6bb4494b7a6edff1ea4c741a0f71",
+      "expected_sha256": "91402130274a71697b9ea0ee10530f9c07fc6bb4494b7a6edff1ea4c741a0f71",
+      "matches": true
+    },
+    {
+      "url": "https://kamelifeguide.com/species/eastern-mud-turtle.html",
+      "path": "species/eastern-mud-turtle.html",
+      "status": 200,
+      "final_url": "https://kamelifeguide.com/species/eastern-mud-turtle.html",
+      "utc": "2026-11-30T00:43:11.442060+00:00",
+      "sha256": "a8920f6e8129cd9146a49076d5bb1bb33ed648d53427127acb61300a5780b931",
+      "expected_sha256": "a8920f6e8129cd9146a49076d5bb1bb33ed648d53427127acb61300a5780b931",
+      "matches": true
+    },
+    {
+      "url": "https://kamelifeguide.com/species/florida-mud-turtle.html",
+      "path": "species/florida-mud-turtle.html",
+      "status": 200,
+      "final_url": "https://kamelifeguide.com/species/florida-mud-turtle.html",
+      "utc": "2026-11-30T00:43:11.457061+00:00",
+      "sha256": "fccb855ce4a6b1349152e1326a8d66ff66a215fdc0b890547a1042c6f2f6c0a4",
+      "expected_sha256": "fccb855ce4a6b1349152e1326a8d66ff66a215fdc0b890547a1042c6f2f6c0a4",
+      "matches": true
+    },
+    {
+      "url": "https://kamelifeguide.com/species/herrera-mud-turtle.html",
+      "path": "species/herrera-mud-turtle.html",
+      "status": 200,
+      "final_url": "https://kamelifeguide.com/species/herrera-mud-turtle.html",
+      "utc": "2026-11-30T00:43:11.627065+00:00",
+      "sha256": "3bf1ba2cfd424a62e7e3fbf8baed0b7fb8545338529577fa9b1cf32a2dfe3525",
+      "expected_sha256": "3bf1ba2cfd424a62e7e3fbf8baed0b7fb8545338529577fa9b1cf32a2dfe3525",
+      "matches": true
+    },
+    {
+      "url": "https://kamelifeguide.com/species/mississippi-mud-turtle.html",
+      "path": "species/mississippi-mud-turtle.html",
+      "status": 200,
+      "final_url": "https://kamelifeguide.com/species/mississippi-mud-turtle.html",
+      "utc": "2026-11-30T00:43:11.780066+00:00",
+      "sha256": "ef9f83ddb0f8c3a204278e6c961e675191f667ec2c69e9bb45aa87bd8faab7b9",
+      "expected_sha256": "ef9f83ddb0f8c3a204278e6c961e675191f667ec2c69e9bb45aa87bd8faab7b9",
+      "matches": true
+    },
+    {
+      "url": "https://kamelifeguide.com/species/red-cheeked-mud-turtle.html",
+      "path": "species/red-cheeked-mud-turtle.html",
+      "status": 200,
+      "final_url": "https://kamelifeguide.com/species/red-cheeked-mud-turtle.html",
+      "utc": "2026-11-30T00:43:11.806068+00:00",
+      "sha256": "6426255a47b22fce2178155de941f2850ddd1f660f962c1caa00cb2a3d71ef88",
+      "expected_sha256": "6426255a47b22fce2178155de941f2850ddd1f660f962c1caa00cb2a3d71ef88",
+      "matches": true
+    },
+    {
+      "url": "https://kamelifeguide.com/species/striped-mud-turtle.html",
+      "path": "species/striped-mud-turtle.html",
+      "status": 200,
+      "final_url": "https://kamelifeguide.com/species/striped-mud-turtle.html",
+      "utc": "2026-11-30T00:43:11.828066+00:00",
+      "sha256": "18c95fcf5e3766e2a99f67e4d827986f0a89faa58ac265b9c089e303acd30273",
+      "expected_sha256": "18c95fcf5e3766e2a99f67e4d827986f0a89faa58ac265b9c089e303acd30273",
+      "matches": true
+    },
+    {
+      "url": "https://kamelifeguide.com/species/white-lipped-mud-turtle.html",
+      "path": "species/white-lipped-mud-turtle.html",
+      "status": 200,
+      "final_url": "https://kamelifeguide.com/species/white-lipped-mud-turtle.html",
+      "utc": "2026-11-30T00:43:11.936071+00:00",
+      "sha256": "711756b97b78e3c20711cb086fe1946d43b9050720f46cccd9293146683ee362",
+      "expected_sha256": "711756b97b78e3c20711cb086fe1946d43b9050720f46cccd9293146683ee362",
+      "matches": true
+    },
+    {
+      "url": "https://kamelifeguide.com/species/yellow-mud-turtle.html",
+      "path": "species/yellow-mud-turtle.html",
+      "status": 200,
+      "final_url": "https://kamelifeguide.com/species/yellow-mud-turtle.html",
+      "utc": "2026-11-30T00:43:12.101071+00:00",
+      "sha256": "db3af56a3bcf3541cd0a6a22d8f750d2b1addd7429f28561a250f3784fc38897",
+      "expected_sha256": "db3af56a3bcf3541cd0a6a22d8f750d2b1addd7429f28561a250f3784fc38897",
+      "matches": true
+    }
+  ]
+}
