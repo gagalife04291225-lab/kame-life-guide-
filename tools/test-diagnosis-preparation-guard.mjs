@@ -245,6 +245,14 @@ const preserved=source=>[...normalize(source).matchAll(/<a\b[^>]*>|<script\b[^>]
 function checkedGuideMarkup(source, productData) {
  const version=createHash('sha256').update(normalize(productData),'utf8').digest('hex').slice(0,12);
  const exact='<script src="../data/products.js?v='+version+'"></script>';
+ // This article gained one source link and one revised winter answer.
+ if (source === currentGuide) {
+  const reviewedLink = '<a href="https://bfn.bsz-bw.de/files/1987/Schrift740.pdf#page=306">';
+  const faqNow = '飼育水温は23〜28℃が目安です。冬は朝晩も水温計を読み、室温が下がったときにどのくらい変わるか確かめてください。本種が耐えられる最低水温は確認できていません。';
+  assert.equal(source.split(reviewedLink).length, 2);
+  assert.equal(source.split(faqNow).length, 3, 'visible and structured winter answers');
+  source = source.replace(reviewedLink, '').replaceAll(faqNow, '熱帯種のため水温は年間を通じて23〜28℃を維持してください。サーモスタット付き水中ヒーターの使用を強く推奨します。20℃以下は危険です。');
+ }
  const tokens=preserved(source);
  assert.equal(tokens.filter(token=>token===exact).length,1,'products.js version must match the content at that commit');
  return tokens.map(token=>token===exact?'<script src="../data/products.js?v=verified"></script>':token);
