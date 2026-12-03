@@ -1,12 +1,12 @@
 {
  "basking_100w": {
-  "date": "2026-12-01",
+  "date": "2026-12-03",
   "query": "GEX EXOTERRA サングロータイトビーム バスキングスポットランプ 100W",
   "resultCount": 3,
   "outcome": "REFRESHED_EXACT",
   "reason": "maker:GEX,100W,model:PT2138",
   "best": {
-   "itemName": "【3日間限定★フラッシュクーポン実施】GEX サングロー タイトビーム バスキングスポットランプ 100W PT2138 爬虫類 両生類用品 爬虫類用品 ジェッ",
+   "itemName": "【SS期間中エントリーP5倍＆クーポン実施】GEX サングロー タイトビーム バスキングスポットランプ 100W PT2138 爬虫類 両生類用品 爬虫類用品 ",
    "price": 2280,
    "shop": "プロツールショップヤブモト"
   }
@@ -24,15 +24,15 @@
   }
  },
  "basking_75w": {
-  "date": "2026-11-29",
+  "date": "2026-12-03",
   "query": "GEX EXOTERRA サングロー バスキングスポットランプ 75W",
   "resultCount": 10,
   "outcome": "REFRESHED_STRONG",
   "reason": "maker:GEX,75W,series:サングロー",
   "best": {
-   "itemName": "エキゾテラ GEX EXOTERRA サングロー バ ス キングスポットランプ 75W PT2132 昼用集光型 砂漠・熱帯環境テラリウム用 広域スペクトル昼用",
-   "price": 1474,
-   "shop": "hanatomori楽天市場店"
+   "itemName": "エキゾテラ GEX EXOTERRA サングロー バスキングスポットランプ 75W PT2132 昼用集光型 砂漠・熱帯環境テラリウム用 広域ス",
+   "price": 1534,
+   "shop": "Ciel de neige"
   }
  },
  "basking_arcadia_deep_heat_projector": {
@@ -252,13 +252,13 @@
   }
  },
  "filter_canister_xl": {
-  "date": "2026-12-02",
+  "date": "2026-12-03",
   "query": "GEX メガパワー 6090 外部フィルター",
   "resultCount": 10,
   "outcome": "REFRESHED_EXACT",
   "reason": "maker:GEX,model:6090,series:メガパワー",
   "best": {
-   "itemName": "外部フィルター　GEX　メガパワー　6090　水槽用外部フィルター　ジェックス",
+   "itemName": "【12／5限定】当選確率2分の1！1等最大100％　外部フィルター　GEX　メガパワー　6090　水槽用外部フィルター　ジェックス",
    "price": 10200,
    "shop": "charm 楽天市場店"
   }
@@ -284,13 +284,13 @@
   "best": null
  },
  "filter_gex_dustcatch": {
-  "date": "2026-12-02",
+  "date": "2026-12-03",
   "query": "GEX カメ元気 ダストキャッチフィルター",
   "resultCount": 10,
   "outcome": "KEPT_SEARCH_LEGACY_STRONG",
   "reason": "score=6",
   "best": {
-   "itemName": "GEX　カメ元気　ダストキャッチフィルター",
+   "itemName": "【12／5限定】当選確率2分の1！1等最大100％　GEX　カメ元気　ダストキャッチフィルター",
    "price": 2650,
    "shop": "charm 楽天市場店"
   }
@@ -308,13 +308,13 @@
   }
  },
  "filter_small": {
-  "date": "2026-12-02",
+  "date": "2026-12-03",
   "query": "テトラ オートワンタッチフィルター AT-50",
   "resultCount": 10,
   "outcome": "REFRESHED_EXACT",
   "reason": "maker:テトラ,model:AT-50,series:オートワンタッチフィルター",
   "best": {
-   "itemName": "テトラ　外掛けフィルター　オートワンタッチフィルター　AT−50　40〜50cm水槽用　静音　色素吸着能力NO．1　異物ブロック",
+   "itemName": "【12／5限定】当選確率2分の1！1等最大100％　テトラ　外掛けフィルター　オートワンタッチフィルター　AT−50　40〜50cm水槽用　静音　色素吸着能力N",
    "price": 2095,
    "shop": "charm 楽天市場店"
   }
@@ -340,13 +340,13 @@
   }
  },
  "filter_suisaku_turtle_pro_l2": {
-  "date": "2026-12-02",
+  "date": "2026-12-03",
   "query": "水作 タートルフィルター PRO L2",
   "resultCount": 10,
   "outcome": "KEPT_SEARCH_LEGACY_STRONG",
   "reason": "score=6.3",
   "best": {
-   "itemName": "水作　タートルフィルター［PRO］L2　水中フィルター　亀　水質維持",
+   "itemName": "【12／5限定】当選確率2分の1！1等最大100％　水作　タートルフィルター［PRO］L2　水中フィルター　亀　水質維持",
    "price": 3100,
    "shop": "charm 楽天市場店"
   }
@@ -372,9 +372,9 @@
   }
  },
  "fixture_gex_light_stand": {
-  "date": "2026-11-24",
+  "date": "2026-12-03",
   "query": "GEX エキゾテラ ライトスタンド ライトドーム",
-  "resultCount": 4,
+  "resultCount": 5,
   "outcome": "KEPT_SEARCH_LEGACY_STRONG",
   "reason": "score=6.2",
   "best": {
@@ -432,13 +432,13 @@
   }
  },
  "food_dried_shrimp": {
-  "date": "2026-12-02",
+  "date": "2026-12-03",
   "query": "キョーリン カメのごほうび 乾燥川エビ",
   "resultCount": 10,
   "outcome": "REFRESHED_STRONG",
   "reason": "maker:キョーリン,series:カメのごほうび",
   "best": {
-   "itemName": "キョーリン　乾燥川エビ　カメのごほうび　12g　餌　エサ　おやつ　カルシウム　お一人様150点限り",
+   "itemName": "【12／5限定】当選確率2分の1！1等最大100％　キョーリン　乾燥川エビ　カメのごほうび　12g　餌　エサ　おやつ　カルシウム　お一人様150点限り",
    "price": 210,
    "shop": "charm 楽天市場店"
   }
@@ -468,15 +468,15 @@
   }
  },
  "food_gex_tortoise_blend_400": {
-  "date": "2026-11-25",
+  "date": "2026-12-03",
   "query": "GEX EXOTERRA RepDeli リクガメブレンドフード 400g",
-  "resultCount": 2,
+  "resultCount": 3,
   "outcome": "KEPT_SEARCH_LEGACY_STRONG",
   "reason": "score=4.6",
   "best": {
-   "itemName": "GEX EXOTERRA RepDeli リクガメブレンドフード 400g リクガメ本来の食性である草本類が主原料 草食性爬虫類の主食 ポリフェ",
-   "price": 2173,
-   "shop": "ラサンタ"
+   "itemName": "GEX EXOTERRA RepDeli リクガメブレンドフード 400g リクガメ本来の食性である草本類が主原料 草食性爬虫類の主食 ポリフェノールたっぷり ",
+   "price": 2298,
+   "shop": "LifeForest"
   }
  },
  "food_hikari_turtle": {
@@ -492,13 +492,13 @@
   }
  },
  "food_kamepros_healthcare_large_215": {
-  "date": "2026-12-02",
+  "date": "2026-12-03",
   "query": "キョーリン カメプロス ヘルスケア 大スティック 215g",
   "resultCount": 10,
   "outcome": "KEPT_SEARCH_LEGACY_STRONG",
   "reason": "score=6.4",
   "best": {
-   "itemName": "キョーリン　カメプロス　ヘルスケア　大スティック　215g　餌　水棲カメ用　ニオイ・汚れ防止",
+   "itemName": "【12／5限定】当選確率2分の1！1等最大100％　キョーリン　カメプロス　ヘルスケア　大スティック　215g　餌　水棲カメ用　ニオイ・汚れ防止",
    "price": 848,
    "shop": "charm 楽天市場店"
   }
@@ -528,25 +528,25 @@
   }
  },
  "food_kamepros_premium_200": {
-  "date": "2026-12-02",
+  "date": "2026-12-03",
   "query": "キョーリン カメプロス プレミアム 大スティック 200g",
   "resultCount": 10,
   "outcome": "KEPT_SEARCH_LEGACY_STRONG",
   "reason": "score=6.4",
   "best": {
-   "itemName": "キョーリン　カメプロス　プレミアム　大スティック　200g　餌　水棲カメ用　高嗜好性　お一人様30点限り",
+   "itemName": "【12／5限定】当選確率2分の1！1等最大100％　キョーリン　カメプロス　プレミアム　大スティック　200g　餌　水棲カメ用　高嗜好性　お一人様30点限り",
    "price": 1115,
    "shop": "charm 楽天市場店"
   }
  },
  "food_kamepros_premium_550": {
-  "date": "2026-12-02",
+  "date": "2026-12-03",
   "query": "キョーリン カメプロス プレミアム 550g",
   "resultCount": 10,
   "outcome": "KEPT_SEARCH_LEGACY_STRONG",
   "reason": "score=6.4",
   "best": {
-   "itemName": "キョーリン　カメプロス　プレミアム　大スティック　550g　餌　水棲カメ用　高嗜好性　お一人様20点限り",
+   "itemName": "【12／5限定】当選確率2分の1！1等最大100％　キョーリン　カメプロス　プレミアム　大スティック　550g　餌　水棲カメ用　高嗜好性　お一人様20点限り",
    "price": 1960,
    "shop": "charm 楽天市場店"
   }
@@ -688,25 +688,25 @@
   }
  },
  "heater_gex_heatnavi_160": {
-  "date": "2026-12-02",
+  "date": "2026-12-03",
   "query": "GEX NEW セーフカバー ヒートナビ 160",
   "resultCount": 10,
   "outcome": "REFRESHED_STRONG",
   "reason": "maker:GEX,series:セーフカバー",
   "best": {
-   "itemName": "GEX　NEW　セーフカバー　ヒートナビ160　〜60cm水槽用　縦設置可能　ヒーター、サーモ一体型　熱帯魚",
+   "itemName": "【12／5限定】当選確率2分の1！1等最大100％　GEX　NEW　セーフカバー　ヒートナビ160　〜60cm水槽用　縦設置可能　ヒーター、サーモ一体型　熱帯魚",
    "price": 3780,
    "shop": "charm 楽天市場店"
   }
  },
  "heater_gex_heatnavi_220": {
-  "date": "2026-12-02",
+  "date": "2026-12-03",
   "query": "GEX NEW セーフカバー ヒートナビ 220",
   "resultCount": 10,
   "outcome": "KEPT_SEARCH_LEGACY_STRONG",
   "reason": "score=6.8",
   "best": {
-   "itemName": "GEX　NEW　セーフカバー　ヒートナビ220　〜110L水槽用　縦設置可能　ヒーター　サーモ一体型　熱帯魚",
+   "itemName": "【12／5限定】当選確率2分の1！1等最大100％　GEX　NEW　セーフカバー　ヒートナビ220　〜110L水槽用　縦設置可能　ヒーター　サーモ一体型　熱帯魚",
    "price": 4280,
    "shop": "charm 楽天市場店"
   }
@@ -832,25 +832,25 @@
   }
  },
  "media_eheim_2213_coarse": {
-  "date": "2026-12-02",
+  "date": "2026-12-03",
   "query": "エーハイム 2213 粗目フィルターパッド",
   "resultCount": 10,
   "outcome": "KEPT_SEARCH_LEGACY_REJECT",
   "reason": "score=7.2 入数(2),消耗品(ろ材),適合表記(2213)",
   "best": {
-   "itemName": "エーハイム　粗目フィルターパッド　2枚入　2213専用ろ材（ろ材コンテナ専用）",
+   "itemName": "【12／5限定】当選確率2分の1！1等最大100％　エーハイム　粗目フィルターパッド　2枚入　2213専用ろ材（ろ材コンテナ専用）",
    "price": 1070,
    "shop": "charm 楽天市場店"
   }
  },
  "media_eheim_2213_fine": {
-  "date": "2026-12-02",
+  "date": "2026-12-03",
   "query": "エーハイム 2213 細目フィルターパッド",
   "resultCount": 10,
   "outcome": "KEPT_SEARCH_LEGACY_REJECT",
   "reason": "score=6.8 入数(6),消耗品(ろ材),適合表記(2213)",
   "best": {
-   "itemName": "エーハイム　細目フィルターパッド　6枚入　2213専用ろ材（ろ材コンテナ専用）",
+   "itemName": "【12／5限定】当選確率2分の1！1等最大100％　エーハイム　細目フィルターパッド　6枚入　2213専用ろ材（ろ材コンテナ専用）",
    "price": 1520,
    "shop": "charm 楽天市場店"
   }
@@ -904,13 +904,13 @@
   }
  },
  "media_eheim_substrat_pro_1l": {
-  "date": "2026-12-02",
+  "date": "2026-12-03",
   "query": "エーハイム サブストラットプロ レギュラー 1L",
   "resultCount": 10,
   "outcome": "KEPT_SEARCH_LEGACY_STRONG",
   "reason": "score=7.6",
   "best": {
-   "itemName": "エーハイム　サブストラット　プロ　レギュラー　パッケージなし　1L",
+   "itemName": "【12／5限定】当選確率2分の1！1等最大100％　エーハイム　サブストラット　プロ　レギュラー　パッケージなし　1L",
    "price": 1880,
    "shop": "charm 楽天市場店"
   }
@@ -964,25 +964,25 @@
   "best": null
  },
  "shelter_gex_island_loft": {
-  "date": "2026-12-01",
+  "date": "2026-12-03",
   "query": "GEX カメ元気 カメの島 ロフトタイプ",
   "resultCount": 10,
   "outcome": "KEPT_SEARCH_LEGACY_STRONG",
   "reason": "score=4.2",
   "best": {
    "itemName": "ジェックス カメ元気 カメの島ロフトタイプ カメ用浮島 拡張性 陸地シェルター 吸盤固定式 はしご付き 日光浴 組立式",
-   "price": 2544,
-   "shop": "Dream Store78"
+   "price": 1999,
+   "shop": "Homey Shop 楽天市場店"
   }
  },
  "shelter_medium": {
-  "date": "2026-12-02",
+  "date": "2026-12-03",
   "query": "スドー ロックシェルターSP ML",
   "resultCount": 10,
   "outcome": "REFRESHED_STRONG",
   "reason": "maker:スドー,等級ML,series:ロックシェルターsp",
   "best": {
-   "itemName": "スドー　ロックシェルターSP　ML",
+   "itemName": "【12／5限定】当選確率2分の1！1等最大100％　スドー　ロックシェルターSP　ML",
    "price": 1210,
    "shop": "charm 楽天市場店"
   }
@@ -1092,15 +1092,15 @@
   }
  },
  "substrate_grassland_mix": {
-  "date": "2026-11-06",
+  "date": "2026-12-03",
   "query": "GEX EXOTERRA デザートベース 細目 3L",
-  "resultCount": 10,
+  "resultCount": 5,
   "outcome": "REFRESHED_STRONG",
   "reason": "maker:GEX,容量一致,series:デザートベース",
   "best": {
    "itemName": "EXO TERRA エキゾテラ GEX EXOTERRA デザートベース 細目 3L 通水性・通気性がよい天然素材 砂漠・亜熱帯環境 湿度管理",
-   "price": 1009,
-   "shop": "バラエティショップ平和"
+   "price": 1138,
+   "shop": "ラサンタ"
   }
  },
  "substrate_sand_mix": {
@@ -1220,13 +1220,13 @@
   "best": null
  },
  "tank_60": {
-  "date": "2026-12-02",
+  "date": "2026-12-03",
   "query": "水槽 60cm 亀",
   "resultCount": 10,
   "outcome": "KEPT_AVAILABLE_UNVERIFIED",
   "reason": null,
   "best": {
-   "itemName": "亀水�� 爬虫類 亀の水槽 飼育ケース 飼育区域あり 亀用水槽 亀ケージ カメ 大きい ボックス カメ槽 滑り止め 休憩プラットフォーム 脱出防止 爬虫類 両生",
+   "itemName": "亀水槽 爬虫類 亀の水槽 飼育ケース 飼育区域あり 亀用水槽 亀ケージ カメ 大きい ボックス カメ槽 滑り止め 休憩プラットフォーム 脱出防止 爬虫類 両生類",
    "price": 2550,
    "shop": "ヒロモリショップ"
   }
@@ -1244,15 +1244,15 @@
   }
  },
  "thermometer_analog": {
-  "date": "2026-12-02",
+  "date": "2026-12-03",
   "query": "エキゾテラ アナログ温度計 爬虫類",
   "resultCount": 10,
   "outcome": "KEPT_SEARCH_LEGACY_EXACT",
   "reason": "score=7.7",
   "best": {
-   "itemName": "アナログ温度計 PT2465 ExoTerra（エキゾテラ） 爬虫類 両生類 温度管理 アナログ 両面テープ 温度計 トカゲ カエル ヘビ カメ",
-   "price": 710,
-   "shop": "ペットと園芸のホムセントックリ"
+   "itemName": "エキゾテラ GEX EXOTERRA アナログ温度計 PT2465 簡単設置 爬虫類・両生類の温度管理",
+   "price": 978,
+   "shop": "Homey Shop 楽天市場店"
   }
  },
  "thermometer_aqua": {
@@ -1280,13 +1280,13 @@
   }
  },
  "thermometer_dual_probe": {
-  "date": "2026-12-01",
+  "date": "2026-12-03",
   "query": "シンワ測定 デジタル温度計 73117",
   "resultCount": 10,
   "outcome": "REFRESHED_EXACT",
   "reason": "maker:シンワ測定,model:73117,series:シンワ測定",
   "best": {
-   "itemName": "シンワ測定 デジタル温度計 SMART B 73117",
+   "itemName": "【12月5日限定！最大100％ポイントバック】シンワ測定 デジタル温度計 SMART B 73117",
    "price": 2300,
    "shop": "Arclands Online 楽天市場支店"
   }
@@ -1304,9 +1304,9 @@
   }
  },
  "thermometer_wifi": {
-  "date": "2026-11-17",
+  "date": "2026-12-03",
   "query": "INKBIRD WiFi 温湿度計 IBS-TH3",
-  "resultCount": 6,
+  "resultCount": 7,
   "outcome": "REFRESHED_EXACT",
   "reason": "maker:INKBIRD,model:IBS-TH3,series:ibs-th3",
   "best": {
@@ -1328,13 +1328,13 @@
   }
  },
  "thermostat_digital": {
-  "date": "2026-12-02",
+  "date": "2026-12-03",
   "query": "GEX エキゾテラ タイマーサーモ RTT-1",
   "resultCount": 10,
   "outcome": "REFRESHED_EXACT",
   "reason": "maker:GEX,model:RTT-1,series:タイマーサーモ",
   "best": {
-   "itemName": "GEX　エキゾテラ　タイマーサーモ　RTT−1　爬虫類　サーモスタット",
+   "itemName": "【12／5限定】当選確率2分の1！1等最大100％　GEX　エキゾテラ　タイマーサーモ　RTT−1　爬虫類　サーモスタット",
    "price": 9350,
    "shop": "charm 楽天市場店"
   }
@@ -1368,13 +1368,13 @@
   "best": null
  },
  "uvb_compact": {
-  "date": "2026-12-01",
+  "date": "2026-12-03",
   "query": "GEX EXOTERRA レプタイルUVB100 26W",
-  "resultCount": 6,
+  "resultCount": 10,
   "outcome": "REFRESHED_EXACT",
   "reason": "maker:GEX,26W,model:UVB100,series:レプタイルuvb100",
   "best": {
-   "itemName": "【3日間限定★フラッシュクーポン実施】GEX レプタイルUVB100 26W PT2187 爬虫類 両生類用品 爬虫類用品 ジェックス EXO TERRA",
+   "itemName": "【SS期間中エントリーP5倍＆クーポン実施】GEX レプタイルUVB100 26W PT2187 爬虫類 両生類用品 爬虫類用品 ジェックス EXO TERRA",
    "price": 3400,
    "shop": "プロツールショップヤブモト"
   }
@@ -1412,13 +1412,13 @@
   "best": null
  },
  "uvb_t5_desert_12": {
-  "date": "2026-12-01",
+  "date": "2026-12-03",
   "query": "GEX EXOTERRA レプタイルUVB150 26W",
   "resultCount": 10,
   "outcome": "REFRESHED_EXACT",
   "reason": "maker:GEX,26W,model:UVB150,series:レプタイルuvb150",
   "best": {
-   "itemName": "【数量限定フラッシュクーポン 12/1〜3】GEX レプタイルUVB150 26W PT2189 爬虫類 両生類用品 爬虫類用品 ジェックス EXO TERRA",
+   "itemName": "【エントリーP5倍&限定クーポン12/4 20時〜12/10】GEX レプタイルUVB150 26W PT2189 爬虫類 両生類用品 爬虫類用品 ジェックス ",
    "price": 3520,
    "shop": "ハッピードライブヤブモト"
   }
