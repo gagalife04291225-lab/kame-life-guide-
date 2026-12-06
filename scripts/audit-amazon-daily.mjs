@@ -93,7 +93,15 @@ function classify(product,item) {
 async function post(url,body,headers={}) {
   const r=await fetch(url,{method:'POST',redirect:'error',headers:{'Content-Type':'application/json',...headers},
     body:JSON.stringify(body),signal:AbortSignal.timeout(13000)});
-  if(!r.ok){await r.body?.cancel();return {status:r.status};}
+  if(!r.ok){
+    let code='';
+    try{
+      const j=await r.json();
+      const key=j?.errors?.[0]?.code??j?.error??j?.code??j?.__type;
+      if(typeof key==='string'&&/^[A-Za-z][A-Za-z0-9_]{1,60}$/.test(key))code=key;
+    }catch{}
+    return {status:r.status,code};
+  }
   return {status:r.status,data:await r.json()};
 }
 async function run(catalog,env,sleep=wait,request=post) {
@@ -120,7 +128,19 @@ async function run(catalog,env,sleep=wait,request=post) {
     catch{resp={status:0};}
     if(resp.status!==200){
       for(const x of batch)items.push({id:x.asin,flags:['batch_not_verified']});
-      if([401,403,429].includes(resp.status))blocker='catalog_http_'+resp.status;
+      if([401,403,429].includes(resp.status)){
+        blocker='catalog_http_'+resp.status+(resp.code?'_'+resp.code:'');
+        // One reduced resource request distinguishes a rejected resource
+        // combination from general access, without continuing the catalog.
+        if(resp.status===403&&i===0){
+          try{
+            const probe=await request(ITEMS,{itemIds:[batch[0].asin],itemIdType:'ASIN',marketplace:MARKET,
+              partnerTag:TAG,resources:['images.primary.medium']},
+              {Authorization:'Bearer '+token.data.access_token,'x-marketplace':MARKET});
+            blocker+='__minimal_http_'+probe.status+(probe.code?'_'+probe.code:'');
+          }catch{blocker+='__minimal_transport';}
+        }
+      }
       else if(resp.status===0)blocker='catalog_transport';
       continue;
     }
