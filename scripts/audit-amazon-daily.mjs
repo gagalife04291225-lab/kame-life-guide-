@@ -29,16 +29,16 @@ function amounts(v) {
 function compare(expected,title,size,model,unit='') {
   const a=squeeze(expected), b=squeeze(title);
   if(a.length<5||!b)return ['no_name_evidence'];
-  const spec=amounts(expected), titleSpec=amounts(title+' '+size), metaSpec=amounts(unit);
+  const spec=amounts(expected), titleSpec=amounts(title), optionSpec=amounts(size), metaSpec=amounts(unit);
   const flags=[];
   for(const [k,values] of Object.entries(spec)){
     if(!values.size) {
-      if(k==='pack'&&[...titleSpec.pack].some(n=>n>1)) flags.push('pack_review');
+      if(k==='pack'&&[...titleSpec.pack,...optionSpec.pack].some(n=>n>1)) flags.push('pack_review');
       continue;
     }
-    if(!titleSpec[k].size&&!metaSpec[k].size){flags.push(k+'_unconfirmed');continue;}
+    if(!titleSpec[k].size&&!optionSpec[k].size){flags.push(k+'_unconfirmed');}
     if(titleSpec[k].size && [...values].some(v=>!titleSpec[k].has(v))) flags.push(k+'_review');
-    else if(!titleSpec[k].size) flags.push(k+'_unconfirmed');
+    if(optionSpec[k].size && [...values].some(v=>!optionSpec[k].has(v))) flags.push(k+'_size_review');
     // Catalog metadata can contradict the selected variant. Flag it; never
     // infer the site is wrong or replace a link from metadata alone.
     if(metaSpec[k].size&&[...values].some(v=>!metaSpec[k].has(v)))flags.push(k+'_metadata_review');
@@ -90,6 +90,18 @@ function classify(product,item) {
   }
   return {flags:[...flags].sort(),labelsReviewed,named:named.length};
 }
+// Record only closed-set reason codes, never the service's message/body.
+function errorLabel(j) {
+  const reason=new Set(['associatenoteligible','authorizationfailed','invalidassociate','invalidpartnertag',
+    'invalidtoken','tokenexpired','invalidissuer','missingclaim','missingkeyid','unsupportedclient','invalidclient',
+    'missingcredential','unknownoperation','cannotparse','fieldvalidationfailed']);
+  const type=new Set(['accessdeniedexception','unauthorizedexception','validationexception',
+    'resourcenotfoundexception','throttleexception','internalserverexception']);
+  const v=x=>typeof x==='string'?x.split('#').at(-1).toLowerCase():'';
+  const look=values=>values.map(v);
+  return look([j?.reason,j?.errors?.[0]?.reason,j?.errors?.[0]?.code,j?.code,j?.errorCode]).find(x=>reason.has(x))??
+    look([j?.type,j?.__type,j?.errors?.[0]?.type,j?.errors?.[0]?.code,j?.code,j?.error]).find(x=>type.has(x))??'';
+}
 async function post(url,body,headers={}) {
   const r=await fetch(url,{method:'POST',redirect:'error',headers:{'Content-Type':'application/json',...headers},
     body:JSON.stringify(body),signal:AbortSignal.timeout(13000)});
@@ -97,10 +109,7 @@ async function post(url,body,headers={}) {
     let code='';
     try{
       const j=await r.json();
-      const raw=[j?.errors?.[0]?.code,j?.error,j?.code,j?.__type,j?.errorCode,j?.message,j?.errors?.[0]?.message]
-        .filter(x=>typeof x==='string').join(' ');
-      const known=/AssociateNotEligible|AccessDeniedException|AccessDenied|Unauthorized|InvalidPartnerTag|InvalidAssociate|Forbidden|InvalidResource|InvalidParameter|InvalidToken/i.exec(raw);
-      if(known)code=known[0].toLowerCase();
+      code=errorLabel(j);
     }catch{}
     return {status:r.status,code};
   }
@@ -193,6 +202,12 @@ if(process.argv.includes('--test')){
   assert(compare('餌 280g','餌 260g','','').includes('mass_review'));
   assert(compare('フード 12g×3個','フード 12g×1個','','').includes('pack_review'));
   assert(compare('テトラ フード 80g','テトラ フード 80g','80g','','60 g').includes('mass_metadata_review'));
+  assert(compare('テトラ フード 80g','テトラ フード 80g','60g','').includes('mass_size_review'));
+  assert(compare('餌 12g×3個','餌 12g','12g×1個','').includes('pack_size_review'));
+  assert.equal(errorLabel({type:'AccessDeniedException',reason:'AssociateNotEligible'}),'associatenoteligible');
+  assert.equal(errorLabel({type:'AccessDeniedException',reason:'AuthorizationFailed'}),'authorizationfailed');
+  assert.equal(errorLabel({type:'AccessDeniedException',reason:'unexpected private text'}),'accessdeniedexception');
+  assert.equal(errorLabel({message:'unexpected private text'}),'');
   assert(compare('フィルター AT-50','フィルター AT-75','','AT-75').includes('model_review'));
   assert(classify(catalog.products[0],{...item,offersV2:undefined}).flags.includes('no_offer_returned'));
   assert(classify(catalog.products[0],{...item,images:undefined}).flags.includes('no_photo_returned'));
