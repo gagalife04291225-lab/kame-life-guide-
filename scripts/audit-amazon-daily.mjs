@@ -97,8 +97,10 @@ async function post(url,body,headers={}) {
     let code='';
     try{
       const j=await r.json();
-      const key=j?.errors?.[0]?.code??j?.error??j?.code??j?.__type;
-      if(typeof key==='string'&&/^[A-Za-z][A-Za-z0-9_]{1,60}$/.test(key))code=key;
+      const raw=[j?.errors?.[0]?.code,j?.error,j?.code,j?.__type,j?.errorCode,j?.message,j?.errors?.[0]?.message]
+        .filter(x=>typeof x==='string').join(' ');
+      const known=/AssociateNotEligible|AccessDeniedException|AccessDenied|Unauthorized|InvalidPartnerTag|InvalidAssociate|Forbidden|InvalidResource|InvalidParameter|InvalidToken/i.exec(raw);
+      if(known)code=known[0].toLowerCase();
     }catch{}
     return {status:r.status,code};
   }
@@ -134,7 +136,7 @@ async function run(catalog,env,sleep=wait,request=post) {
         // combination from general access, without continuing the catalog.
         if(resp.status===403&&i===0){
           try{
-            const probe=await request(ITEMS,{itemIds:[batch[0].asin],itemIdType:'ASIN',marketplace:MARKET,
+            const probe=await request(ITEMS,{itemIds:[p.some(x=>x.asin==='B000NGQZU0')?'B000NGQZU0':batch[0].asin],itemIdType:'ASIN',marketplace:MARKET,
               partnerTag:TAG,resources:['images.primary.medium']},
               {Authorization:'Bearer '+token.data.access_token,'x-marketplace':MARKET});
             blocker+='__minimal_http_'+probe.status+(probe.code?'_'+probe.code:'');
