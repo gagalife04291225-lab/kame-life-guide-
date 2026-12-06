@@ -1,0 +1,31 @@
+name: Amazon JP daily catalog check
+on:
+  schedule:
+    # 08:17 JST. GitHub may dispatch later.
+    - cron: '17 23 * * *'
+  workflow_dispatch:
+  push:
+    branches: ['dot/amazon-daily-catalog-audit']
+    paths: ['.github/workflows/amazon-daily-catalog-check.yml', 'scripts/audit-amazon-daily.mjs', 'scripts/audit-asin.mjs']
+permissions:
+  contents: read
+concurrency:
+  group: amazon-jp-daily-catalog
+  cancel-in-progress: false
+jobs:
+  catalog:
+    if: github.repository == 'gagalife04291225-lab/kame-life-guide-' && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/dot/amazon-daily-catalog-audit')
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Verify local rules without credentials
+        run: node scripts/audit-amazon-daily.mjs --test
+      - name: Query Amazon JP and report differences only
+        env:
+          AMAZON_CREATORS_CREDENTIAL_ID: ${{ secrets.AMAZON_CREATORS_CREDENTIAL_ID }}
+          AMAZON_CREATORS_CREDENTIAL_SECRET: ${{ secrets.AMAZON_CREATORS_CREDENTIAL_SECRET }}
+          AMAZON_CREATORS_CREDENTIAL_VERSION: ${{ secrets.AMAZON_CREATORS_CREDENTIAL_VERSION }}
+        run: node scripts/audit-amazon-daily.mjs
