@@ -1386,7 +1386,7 @@ const PRODUCTS = {
     asin: 'B002SGX79U',
     rakutenSearchTerm: 'エーハイム クラシック 2217',
     image: '/assets/products/placeholder.webp',
-    why: 'メーカー適合目安90〜150cm水槽（約101〜345L）、流量1000L/h、ろ材容量約6L。大型水棲ガメの高負荷水槽で余裕を取りやすい。2217-NEWはろ材別売のため別途ろ材が必要',
+    why: '50Hz用（2217290）と60Hz用（2217410）は別製品です。購入前に、設置場所の周波数と販売ページの表示が合っているか確認してください。メーカーの適合目安は90〜150cm水槽（約101〜345L）、ポンプの理論上の最大流量は1,000L/h、ろ材容量は約6L。フィルターパッドは付属しますが、エーハイムメックなどのろ材は別売です。',
     rating: 4.9,
     badge: 'Premium',
     recommendedFor: ['fully_aquatic', 'advanced'],
