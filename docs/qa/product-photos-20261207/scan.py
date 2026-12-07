@@ -15,26 +15,26 @@ SITE = 'https://kamelifeguide.com'
 ROOT = Path(__file__).resolve().parents[3]
 FIND = r"""() => {
  const detail = /\/(?:dp|gp\/product)\/([A-Z0-9]{10})(?:[/?#]|$)/i;
- const context = '.sk-card,.setup-product-offer,.prod-card,[data-photo-product],.gear-card,.item,.diy,.gear,.rank-list-item,.amazon-placeholder,.amazon-cta,.info-box,.kid-card,tr,li';
+ const context = '.photo-accessory,.card,.sk-card,.setup-product-offer,.prod-card,[data-photo-product],.gear-card,.item,.diy,.gear,.rank-list-item,.amazon-placeholder,.amazon-cta,.info-box,.kid-card,tr,li';
  const rows = [];
  const boxes = new Map();
  for(const a of document.querySelectorAll('a[href],a[data-asin],a[data-href]')){
    const url = a.dataset.href || a.href || '';
    if (!/amazon\.co\.jp|amzn\.(?:asia|to)|rakuten\.co\.jp/.test(url) && !a.dataset.asin) continue;
-   if (/developers\.rakuten|affiliate\.amazon/.test(url) || a.closest('.sk-card-media,.product-photo,.kame-rakuten-attribution')) continue;
+   if (/developers\.rakuten|affiliate\.amazon/.test(url) || a.closest('.sk-card-media,.product-photo,.kame-rakuten-attribution,.diagnosis-product-photo')) continue;
    const box = a.closest(context) || a.parentElement;
    if (!boxes.has(box)) boxes.set(box,boxes.size + 1);
    const product = a.dataset.productId || box.dataset.skProduct || box.dataset.photoProduct || box.querySelector('.product-photo-slot')?.dataset.photoProduct || '';
    const heading = box.querySelector('.sk-card-name,h2,h3,h4,.gear-name,.rank-list-name,.gear-title,.name,.diy-title');
    const asin = a.dataset.asin || (url.match(detail)||[])[1] || '';
-   const photos = [...box.querySelectorAll('.sk-card-media img,.product-photo img,img.klg-amazon-product-img')];
+   const photos = [...box.querySelectorAll('.card-photo img,.sk-card-media img,.product-photo img,img.klg-amazon-product-img')];
    const photo = photos.find(i => !asin || !i.closest('.product-photo')?.dataset.photoAsin || i.closest('.product-photo').dataset.photoAsin === asin);
    const rect = photo?.getBoundingClientRect();
    const slot=box.querySelector('.product-photo-slot');
-   const expected=!!slot?.dataset.photoExample || !!(slot?.dataset.photoAsin && (!asin || slot.dataset.photoAsin===asin)) || !!box.querySelector('.sk-card-media img');
+   const expected=!!slot?.dataset.categoryPhoto || !!slot?.dataset.photoExample || !!(slot?.dataset.photoAsin && (!asin || slot.dataset.photoAsin===asin)) || !!box.querySelector('.sk-card-media img');
    rows.push({placement:boxes.get(box),shop:/rakuten\.co\.jp/.test(url)?'楽天':'Amazon', id:product, asin:a.dataset.asin || (url.match(detail)||[])[1] || '',
     title:heading?.textContent.trim().slice(0,140) || a.textContent.trim().slice(0,120),scope:box.className||box.tagName,
-    label:a.textContent.trim().slice(0,85), expected,tier:box.dataset.skTier || '', photo:!!photo,
+    label:a.textContent.trim().slice(0,85),kind:photo?.closest('.card-photo')?'owner':photo?.closest('[data-category-photo],[data-photo-example]')?'example':photo?'item':'missing', expected,tier:box.dataset.skTier || '', photo:!!photo,
     decoded:!!(photo?.complete && photo.naturalWidth), visible:!!photo?.getClientRects().length,
     lookup:/amazon\.co\.jp\/s[/?]|search\.rakuten/.test(url), fits:photo?.dataset.auditFits==='yes', shown:!!a.getClientRects().length});
  }
@@ -61,11 +61,13 @@ async def protect(context, local):
         host = urlsplit(r.request.url)
         if r.request.method != 'GET':
             return await r.abort()
+        if host.hostname == 'klg-amazon-photo-staging-20261129.gagalife04291225.workers.dev' and host.path == '/api/amazon-product-images':
+            return await r.continue_()
         if host.hostname in ('thumbnail.image.rakuten.co.jp','image.rakuten.co.jp','m.media-amazon.com'):
             return await r.continue_()
         if host.hostname != 'kamelifeguide.com' or host.path.startswith(('/collect','/g/collect')):
             return await r.abort()
-        if r.request.resource_type in ('image','font','media'):
+        if r.request.resource_type in ('image','font','media') and not host.path.startswith('/assets/kid/'):
             return await r.abort()
         if local:
             f=(ROOT / unquote(host.path.lstrip('/'))).resolve()
@@ -91,8 +93,9 @@ async def run(opts):
                     await p.wait_for_load_state('networkidle', timeout=20000)
                     await p.wait_for_timeout(150)
                     async def capture():
-                        await p.evaluate("""async()=>{const imgs=document.querySelectorAll('.sk-card-media img,.product-photo img'); await Promise.all([...imgs].map(async i=>{i.loading='eager';try{await i.decode()}catch{}})); for(const i of imgs){if(!i.getClientRects().length)continue;i.scrollIntoView({behavior:'instant',block:'nearest',inline:'center'});const r=i.getBoundingClientRect();i.dataset.auditFits=r.width>0&&r.left>=-1&&r.right<=innerWidth+1?'yes':'no'}}""")
+                        await p.evaluate("""async()=>{const imgs=document.querySelectorAll('.card-photo img,.sk-card-media img,.product-photo img'); await Promise.all([...imgs].map(async i=>{i.loading='eager';try{await i.decode()}catch{}})); for(const i of imgs){if(!i.getClientRects().length)continue;i.scrollIntoView({behavior:'instant',block:'nearest',inline:'center'});const r=i.getBoundingClientRect();i.dataset.auditFits=r.width>0&&r.left>=-1&&r.right<=innerWidth+1?'yes':'no'}}""")
                         return await p.evaluate(FIND)
+                    await p.locator('details').evaluate_all('(nodes)=>nodes.forEach(n=>n.open=true)')
                     rows=await capture()
                     for tab in await p.locator('.sk-tab-btn').all():
                         if await tab.is_visible():
@@ -101,10 +104,17 @@ async def run(opts):
                             if len(view)!=len(rows): raise ValueError('Offer count changed on tab switch')
                             for previous, latest in zip(rows,view):
                                 if latest['shown']: previous.update(latest)
-                    return dict(url=url,final=p.url,status=res.status,rows=rows)
+                    links=await p.locator('a[href]').evaluate_all("""a=>[...new Set(a.map(e=>new URL(e.href, document.baseURI)).filter(u=>u.origin===location.origin && (/\\.html$/.test(u.pathname)||u.pathname.endsWith('/'))).map(u=>u.origin+u.pathname.replace(/\\/index\\.html$/, '/')))]""")
+                    return dict(url=url,final=p.url,status=res.status,internal=links,rows=rows)
                 except Exception as e: return dict(url=url,error=str(e)[:240],rows=[])
                 finally: await p.close()
-        results=await asyncio.gather(*(inspect(u) for u in todo))
+        results=[]
+        seen=set()
+        while todo:
+            seen.update(todo)
+            batch=await asyncio.gather(*(inspect(u) for u in todo))
+            results.extend(batch)
+            todo=sorted({link for page in batch for link in page.get('internal',[]) if link not in seen})
         await browser.close()
     with gzip.open(opts.output,'wt',encoding='utf8') as f:
         for row in results:f.write(json.dumps(row,ensure_ascii=False)+'\n')

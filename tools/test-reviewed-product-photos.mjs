@@ -7,8 +7,10 @@ const products = vm.runInNewContext(read('data/products.js') + '; PRODUCTS');
 const photos = vm.runInNewContext(read('js/reviewed-product-photos.js').replace('export const', 'const') + '; reviewedPhotos');
 const evidence = ['seller-review.jsonl','seller-review-followup.jsonl'].flatMap(file =>
   read('docs/qa/product-photos-20261207/' + file).trim().split('\n').map(line => JSON.parse(line)));
-for (const [asin, photo] of Object.entries(photos)) {
-  assert.match(asin, /^[A-Z0-9]{10}$/);
+evidence.push(...read('docs/qa/product-photo-gaps-20261207/seller-review.jsonl').trim().split('\n').map(line => JSON.parse(line)));
+const examples = vm.runInNewContext(read('js/category-photo-examples.js').replace('export const', 'const') + '; categoryPhotos');
+for (const [asin, photo] of Object.entries({...photos, ...examples})) {
+  if (!examples[asin]) assert.match(asin, /^[A-Z0-9]{10}$/);
   const link = new URL(photo.link);
   assert.equal(link.origin, 'https://hb.afl.rakuten.co.jp');
   const item = new URL(link.searchParams.get('pc'));
@@ -19,7 +21,8 @@ for (const [asin, photo] of Object.entries(photos)) {
   if (photo.productId) {
     const p = products[photo.productId];
     assert.equal(p.name, photo.masterName);
-    assert.equal(p.asin, asin);
+    if (examples[asin]) assert.equal(p.id,asin);
+    else assert.equal(p.asin, asin);
     assert.ok(!p.rakutenIdentityHold);
   }
 }

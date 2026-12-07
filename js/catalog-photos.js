@@ -1,6 +1,10 @@
 /* Show an identified item next to its name. All purchases still go through the existing controls. */
 import { reviewedPhotos } from './reviewed-product-photos.js';
 
+import { categoryPhotos } from './category-photo-examples.js';
+
+import { fillAmazonPhotos } from './amazon-photo-fallback.js';
+
 function allowed(url, hosts) {
   try {
     const u = new URL(url);
@@ -56,7 +60,8 @@ function showDiagnosisPhoto(kit) {
     link.rel = 'sponsored nofollow noopener';
     const preview = image.cloneNode(false);
     preview.loading = 'eager';
-    preview.alt = label + 'の商品写真を楽天市場で見る';
+    preview.alt = label + 'の商品写真';
+    if (source.dataset.expiresAt) setTimeout(()=>{if (figure.contains(link)) link.remove();},Math.max(0,Number(source.dataset.expiresAt)-Date.now()));
     preview.addEventListener('error', () => figure.replaceChildren(), {once:true});
     link.append(preview);
     const caption = document.createElement('figcaption');
@@ -64,6 +69,7 @@ function showDiagnosisPhoto(kit) {
     figure.append(link, caption);
     styles();
   }
+  kit.addEventListener('product-photo-ready',refresh);
   kit.addEventListener('click', event => {
     if (event.target.closest('.sk-tab-btn')) refresh();
   });
@@ -72,6 +78,7 @@ function showDiagnosisPhoto(kit) {
 
 export function renderCatalogPhotos(root, products) {
   const targets = root.querySelectorAll('.product-photo-slot, .sk-card[data-sk-product]');
+  const fallback = [];
   for (const el of targets) {
     const kit = el.classList.contains('sk-card');
     if (el.querySelector('.product-photo,.sk-card-media') ||
@@ -83,31 +90,34 @@ export function renderCatalogPhotos(root, products) {
     if (kit && !el.querySelector('a.sk-card-btn[href]')) continue;
     const asin = el.dataset.photoAsin || el.dataset.photoExample || p?.asin;
     if (p && p.asin !== asin) continue;
-    if (el.dataset.photoExample) {
+    if (el.dataset.photoExample || el.dataset.categoryPhoto) {
       const heading = el.previousElementSibling;
-      if (!heading?.matches('.prod-name,.rank-list-name') ||
+      if (!heading?.matches('.prod-name,.rank-list-name,.gear-name,h3') ||
           heading.textContent.replace(/\s/g,'') !== el.dataset.photoHeading.replace(/\s/g,'')) continue;
     }
     // An explicitly missing or revoked master offer must never be restored from an older alias.
     const current = p?.rakutenStatus === 'available' && p.rakutenImageUrl && p.rakutenUrl
       ? {image:p.rakutenImageUrl, link:p.rakutenUrl} : null;
-    const item = reviewedPhotos[asin];
+    const item = el.dataset.categoryPhoto ? categoryPhotos[el.dataset.categoryPhoto] : reviewedPhotos[asin] || (!asin && categoryPhotos[id]);
     const independent = item && ((!p && !id) || (p && item.productId === p.id && item.masterName === p.name &&
       (p.rakutenStatus !== 'available' || p.rakutenItemCode === item.itemCode))) ? item : null;
     if (el.dataset.photoAsin) {
-      const box = el.closest('.item,.amazon-placeholder,.rank-list-item,.gear-card,.info-box,.gear');
+      const box = el.closest('.photo-accessory,.item,.amazon-placeholder,.rank-list-item,.gear-card,.info-box,.gear');
       const matched = box && [...box.querySelectorAll('a')].some(a => a.dataset.asin === asin ||
         [a.getAttribute('href'), a.dataset.href].some(url => url && url.match(/\/dp\/([A-Z0-9]{10})(?:[/?#]|$)/)?.[1] === asin));
       if (!matched) continue;
     }
     const image = picture(current || independent, p?.name || independent?.label || '', kit);
-    if (!image) continue;
+    if (!image) {
+      if (asin && !el.dataset.photoExample && !el.dataset.categoryPhoto) fallback.push({el,asin,kit,label:p?.name || item?.label || '掲載商品'});
+      continue;
+    }
     image.dataset.photoAsin = asin || '';
     styles();
     el.prepend(image);
-    if (el.dataset.photoExample) {
+    if (el.dataset.photoExample || el.dataset.categoryPhoto) {
       const caption = document.createElement('small');
-      caption.textContent = '写真の商品：' + (p?.name || item.label);
+      caption.textContent = '写真の例：' + (p?.name || item.label);
       el.append(caption);
     }
     if (!document.querySelector('a[href="https://developers.rakuten.com/"]')) {
@@ -123,6 +133,7 @@ export function renderCatalogPhotos(root, products) {
       (document.querySelector('footer') || root).append(credit);
     }
   }
+  void fillAmazonPhotos(fallback,styles).catch(()=>{});
   const kit = root.id === 'starter-kit-section' ? root : root.querySelector('#starter-kit-section');
   if (kit) showDiagnosisPhoto(kit);
 }

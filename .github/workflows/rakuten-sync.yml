@@ -269,3 +269,25 @@ jobs:
           path: rakuten-image-audit.json
           retention-days: 7
           if-no-files-found: error
+
+  amazon-photos:
+    needs: sync
+    if: github.event_name == 'schedule' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Refresh identified Amazon product photos
+        run: node scripts/refresh-approved-photos.mjs
+        env:
+          PHOTO_FEED_SIGNING_KEY: ${{ secrets.PHOTO_FEED_SIGNING_KEY }}
+          AMAZON_CREATORS_CREDENTIAL_ID: ${{ secrets.AMAZON_CREATORS_CREDENTIAL_ID }}
+          AMAZON_CREATORS_CREDENTIAL_SECRET: ${{ secrets.AMAZON_CREATORS_CREDENTIAL_SECRET }}
+          AMAZON_CREATORS_CREDENTIAL_VERSION: ${{ secrets.AMAZON_CREATORS_CREDENTIAL_VERSION }}

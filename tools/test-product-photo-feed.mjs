@@ -1,0 +1,22 @@
+import assert from 'node:assert/strict';
+import {webcrypto} from 'node:crypto';
+import worker from '../workers/product-photo-feed/worker.mjs';
+import {endpoint, lifetime} from '../workers/product-photo-feed/catalog.mjs';
+const keys=await webcrypto.subtle.generateKey('Ed25519',true,['sign','verify']);
+const pub=await webcrypto.subtle.exportKey('spki',keys.publicKey);
+let stored;
+const env={FEED_VERIFY_KEY:Buffer.from(pub).toString('base64'),KLG_AMAZON_IMAGES:{async put(k,data){stored=JSON.parse(data);},async get(){return stored;}}};
+const id='B000NGQZU0';
+const sample={url:'https://m.media-amazon.com/images/I/offline-fixture.jpg',detailUrl:'https://www.amazon.co.jp/dp/'+id+'?tag=kamelife090e-22'};
+async function send(feed,signed=true){const body=JSON.stringify(feed), sig=await webcrypto.subtle.sign('Ed25519',keys.privateKey,Buffer.from(body));return worker.fetch(new Request(endpoint+'/refresh',{method:'POST',headers:{'Content-Length':String(Buffer.byteLength(body)),'X-Photo-Signature':signed?Buffer.from(sig).toString('base64'):''},body}),env);}
+const read=async(origin='https://kamelifeguide.com')=>worker.fetch(new Request(endpoint+'/api/amazon-product-images?items='+id,{headers:{Origin:origin}}),env);
+const pack=(pair,checkedAt=Date.now())=>({checkedAt,photos:{[id]:pair}});
+assert.equal((await send(pack(sample),false)).status,403);
+assert.equal((await send(pack(sample,Date.now()-600000))).status,400);
+assert.equal((await send(pack({...sample,detailUrl:sample.detailUrl.replace(id,'B00BF91SQK')}))).status,400);
+assert.equal((await send(pack({...sample,url:'https://example.org/test.jpg'}))).status,400);
+assert.equal((await send(pack(sample))).status,200);
+assert.equal((await (await read()).json()).photos[id].url,sample.url);
+assert.equal((await read('https://other.example')).status,403);
+stored.checkedAt=Date.now()-lifetime;assert.deepEqual((await (await read()).json()).photos,{});
+console.log('8 checks passed: signed feed, origin, identity, provider and expiry');

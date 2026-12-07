@@ -4,6 +4,15 @@ import {readFileSync} from 'node:fs';
 import {execFileSync} from 'node:child_process';
 // Explicitly verified model corrections; unrelated fields remain frozen.
 export function applyReviewedAmazonHolds(before,after){
+ const bowl = before.waterdish_zoomed_ramp_bowl;
+ if (bowl && bowl.asin === 'B00167XQLG') {
+  const current = after.waterdish_zoomed_ramp_bowl;
+  assert.equal(current.asin,'B00BUFVR56');
+  assert.equal(current.affiliateUrl,'https://www.amazon.co.jp/dp/B00BUFVR56?tag=kamelife090e-22');
+  bowl.asin=current.asin;
+  bowl.affiliateUrl=current.affiliateUrl;
+ }
+
  for(const [id,oldAsin,asin,kind,model] of [['uvb_t5_desert_std','B00JZFJ5R0','B00AQU8HAO','10.0','OS5-24'],['uvb_t5_forest_std','B00JZFJ5LQ','B00AQU8GF0','5.0','FS5-24']]){
   const old=before[id],now=after[id];
   assert.equal(old.asin,oldAsin);assert.equal(now.asin,asin);
