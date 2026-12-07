@@ -83,11 +83,13 @@
     h += '<span style="font-weight:700;font-size:.9rem;">' + esc(catLabel) + '</span></div>';
     if (note) h += '<div style="font-size:0.875rem;opacity:.85;line-height:1.7;margin-bottom:6px;">' + esc(note) + '</div>';
     if (primary) {
+      h += '<div class="setup-product-offer"><div class="product-photo-slot" data-photo-product="' + esc(primary.id) + '"></div>';
       h += '<div style="font-size:0.875rem;margin-bottom:6px;">候補: ' + esc(primary.name) + (primary.priceRange ? '<span style="opacity:.6;font-size:0.875rem;">（' + esc(primary.priceRange) + '）</span>' : '') + '</div>';
-      h += '<div>' + buyButtons(primary, 'primary') + '</div>';
+      h += '<div>' + buyButtons(primary, 'primary') + '</div></div>';
     }
     if (alt && (!primary || alt.id !== primary.id)) {
-      h += '<div style="font-size:0.875rem;opacity:.8;margin-top:6px;">代替候補: ' + esc(alt.name) + '　' + buyButtons(alt, 'alt') + '</div>';
+      h += '<div class="setup-product-offer"><div class="product-photo-slot" data-photo-product="' + esc(alt.id) + '"></div>';
+      h += '<div style="font-size:0.875rem;opacity:.8;margin-top:6px;">代替候補: ' + esc(alt.name) + '　' + buyButtons(alt, 'alt') + '</div></div>';
     }
     if (avoid) h += '<div style="font-size:0.875rem;color:#a05252;margin-top:6px;">避けたい仕様: ' + esc(avoid) + '</div>';
     h += '</div>';
@@ -127,6 +129,11 @@
     if (!noLinks) h += renderRakutenAttribution();
     box.innerHTML = h;
     box.hidden = false;
+    if (!noLinks && box.ownerDocument && box.querySelector('.product-photo-slot')) {
+      import('./catalog-photos.js').then(function (module) {
+        module.renderCatalogPhotos(box, PRODUCTS);
+      }).catch(function () { /* Product descriptions remain available. */ });
+    }
 
     // GA4: 正典 affiliate_click（Phase 28-C 統一スキーマ）。リスナーはコンテナ毎に1つ。
     // 静的リンク用トラッカー（affiliate-track-static.js）はガイドページに未読込のため二重計測なし。

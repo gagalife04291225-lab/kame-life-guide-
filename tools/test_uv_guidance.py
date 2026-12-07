@@ -19,7 +19,10 @@ class UVGuidance(unittest.TestCase):
   head = re.search(r'<head>.*?</head>',self.h,re.S).group()
   metadata = re.sub(r'<style\b[^>]*>.*?</style>', '', head, flags=re.S)
   self.assertEqual(hashlib.sha256(metadata.encode()).hexdigest(), '82d84211373c9541b3ad4c6f20c4f1e29b9a05662a74bf69b650b1611163a091')
-  self.assertEqual(hashlib.sha256('\n'.join(re.findall(r'<script\b.*?</script>',self.h,re.S)).encode()).hexdigest(),self.baseline['scripts_sha256'])
+  scripts = re.findall(r'<script\b.*?</script>',self.h,re.S)
+  self.assertEqual(scripts[-1], '<script type="module" src="/js/catalog-photos.js"></script>')
+  self.assertRegex(scripts[-2], r'^<script defer src="/data/products\.js\?v=[a-f0-9]{12}"></script>$')
+  self.assertEqual(hashlib.sha256('\n'.join(scripts[:-2]).encode()).hexdigest(),self.baseline['scripts_sha256'])
  def test_reviewed_product_links_and_safety_sources(self):
   self.assertEqual(re.findall(r'data-asin="([^"]+)"',self.h),self.baseline['asins'])
   sources=['https://zoomed.com/lighting-uvb-education-additional-information/','https://zoomed.com/lighting-uvb-education-what-is-uvb/','https://vcahospitals.com/know-your-pet/turtles-aquatic-housing']

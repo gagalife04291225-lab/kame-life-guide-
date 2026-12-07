@@ -50,7 +50,9 @@ for (const [was, now] of reviewed2217Kit) {
   assert.equal(expectedKit.split(was).length, 2, 'one reviewed EHEIM 2217 edit');
   expectedKit = expectedKit.replace(was, () => now);
 }
-assert.equal(read('js/starter-kit.js'), expectedKit, 'only verified EHEIM 2217 controls differ');
+const photoMount = "  // Add reviewed photos after the actual kit has been mounted (including diagnosis rerenders).\n  if (root.ownerDocument && root.querySelector('.sk-card[data-sk-product]')) {\n    import('./catalog-photos.js').then(function (module) {\n      module.renderCatalogPhotos(root, PRODUCTS);\n    }).catch(function () { /* The existing text and purchase controls stay usable offline. */ });\n  }\n";
+expectedKit = expectedKit.replace('  var _tabCtrl = initSkTabs(root, species, _ctx);', photoMount + '  var _tabCtrl = initSkTabs(root, species, _ctx);');
+assert.equal(read('js/starter-kit.js'), expectedKit, 'reviewed controls and photo mount');
 const sourcedSpecies = reviewedMarshTurtleOrigin(old('shindan/species.js'));
 const priorSpecies = sourcedSpecies.replace(/\{ name: 'オリノコマタマタ'[\s\S]*?\n  \},/, record => record
  .replaceAll("'26〜30℃'", "'通年約26℃（飼育資料の目安）'")
