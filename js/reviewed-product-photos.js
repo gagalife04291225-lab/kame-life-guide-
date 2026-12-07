@@ -464,6 +464,14 @@ export const reviewedPhotos = {
     "link": "https://hb.afl.rakuten.co.jp/hgc/g00pyjhn.nhbnncfa.g00pyjhn.nhbnodd2/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fchanet%2F58959%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fchanet%2Fi%2F10095707%2F&rafcid=wsc_i_is_fa8391ab-300d-4c4c-be83-ca2ddfdc47be",
     "itemCode": "chanet:10095707"
   },
+  "B00FJDV6QU": {
+    "label": "Repashy Veggie Burger 170g",
+    "productId": "food_tortoise_gel",
+    "masterName": "Repashy Veggie Burger 170g",
+    "image": "https://thumbnail.image.rakuten.co.jp/@0_mall/toxtukuri/cabinet/0033/0033-0008.jpg?_ex=128x128",
+    "link": "https://hb.afl.rakuten.co.jp/hgc/g00qov0n.nhbnn6bb.g00qov0n.nhbno764/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Ftoxtukuri%2F0033-00008%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Ftoxtukuri%2Fi%2F10021465%2F&rafcid=wsc_i_is_fa8391ab-300d-4c4c-be83-ca2ddfdc47be",
+    "itemCode": "toxtukuri:10021465"
+  },
   "B00IICNLSU": {
     "label": "パンテオン WH6030（コンパクト入門ケージ）",
     "productId": null,
@@ -695,6 +703,14 @@ export const reviewedPhotos = {
     "image": "https://thumbnail.image.rakuten.co.jp/@0_mall/topcreate/cabinet/0064/0064-00095.jpg?_ex=128x128",
     "link": "https://hb.afl.rakuten.co.jp/hgc/g00pzvcn.nhbnnb21.g00pzvcn.nhbno140/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Ftopcreate%2F0064-00095%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Ftopcreate%2Fi%2F10022717%2F&rafcid=wsc_i_is_fa8391ab-300d-4c4c-be83-ca2ddfdc47be",
     "itemCode": "topcreate:10022717"
+  },
+  "B0858Y7XJX": {
+    "label": "ゼンスイ ソラリウムセット（メタルハライドランプ＋灯具）50W",
+    "productId": "basking_hid_70w",
+    "masterName": "ゼンスイ ソラリウムセット（メタルハライドランプ＋灯具）50W",
+    "image": "https://thumbnail.image.rakuten.co.jp/@0_mall/koiootani/cabinet/02929155/sikuyouhin/imgrc0093809179.jpg?_ex=128x128",
+    "link": "https://hb.afl.rakuten.co.jp/hgc/g00qai0n.nhbnn303.g00qai0n.nhbno1e5/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fkoiootani%2F10027652%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fkoiootani%2Fi%2F10027652%2F&rafcid=wsc_i_is_fa8391ab-300d-4c4c-be83-ca2ddfdc47be",
+    "itemCode": "koiootani:10027652"
   },
   "B08XYJKX15": {
     "label": "キョーリン カメプロス 大スティック 60g",
