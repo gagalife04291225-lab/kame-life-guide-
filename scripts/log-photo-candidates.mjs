@@ -20,10 +20,12 @@ async function checkSearchPage(term) {
     const res = await fetch(url, { redirect: 'follow', signal: AbortSignal.timeout(25000),
       headers: { 'accept-language': 'ja', 'user-agent': 'Mozilla/5.0 (compatible; research)' } });
     const body = res.ok ? await res.text() : '';
-    const hits = [...body.matchAll(/"count"\s*:\s*(\d+)/g)].map(m => Number(m[1])).slice(0, 4);
-    const itemLinks = (body.match(/item\.rakuten\.co\.jp\//g) || []).length;
-    const zero = /該当する商品は見つかりません|検索結果がありません|0件/.test(body);
-    console.log(`  searchPage http=${res.status} bytes=${body.length} count=${JSON.stringify(hits)} itemLinks=${itemLinks} zeroText=${zero}`);
+    const title = (body.match(/<title>([^<]*)<\/title>/) || [, ''])[1].replace(/\s+/g, ' ').trim();
+    const counts = [...body.matchAll(/([\d,]+)\s*件/g)].map(m => m[1]).slice(0, 4);
+    const none = /に一致する商品は見つかりませんでした|該当する商品がありませんでした|検索結果がありませんでした/.test(body);
+    console.log(`  searchPage http=${res.status} bytes=${body.length}`);
+    console.log(`    title=${safe(title).slice(0, 110)}`);
+    console.log(`    件数表記=${JSON.stringify(counts)} 不一致メッセージ=${none}`);
   } catch (error) {
     console.log(`  searchPage FAILED: ${safe(error.message)}`);
   }
