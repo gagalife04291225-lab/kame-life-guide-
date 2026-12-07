@@ -1,0 +1,30 @@
+{
+  "base": "2d983baae68a59463b830ab15871d444acf78c6e",
+  "head": "6e0fac699cbd61d582b103c5cb9dfd852b85be3b",
+  "published": "0b77156d0068b24bd54c7052732d0b22b4e2fb3a",
+  "pagesBuild": "built",
+  "pr": 283,
+  "verifiedAt": "2026-12-07T10:46:36.189210+00:00",
+  "amazonGetItems": {
+    "HTTP403": 10,
+    "notSent": 190
+  },
+  "worker": {
+    "readHTTP": 200,
+    "returnedPhotoCount": 0,
+    "unsignedHTTP": 403,
+    "signedExpiredHTTP": 400,
+    "githubRun": 47802401676
+  },
+  "offline": {
+    "python": 203,
+    "nodeSuites": 34,
+    "result": "PASS"
+  },
+  "evidenceSHA256": {
+    "published-320.jsonl.gz": "5fb54a05ba163f30ec841bd5880c38edf9259c9b869f0738d4d594ac01ea85c2",
+    "published-390.jsonl.gz": "e3e0a7445cbb68f5a547410368bdea9bc714ce20d0432d79c835686fff2f582c",
+    "published-diagnosis.json": "f7d9c1c6aa3726571f8968e057cbab89425b91f596197b9d9ae1221069703e9b",
+    "shared-ledger.jsonl": "e39b1b937feaec5367e5711ee41a00d7f4212f0fbc78c95552176286576df4a0"
+  }
+}
