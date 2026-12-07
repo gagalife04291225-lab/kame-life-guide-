@@ -17,8 +17,11 @@ for (const row of rows) {
     applicationId: process.env.RAKUTEN_APP_ID,
     accessKey: process.env.RAKUTEN_ACCESS_KEY,
     affiliateId: process.env.RAKUTEN_AFFILIATE_ID,
-    keyword: row.term, hits: '12', format: 'json',
+    hits: '12', format: 'json',
   };
+  // An offer already chosen by the daily sync is looked up by its itemCode, so the
+  // photo that is filled in belongs to that exact offer and not to a similar one.
+  if (row.itemCode) params.itemCode = row.itemCode; else params.keyword = row.term;
   if (Object.values(params).some((value) => !value)) throw new Error('Missing required setting');
   url.search = new URLSearchParams(params);
 
@@ -29,13 +32,13 @@ for (const row of rows) {
       redirect: 'error', signal: AbortSignal.timeout(20000),
     });
   } catch (error) {
-    console.log(`### ${row.product} / ${row.term}\n  REQUEST FAILED: ${safe(error.message)}`);
+    console.log(`### ${row.product} / ${row.itemCode || row.term}\n  REQUEST FAILED: ${safe(error.message)}`);
     await sleep(1150);
     continue;
   }
 
   if (!res.ok) {
-    console.log(`### ${row.product} / ${row.term}\n  http=${res.status} (no candidates read)`);
+    console.log(`### ${row.product} / ${row.itemCode || row.term}\n  http=${res.status} (no candidates read)`);
     if ([401, 403, 429, 503].includes(res.status)) break;
     await sleep(1150);
     continue;
@@ -50,7 +53,7 @@ for (const row of rows) {
     }))
     .filter((item) => item.image && item.affiliateUrl);
 
-  console.log(`### ${row.product} / ${row.term}`);
+  console.log(`### ${row.product} / ${row.itemCode ? 'itemCode=' + row.itemCode : row.term}`);
   console.log(`  http=${res.status} total=${data.count ?? 'n/a'} returned=${items.length} usable=${usable.length}`);
   usable.forEach((item, index) => {
     console.log(`  [${index + 1}] ${safe(item.title)}`);
