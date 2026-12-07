@@ -1,6 +1,18 @@
 [
- { "product": "tank_60", "itemCode": "chanet:10092671", "term": "60cm \u6c34\u69fd" },
- { "product": "substrate_gex_terrarium_soil", "itemCode": "petforest:10011895", "term": "\u30c6\u30e9\u30ea\u30a6\u30e0\u30bd\u30a4\u30eb 4kg" },
- { "product": "B0CSSLGH2C", "term": "\u9091\u697d\u30d5\u30a1\u30fc\u30e0 \u30e4\u30b7\u30ac\u30e9" },
- { "product": "B0CSSLGH2C", "term": "THE\u30e4\u30b7\u30ac\u30e9\u30d1\u30a6\u30c0\u30fc" }
+ {
+  "product": "B0CSSLGH2C_recheck",
+  "itemCode": "almeria:15270943"
+ },
+ {
+  "product": "B0CSSLGH2C_maker",
+  "itemCode": "aurafarm:10000028"
+ },
+ {
+  "product": "B0CSSLGH2C",
+  "term": "THE\u30e4\u30b7\u30ac\u30e9 \u6975\u7d30\u76ee 6L"
+ },
+ {
+  "product": "B0CSSLGH2C",
+  "term": "\u30e4\u30b7\u30ac\u30e9 \u6975\u7d30\u76ee 6L \u722c\u866b\u985e"
+ }
 ]
