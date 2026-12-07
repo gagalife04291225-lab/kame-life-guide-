@@ -242,7 +242,7 @@ assert.match(currentGuide,/<td>開始時60cm級・成体90cm級<\/td><td>本種�
 assert.match(currentGuide,/45cmなら11cm/); // Existing body-size-dependent exception must not become a universal juvenile minimum.
 const normalize=source=>source.replace(/\r\n/g,'\n');
 const preserved=source=>[...normalize(source).matchAll(/<a\b[^>]*>|<script\b[^>]*>[\s\S]*?<\/script>/gi)].map(([token])=>token);
-function checkedGuideMarkup(source, productData) {
+function checkedGuideMarkup(source, productData, kitScript) {
  const version=createHash('sha256').update(normalize(productData),'utf8').digest('hex').slice(0,12);
  const exact='<script src="../data/products.js?v='+version+'"></script>';
  // This article gained one source link and one revised winter answer.
@@ -253,13 +253,16 @@ function checkedGuideMarkup(source, productData) {
   assert.equal(source.split(faqNow).length, 3, 'visible and structured winter answers');
   source = source.replace(reviewedLink, '').replaceAll(faqNow, '熱帯種のため水温は年間を通じて23〜28℃を維持してください。サーモスタット付き水中ヒーターの使用を強く推奨します。20℃以下は危険です。');
  }
+ const kitVersion=createHash('sha256').update(normalize(kitScript),'utf8').digest('hex').slice(0,12);
+ const exactKit='<script src="../js/starter-kit.js?v='+kitVersion+'"></script>';
  const tokens=preserved(source);
  assert.equal(tokens.filter(token=>token===exact).length,1,'products.js version must match the content at that commit');
- return tokens.map(token=>token===exact?'<script src="../data/products.js?v=verified"></script>':token);
+ assert.equal(tokens.filter(token=>token===exactKit).length,1,'starter-kit.js version must match the content at that commit');
+ return tokens.map(token=>token===exact?'<script src="../data/products.js?v=verified"></script>':token===exactKit?'<script src="../js/starter-kit.js?v=verified"></script>':token);
 }
-assert.deepEqual(checkedGuideMarkup(currentGuide,read('data/products.js')),
- checkedGuideMarkup(guideBefore,readGuideBase('data/products.js')),
- 'species article links, JS and structured data stay exact except the verified products cache version');
+assert.deepEqual(checkedGuideMarkup(currentGuide,read('data/products.js'),read('js/starter-kit.js')),
+ checkedGuideMarkup(guideBefore,readGuideBase('data/products.js'),readGuideBase('js/starter-kit.js')),
+ 'species article links, JS and structured data stay exact except the two verified asset cache versions');
 
 for (const [route,options] of [
  ['land',[2,0,0,0,0,2,2]],

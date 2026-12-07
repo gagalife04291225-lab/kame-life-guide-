@@ -457,7 +457,7 @@ function _skAttr(v) {
  * - クリック先は必ず「その商品の楽天アフィリエイトURL」。Amazon へは繋がない
  * - 画像が無い商品は空文字を返し、カードは従来表示のまま
  */
-function renderSkCardMedia(p) {
+function renderSkCardMedia(p, disableLink) {
   var src = p && p.rakutenImageUrl;
   if (!src || typeof src !== 'string') return '';
 
@@ -467,7 +467,7 @@ function renderSkCardMedia(p) {
     ' alt="" loading="lazy" decoding="async" width="128" height="128">';
 
   // available のときだけリンク化する（rakutenUrl は available にしか無い）
-  if (p.rakutenStatus === 'available' && p.rakutenUrl) {
+  if (!disableLink && p.rakutenStatus === 'available' && p.rakutenUrl) {
     return '<a class="sk-card-media" href="' + _skAttr(p.rakutenUrl) + '"' +
       ' target="_blank" rel="nofollow sponsored noopener"' +
       ' data-provider="rakuten" data-mode="affiliate"' +
@@ -489,7 +489,10 @@ function renderSkCard(item, speciesName, equipmentKey) {
                 : 'sk-badge-standard';
   var hasUrl = p.affiliateUrl && p.affiliateUrl !== '#';
   // Phase 36: 役割が分かるAmazon文言に統一（tier別の販促文言から、機能明示の文言へ）
-  var amazonCtaText = 'Amazonで在庫・価格を見る →';
+  var eheim2217 = p.id === 'filter_canister_premium' && item.cat === 'filter' &&
+    ((equipmentKey === 'semi_aquatic_medium' && item.tier === 'premium') ||
+     (equipmentKey === 'fully_aquatic' && item.tier === 'standard'));
+  var amazonCtaText = eheim2217 ? 'Amazonで周波数を確認 →' : 'Amazonで在庫・価格を見る →';
 
   // Amazon CTA
   var amazonBtn = hasUrl
@@ -515,17 +518,20 @@ function renderSkCard(item, speciesName, equipmentKey) {
 
   var rakutenBtn = '';
   if (showRakuten) {
+    var isEheimRakuten50 = eheim2217 && p.rakutenItemCode === 'chanet:10034011' &&
+      p.rakutenUrl.indexOf('pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fchanet%2F45560%2F&') !== -1;
     // CASE A: 楽天 available → セカンダリCTA（forest色）
     rakutenBtn = '<a class="sk-card-btn sk-card-btn--rakuten"' +
       ' href="' + p.rakutenUrl + '"' +
       ' target="_blank" rel="noopener noreferrer sponsored"' +
-      ' aria-label="' + p.name + 'を楽天市場で見る"' +
+      ' aria-label="' + p.name + (isEheimRakuten50 ? ' 50Hz用' : '') + 'を楽天市場で見る"' +
       ' data-cat="' + p.category + '" data-species="' + (speciesName||'') + '"' +
       ' data-tier="' + (item.tier||'standard') + '"' +
       ' data-equipment-key="' + (equipmentKey||'') + '" data-product-id="' + p.id + '"' +
       ' data-display-cat="' + _skProductDisplayCat(p, p.category) + '"' +
       ' data-provider="rakuten" data-mode="affiliate"' +
-      ' data-click-url="' + p.rakutenUrl + '">楽天で価格・ポイントを見る →</a>';
+      ' data-click-url="' + p.rakutenUrl + '">' +
+      (isEheimRakuten50 ? '50Hz用を楽天で見る →' : '楽天で価格・ポイントを見る →') + '</a>';
   } else if (showRakSearch) {
     // CASE B\'(search): 楽天検索 → アウトラインセカンダリ
     rakutenBtn = '<a class="sk-card-btn sk-card-btn--rakuten-search"' +
@@ -541,7 +547,13 @@ function renderSkCard(item, speciesName, equipmentKey) {
   } // Case C (pending): show Amazon only — rakutenBtn stays ''
   // CASE D: neither → rakutenBtn = '' (nothing rendered)
 
-  var btn = amazonBtn + rakutenBtn;
+  // 60Hz (2217410): reviewed retailer listing, not an affiliate URL.
+  var eheimRakuten60 = eheim2217
+    ? '<a class="sk-card-btn sk-card-btn--rakuten" data-sk-direct="1"' +
+      ' href="https://item.rakuten.co.jp/chanet/182873/" target="_blank" rel="noopener noreferrer"' +
+      ' aria-label="EHEIM クラシック 2217 60Hz用を楽天市場で見る">60Hz用を楽天で見る →</a>'
+    : '';
+  var btn = eheim2217 ? rakutenBtn + eheimRakuten60 + amazonBtn : amazonBtn + rakutenBtn;
 
   var cardTierCls = item.tier === 'standard' ? ' sk-card--standard'
                  : item.tier === 'premium'  ? ' sk-card--premium'
@@ -563,7 +575,7 @@ function renderSkCard(item, speciesName, equipmentKey) {
 
   return '<div class="sk-card' + cardTierCls + '"' +
     ' data-sk-product="' + p.id + '" data-sk-tier="' + (item.tier || 'standard') + '">' +
-    renderSkCardMedia(p) +
+    renderSkCardMedia(p, eheim2217) +
     '<div class="sk-cat-label-row">' +
       '<div class="sk-cat-label">' + catLabel + '</div>' +
       cvrBadgeHtml +
@@ -1125,6 +1137,7 @@ function mountStarterKit(species, mountId, analyticsCtx) {
 
   // クリックトラッキング
   root.querySelectorAll('.sk-card-btn[href]').forEach(function(a) {
+    if (a.dataset.skDirect === '1') return; // A direct retailer listing is not an affiliate click.
     a.addEventListener('click', function() {
       // Phase 36: Amazon/楽天クリックで該当商品を自動「確認済み」に
       // （リンク自体は無効化せず、従来どおり新しいタブで開く）
