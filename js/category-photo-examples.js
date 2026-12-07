@@ -175,5 +175,83 @@ export const categoryPhotos = {
     "image": "https://thumbnail.image.rakuten.co.jp/@0_mall/petforest/cabinet/japell/japell-15/pf-4972547031426.jpg?_ex=128x128",
     "link": "https://hb.afl.rakuten.co.jp/hgc/g00uirhn.nhbnn600.g00uirhn.nhbno2d9/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fpetforest%2Fpf-4972547031426%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fpetforest%2Fi%2F10011895%2F&rafcid=wsc_i_is_fa8391ab-300d-4c4c-be83-ca2ddfdc47be",
     "itemCode": "petforest:10011895"
+  },
+  "kyorin_hikari_crest_turtle_250": {
+    "label": "キョーリン ひかりクレスト タートル 250g",
+    "image": "https://thumbnail.image.rakuten.co.jp/@0_mall/chanet/cabinet/123/11875-1.jpg?_ex=128x128",
+    "link": "https://hb.afl.rakuten.co.jp/hgc/g00pyjhn.nhbnncfa.g00pyjhn.nhbnodd2/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fchanet%2F11875%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fchanet%2Fi%2F10013688%2F&rafcid=wsc_i_is_fa8391ab-300d-4c4c-be83-ca2ddfdc47be",
+    "itemCode": "chanet:10013688"
+  },
+  "gex_reptile_uvb150_26w": {
+    "label": "GEX エキゾテラ レプタイルUVB150 26W",
+    "image": "https://thumbnail.image.rakuten.co.jp/@0_mall/chanet/cabinet/1683/168089-1.jpg?_ex=128x128",
+    "link": "https://hb.afl.rakuten.co.jp/hgc/g00pyjhn.nhbnncfa.g00pyjhn.nhbnodd2/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fchanet%2F168089%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fchanet%2Fi%2F10259387%2F&rafcid=wsc_i_is_fa8391ab-300d-4c4c-be83-ca2ddfdc47be",
+    "itemCode": "chanet:10259387"
+  },
+  "gex_reptile_uvb100_26w": {
+    "label": "GEX エキゾテラ レプタイルUVB100 26W",
+    "image": "https://thumbnail.image.rakuten.co.jp/@0_mall/chanet/cabinet/1683/168087-1.jpg?_ex=128x128",
+    "link": "https://hb.afl.rakuten.co.jp/hgc/g00pyjhn.nhbnncfa.g00pyjhn.nhbnodd2/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fchanet%2F168087%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fchanet%2Fi%2F10259385%2F&rafcid=wsc_i_is_fa8391ab-300d-4c4c-be83-ca2ddfdc47be",
+    "itemCode": "chanet:10259385"
+  },
+  "kotobuki_superturbo_triplebox600": {
+    "label": "コトブキ スーパーターボ トリプルボックス600",
+    "image": "https://thumbnail.image.rakuten.co.jp/@0_mall/chanet/cabinet/195/19584-1.jpg?_ex=128x128",
+    "link": "https://hb.afl.rakuten.co.jp/hgc/g00pyjhn.nhbnncfa.g00pyjhn.nhbnodd2/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fchanet%2F19584%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fchanet%2Fi%2F10030289%2F&rafcid=wsc_i_is_fa8391ab-300d-4c4c-be83-ca2ddfdc47be",
+    "itemCode": "chanet:10030289"
+  },
+  "gex_glassteria600": {
+    "label": "GEX グラステリア600（60×30×40cm）",
+    "image": "https://thumbnail.image.rakuten.co.jp/@0_mall/chanet/cabinet/663/65899-1.jpg?_ex=128x128",
+    "link": "https://hb.afl.rakuten.co.jp/hgc/g00pyjhn.nhbnncfa.g00pyjhn.nhbnodd2/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fchanet%2F65899%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fchanet%2Fi%2F10118925%2F&rafcid=wsc_i_is_fa8391ab-300d-4c4c-be83-ca2ddfdc47be",
+    "itemCode": "chanet:10118925"
+  },
+  "gex_grande_custom600": {
+    "label": "GEX 上部フィルター グランデカスタム600",
+    "image": "https://thumbnail.image.rakuten.co.jp/@0_mall/chanet/cabinet/147/14784-1.jpg?_ex=128x128",
+    "link": "https://hb.afl.rakuten.co.jp/hgc/g00pyjhn.nhbnncfa.g00pyjhn.nhbnodd2/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fchanet%2F14784%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fchanet%2Fi%2F10018609%2F&rafcid=wsc_i_is_fa8391ab-300d-4c4c-be83-ca2ddfdc47be",
+    "itemCode": "chanet:10018609"
+  },
+  "kotobuki_powerbox_v900": {
+    "label": "コトブキ パワーボックス V900（60〜90cm水槽用）",
+    "image": "https://thumbnail.image.rakuten.co.jp/@0_mall/chanet/cabinet/3057/305241-1.jpg?_ex=128x128",
+    "link": "https://hb.afl.rakuten.co.jp/hgc/g00pyjhn.nhbnncfa.g00pyjhn.nhbnodd2/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fchanet%2F305241%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fchanet%2Fi%2F11140656%2F&rafcid=wsc_i_is_fa8391ab-300d-4c4c-be83-ca2ddfdc47be",
+    "itemCode": "chanet:11140656"
+  },
+  "kotobuki_leglass_flat_f600s": {
+    "label": "コトブキ レグラスフラット F-600S（浅型）",
+    "image": "https://thumbnail.image.rakuten.co.jp/@0_mall/plantstech/cabinet/141/13707-1.jpg?_ex=128x128",
+    "link": "https://hb.afl.rakuten.co.jp/hgc/g00ukygn.nhbnnbd9.g00ukygn.nhbnoe51/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fplantstech%2F13707%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fplantstech%2Fi%2F10000789%2F&rafcid=wsc_i_is_fa8391ab-300d-4c4c-be83-ca2ddfdc47be",
+    "itemCode": "plantstech:10000789"
+  },
+  "kotobuki_leglass_flat_f900l": {
+    "label": "コトブキ レグラスフラット F-900L（90×45×45cm）",
+    "image": "https://thumbnail.image.rakuten.co.jp/@0_mall/auc-tropicalworld/cabinet/03308566/03308750/03308809/img59163205.jpg?_ex=128x128",
+    "link": "https://hb.afl.rakuten.co.jp/hgc/g00rr6wn.nhbnn72e.g00rr6wn.nhbno2e4/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fauc-tropicalworld%2Fktks1826%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fauc-tropicalworld%2Fi%2F10000086%2F&rafcid=wsc_i_is_fa8391ab-300d-4c4c-be83-ca2ddfdc47be",
+    "itemCode": "auc-tropicalworld:10000086"
+  },
+  "gex_marina900_slim": {
+    "label": "GEX マリーナ900 スリム（90cm水槽）",
+    "image": "https://thumbnail.image.rakuten.co.jp/@0_mall/chanet/cabinet/2937/293296-1.jpg?_ex=128x128",
+    "link": "https://hb.afl.rakuten.co.jp/hgc/g00pyjhn.nhbnncfa.g00pyjhn.nhbnodd2/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fchanet%2F293296%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fchanet%2Fi%2F11109963%2F&rafcid=wsc_i_is_fa8391ab-300d-4c4c-be83-ca2ddfdc47be",
+    "itemCode": "chanet:11109963"
+  },
+  "gex_kame_genki_probio180": {
+    "label": "GEX カメ元気 プロバイオフード 180g",
+    "image": "https://thumbnail.image.rakuten.co.jp/@0_mall/dailyplus-onlineshop/cabinet/gazou001pic/systempic037/s01bxvihrm1.jpg?_ex=128x128",
+    "link": "https://hb.afl.rakuten.co.jp/hgc/g00uvcun.nhbnn3da.g00uvcun.nhbno8e5/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fdailyplus-onlineshop%2Fs01bxvihrm%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fdailyplus-onlineshop%2Fi%2F10012277%2F&rafcid=wsc_i_is_fa8391ab-300d-4c4c-be83-ca2ddfdc47be",
+    "itemCode": "dailyplus-onlineshop:10012277"
+  },
+  "sudo_tortoise_food_700": {
+    "label": "スドー ハープクラフト トータスフード 700g",
+    "image": "https://thumbnail.image.rakuten.co.jp/@0_mall/chanet/cabinet/147/14631-1.jpg?_ex=128x128",
+    "link": "https://hb.afl.rakuten.co.jp/hgc/g00pyjhn.nhbnncfa.g00pyjhn.nhbnodd2/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fchanet%2F14631%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fchanet%2Fi%2F10018525%2F&rafcid=wsc_i_is_fa8391ab-300d-4c4c-be83-ca2ddfdc47be",
+    "itemCode": "chanet:10018525"
+  },
+  "sudo_wet_shelter_m": {
+    "label": "スドー ウェットシェルター M",
+    "image": "https://thumbnail.image.rakuten.co.jp/@0_mall/chanet/cabinet/165/16226-1.jpg?_ex=128x128",
+    "link": "https://hb.afl.rakuten.co.jp/hgc/g00pyjhn.nhbnncfa.g00pyjhn.nhbnodd2/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fchanet%2F16226%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fchanet%2Fi%2F10018933%2F&rafcid=wsc_i_is_fa8391ab-300d-4c4c-be83-ca2ddfdc47be",
+    "itemCode": "chanet:10018933"
   }
 };

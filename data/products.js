@@ -88,7 +88,7 @@ const PRODUCTS = {
 
   tank_60: {
     id: 'tank_60',
-    name: '水槽 60cm規格',
+    name: 'GEX マリーナ60cm水槽 MR600BKST-N',
     category: 'enclosure',
     tier: 'budget',
     priceRange: '¥3,000–8,000',
@@ -96,17 +96,18 @@ const PRODUCTS = {
     asin: 'B09TF6B5P4',
     rakutenSearchTerm: '水槽 60cm 亀',
     image: '/assets/products/placeholder.webp',
-    why: '小型水棲ガメの基本飼育容器。水換えしやすい横長タイプ',
+    why: '小型水棲ガメの基本飼育容器。60×30×36cm・約57Lの横長タイプで水換えしやすい。メーカーは「マリーナ水槽で爬虫類を飼育する場合、保温球や紫外線球を設置すると枠の変形や変色につながる場合がある」と案内しているため、ランプは枠に触れない位置に設置する',
     rating: 4.1,
     badge: 'Budget Pick',
     recommendedFor: ['semi_aquatic_small', 'japanese_pond'],
-    rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00pyjhn.nhbnncfa.g00pyjhn.nhbnodd2/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fchanet%2F59306%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fchanet%2Fi%2F10092671%2F&rafcid=wsc_i_is_fa8391ab-300d-4c4c-be83-ca2ddfdc47be',
+    rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00pyjhn.nhbnncfa.g00pyjhn.nhbnodd2/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fchanet%2F269467%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fchanet%2Fi%2F11078587%2F&rafcid=wsc_i_is_fa8391ab-300d-4c4c-be83-ca2ddfdc47be',
     rakutenStatus: 'available',
-    rakutenItemCode: 'chanet:10092671',
-    rakutenPrice: 5600,
+    rakutenItemCode: 'chanet:11078587',
+    rakutenPrice: 4200,
     rakutenShop: 'charm 楽天市場店',
-    rakutenConfidence: 8.8,
-    rakutenLastUpdated: '2026-08-29',
+    rakutenConfidence: null,
+    rakutenLastUpdated: '2026-12-07',
+    rakutenImageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/chanet/cabinet/2697/269467-1.jpg?_ex=128x128',
   },
 
   tank_90: {

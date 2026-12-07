@@ -1,9 +1,16 @@
 import { createPrivateKey, sign } from 'node:crypto';
 import { endpoint, identity, validPair } from '../workers/product-photo-feed/catalog.mjs';
+import { describeCreatorsError } from './creators-api-error.mjs';
 const fold = text=>String(text || '').normalize('NFKC').toLowerCase().replace(/[\s‐−－-]+/g,'');
 async function post(url, body, headers={}) {
   const res=await fetch(url,{method:'POST',redirect:'error',signal:AbortSignal.timeout(15000),headers:{'Content-Type':'application/json',...headers},body});
-  if (!res.ok) { await res.body?.cancel(); throw Error('HTTP '+res.status); }
+  if (!res.ok) {
+    // Read the body only to classify it. describeCreatorsError returns enumerated
+    // values and fixed text, so nothing from the response reaches the log.
+    let text=''; try { text=await res.text(); } catch {}
+    if (url.startsWith('https://creatorsapi.amazon/')) console.error(describeCreatorsError(res.status, text));
+    throw Error('HTTP '+res.status);
+  }
   return res.json();
 }
 async function refresh() {

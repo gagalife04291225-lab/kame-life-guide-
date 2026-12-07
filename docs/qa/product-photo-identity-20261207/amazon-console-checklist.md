@@ -149,3 +149,55 @@ Amazonが返す `type` / `reason` を出力していない。
 - Amazon側の実装変更（禁止事項）
 - 新規の有料サービス契約（禁止事項）
 - 認証情報の値の出力（本書にも記録にも無い）
+
+---
+
+## 7. 403の `reason` を記録する診断（2026-12-07 追加・実APIは叩いていない）
+
+これまで 403 の原因を特定できなかったのは、`scripts/refresh-approved-photos.mjs` の
+`post()` が `HTTP 403` を投げる前に**応答本文を破棄していた**ため。
+Amazon は原因を `reason` フィールドで返すので、その1語だけを読めば切り分けられる。
+
+**追加したもの**
+
+| ファイル | 役割 |
+|---|---|
+| `scripts/creators-api-error.mjs` | 応答の `type` / `reason` **だけ**を公式の列挙と突き合わせ、分類と対処を返す |
+| `tools/test-creators-api-error.mjs` | 公式のサンプル payload 10種＋異常系8種のオフラインテスト（18 checks） |
+
+**出力の安全性（テストで強制している）**
+
+- 出力するのは **公式に定義された列挙値と固定英文だけ**。
+- 応答本文・`message`・トークン・資格情報・パートナータグは**1文字も出力しない**
+  （敵対的な payload に秘密文字列を混ぜたケースで、ログ行に現れないことを assert している）。
+- 未知の `type` / `reason` は `unlisted` に潰す（将来のコード名でも本文を混入できない）。
+- 分類器は `process.env` を読まない（ソースに対して assert している）。
+
+**出力例**
+
+```
+CREATORS_API_ERROR status=403 type=AccessDeniedException reason=AssociateNotEligible category=eligibility :: ...
+CREATORS_API_ERROR status=403 type=AccessDeniedException reason=AuthorizationFailed  category=authorization :: ...
+```
+
+`category` が `eligibility` なら §1、`authorization` なら §2、`partner_tag` なら §3 を見る。
+
+## 8. 復旧後の再開計画（所有者のアカウント確認後に実行する）
+
+**実APIの再試行は、§1〜§4で原因が解消したと所有者が確認してから。** それまでは叩かない。
+
+Amazon の公式レート（[API Rates](https://affiliate.amazon.co.jp/creatorsapi/docs/en-us/concepts/api-rates)）:
+資格情報の発行直後は **1 TPS / 8,640 TPD**。**`getItems` は ASIN を何件入れても1トランザクション**。
+上限は出荷売上に応じて引き上げられる。
+
+| 段階 | 対象 | 判定 | 次へ進む条件 |
+|---:|---|---|---|
+| 1 | **許可済みASIN 1件**のみで `getItems` を1回 | HTTP 200 か、§7の診断行が出るか | 200 が返り、画像URLと商品名が一致する |
+| 2 | 10件 | 1トランザクション。失敗時は診断行で分類 | 10件すべて identity 照合を通る |
+| 3 | 50件 | 同上 | 既存の `validPair` / `identity` 検証を全件通過 |
+| 4 | 全ASIN（現在200件） | 1回あたり上限件数に注意して分割 | 日次処理に戻す |
+
+- 各段階の間隔は**1日以上**空ける（TPDを消費しきらないため）。
+- 失敗したら**その段階で止める**。次の段階へ進まない。
+- どの段階でも、画像URLの保存期間（アソシエイト規約 (h) の24時間）の扱いは
+  既存の実装（Workerが参照を保持し、画像そのものは保存しない）のまま変えない。
