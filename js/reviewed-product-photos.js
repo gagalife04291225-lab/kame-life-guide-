@@ -736,6 +736,14 @@ export const reviewedPhotos = {
     "link": "https://hb.afl.rakuten.co.jp/hgc/g00s0xen.nhbnnc19.g00s0xen.nhbnoa0f/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fscbmitsuokun1972%2F4972547044662%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fscbmitsuokun1972%2Fi%2F10084737%2F&rafcid=wsc_i_is_fa8391ab-300d-4c4c-be83-ca2ddfdc47be",
     "itemCode": "scbmitsuokun1972:10084737"
   },
+  "B07TYN8584": {
+    "label": "ThermoPro TP-49 温湿度計",
+    "productId": "thermometer_digital",
+    "masterName": "デジタル温湿度計",
+    "image": "https://thumbnail.image.rakuten.co.jp/@0_mall/coco26/cabinet/rakuk100_0063/b07tyn858400.jpg?_ex=128x128",
+    "link": "https://hb.afl.rakuten.co.jp/hgc/g00ujkun.nhbnn12f.g00ujkun.nhbno305/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fcoco26%2Fb07tyn8584%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fcoco26%2Fi%2F10312489%2F&rafcid=wsc_i_is_fa8391ab-300d-4c4c-be83-ca2ddfdc47be",
+    "itemCode": "coco26:10312489"
+  },
   "B07ZMC69P7": {
     "label": "ピタッとランド L（吸盤式バスキング台）",
     "productId": null,

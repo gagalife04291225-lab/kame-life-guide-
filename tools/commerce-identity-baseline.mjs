@@ -78,6 +78,28 @@ export function reviewedInkbirdText(source){
   return block.replace(oldLine,`    rakutenSearchTerm: '${INKBIRD_SEARCH}',\n${INKBIRD_HOLD_COMMENT}\n    rakutenIdentityHold: true,`);
  });
 }
+// 2026-12-07 Owner approved. thermometer_digital resolves to a ThermoPro TP-49
+// on Amazon, but the offer the feed had chosen was an unbranded generic
+// hygrometer: a different product. The wrong offer is removed and the search
+// term carries the model number so the retailer route reaches the same product.
+const THERMOPRO_ID='thermometer_digital';
+const THERMOPRO_SEARCH='ThermoPro TP-49';
+export function reviewedThermoProText(source){
+ return source.replace(/(^  thermometer_digital: {\r?\n)[\s\S]*?(?=^  },)/m,block=>{
+  const oldLine="    rakutenSearchTerm: 'デジタル 温湿度計 爬虫類',";
+  assert.equal(block.split(oldLine).length,2,'expected original ThermoPro search term');
+  return block.replace(oldLine,`    rakutenSearchTerm: '${THERMOPRO_SEARCH}',`);
+ });
+}
+function applyReviewedThermoProTp49(before,after){
+ const old=before[THERMOPRO_ID],now=after[THERMOPRO_ID];
+ if(!old&&!now)return;
+ assert.equal(now.rakutenStatus,'search');
+ for(const key of RAKUTEN_FEED_KEYS.filter(key=>key!=='rakutenStatus'))assert.equal(now[key],null,THERMOPRO_ID+' cleared '+key);
+ assert.equal(now.rakutenSearchTerm,THERMOPRO_SEARCH);
+ old.rakutenSearchTerm=THERMOPRO_SEARCH;
+ for(const key of RAKUTEN_FEED_KEYS)old[key]=now[key];
+}
 function applyReviewedInkbirdHold(before,after){
  const old=before[INKBIRD_ID],now=after[INKBIRD_ID];
  if(!old&&!now)return;
@@ -179,10 +201,11 @@ export function applyCommittedRakutenSync(before,after,root){
  assert.deepEqual(Object.keys(committed),Object.keys(before));
  assert.deepEqual(Object.keys(after),Object.keys(before));
  applyReviewedInkbirdHold(before,after);
+ applyReviewedThermoProTp49(before,after);
  applyReviewedEheim2217(before,after);
  for(const [id,product] of Object.entries(before))for(const key of RAKUTEN_FEED_KEYS){
   // The exact hold was validated above; all other products remain pinned to the trusted feed.
-  if(id===INKBIRD_ID)continue;
+  if(id===INKBIRD_ID||id===THERMOPRO_ID)continue;
   const pinned=committed[id],actual=after[id];
   assert.equal(Object.hasOwn(actual,key),Object.hasOwn(pinned,key),id+' committed feed presence '+key);
   assert.deepEqual(actual[key],pinned[key],id+' committed feed '+key);
