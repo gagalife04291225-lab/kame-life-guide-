@@ -279,7 +279,7 @@ const PRODUCTS = {
     rating: null,
     badge: null,
     recommendedFor: ['semi_aquatic_small', 'semi_aquatic_medium'],
-    rakutenSearchTerm: 'GEX タートルバンク M PT3801',
+    rakutenSearchTerm: 'エキゾテラ タートルバンク',
     rakutenUrl: null,
     rakutenStatus: 'search',
     rakutenItemCode: null,
@@ -442,8 +442,10 @@ const PRODUCTS = {
     affiliateUrl: 'https://www.amazon.co.jp/dp/B09T96TPHJ?tag=kamelife090e-22',
     asin: 'B09T96TPHJ',
     rakutenUrl: null,
-    rakutenStatus: 'search',
+    rakutenStatus: 'pending',
     rakutenSearchTerm: 'Arcadia T5 6% UVB 爬虫類',
+    // 楽天に同一商品が無いことを確認済み（2026-12-07）。別商品へ誘導しないため楽天導線を出さない。
+    rakutenIdentityHold: true,
     image: '/assets/products/placeholder.webp',
     why: '森林・湿潤系ガメに向く中強度UVB。発色が自然で観察用としても見やすい',
     rating: 4.5,
@@ -3353,8 +3355,10 @@ const PRODUCTS = {
     badge: 'Budget Pick',
     recommendedFor: ['beginner', 'tortoise_forest', 'box_turtle'],
     rakutenUrl: null,
-    rakutenStatus: 'search',
+    rakutenStatus: 'pending',
     rakutenSearchTerm: 'カトルボーン 甲イカ 亀 カルシウム',
+    // 楽天に同一商品が無いことを確認済み（2026-12-07）。別商品へ誘導しないため楽天導線を出さない。
+    rakutenIdentityHold: true,
   },
 
   supplement_probiotics: {
