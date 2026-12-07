@@ -1,7 +1,198 @@
 [
-  { "product": "supplement_mineral_block", "term": "カトルボーン 甲イカ 亀 カルシウム" },
-  { "product": "shelter_turtle_dock_m", "term": "GEX タートルバンク M PT3801" },
-  { "product": "shelter_turtle_dock_m", "term": "エキゾテラ タートルバンク" },
-  { "product": "uvb_t5_tropical_6", "term": "Arcadia T5 6% UVB 爬虫類" },
-  { "product": "uvb_t5_tropical_6", "term": "アーケディア" }
+ {
+  "product": "B004HH8HDY",
+  "term": "コトブキ アクアリスト 1200"
+ },
+ {
+  "product": "B004HH8HDY",
+  "term": "コトブキ工芸 アクアリスト KC-1200LT"
+ },
+ {
+  "product": "B09KLRGC1Y",
+  "term": "INKBIRD 水温計 Bluetooth"
+ },
+ {
+  "product": "B09KLRGC1Y",
+  "term": "INKBIRD IBS-P01B"
+ },
+ {
+  "product": "B0CZ42FLXM",
+  "term": "INKBIRD IBS-TH3 PLUS"
+ },
+ {
+  "product": "B01F654UHM",
+  "term": "Zoo Med コルクバーク"
+ },
+ {
+  "product": "B01F654UHM",
+  "term": "ズーメッド ナチュラルコルクバーク ラウンド"
+ },
+ {
+  "product": "B0CDLG5XF3",
+  "term": "爬虫類ケージ 120cm スライドドア"
+ },
+ {
+  "product": "B07PGZN9CF",
+  "term": "エキゾテラ フォレストバーク 8.8L"
+ },
+ {
+  "product": "B07TYN8584",
+  "term": "デジタル温湿度計 爬虫類"
+ },
+ {
+  "product": "B00FJDV6QU",
+  "term": "Repashy ベジバーガー"
+ },
+ {
+  "product": "B00FJDV6QU",
+  "term": "レパシー ベジバーガー"
+ },
+ {
+  "product": "B0BMKZGZQ1",
+  "term": "セラミックヒートランプ 100W"
+ },
+ {
+  "product": "B005J94WEM",
+  "term": "ジクラ 万能ヤシガラマット 細目"
+ },
+ {
+  "product": "B0CJM4TL3Q",
+  "term": "赤玉土 小粒 14L"
+ },
+ {
+  "product": "B000NGQZU0",
+  "term": "テトラ レプトフィルター 10i"
+ },
+ {
+  "product": "B00XVP3TPO",
+  "term": "水作 大磯砂"
+ },
+ {
+  "product": "B09VCJP5SK",
+  "term": "非接触 赤外線温度計 爬虫類"
+ },
+ {
+  "product": "B0858Y7XJX",
+  "term": "ゼンスイ ソラリウム 50W"
+ },
+ {
+  "product": "B00I0MM9MC",
+  "term": "あかぎ園芸 赤玉土 小粒 20L"
+ },
+ {
+  "product": "B0D91YBQZR",
+  "term": "爬虫類 餌入れ 水入れ セラミック 2個"
+ },
+ {
+  "product": "B0CSSLGH2C",
+  "term": "ジクラ 万能ヤシガラマット 極細目"
+ },
+ {
+  "product": "B0BJV8CWRC",
+  "term": "UVB テストカード 紫外線チェッカー"
+ },
+ {
+  "product": "B0B4CBBXP6",
+  "term": "GEX ストレーナースポンジ フィルターGD"
+ },
+ {
+  "product": "B09QH9315W",
+  "term": "爬虫類 木製 シェルター 隠れ家"
+ },
+ {
+  "product": "B09129F675",
+  "term": "コルクバーク 爬虫類 シェルター"
+ },
+ {
+  "product": "B08W2ZMX45",
+  "term": "マイクロUV LED 爬虫類"
+ },
+ {
+  "product": "B084ZLQG81",
+  "term": "アーケディア T5 12% 39W"
+ },
+ {
+  "product": "B07THMF6Q2",
+  "term": "エキゾテラ リクガメ飼育キット"
+ },
+ {
+  "product": "B07F3PG28G",
+  "term": "水作エイト コア S"
+ },
+ {
+  "product": "B07DJFGVBY",
+  "term": "コトブキ レグラスフラット F-600S"
+ },
+ {
+  "product": "B07B4WJYZW",
+  "term": "キョーリン カメプロス プレミアム"
+ },
+ {
+  "product": "B078B7V1ZJ",
+  "term": "三晃商会 パンテオン BK9045"
+ },
+ {
+  "product": "B00E0GM8JG",
+  "term": "エキゾテラ レプタイルケイブ M"
+ },
+ {
+  "product": "B004KUYSH2",
+  "term": "エキゾテラ レプタイルケイブ S"
+ },
+ {
+  "product": "B005J951MY",
+  "term": "ジクラ 万能ヤシガラマット 粗目"
+ },
+ {
+  "product": "B004EI8ZNS",
+  "term": "テトラ バリューEX 60"
+ },
+ {
+  "product": "B0043AYZL8",
+  "term": "バスキングランプ 爬虫類 75W"
+ },
+ {
+  "product": "B002S1ROSU",
+  "term": "エーハイム クラシック 2211"
+ },
+ {
+  "product": "B0027QM5JO",
+  "term": "水作エイト コア M"
+ },
+ {
+  "product": "B001BDE6HS",
+  "term": "トロ舟 40L 黒"
+ },
+ {
+  "product": "B00BF91SQK",
+  "term": "エキゾテラ グラステラリウム 6030"
+ },
+ {
+  "product": "B07F3L16ZR",
+  "term": "爬虫類 シェルター 隠れ家 M"
+ },
+ {
+  "product": "B07BBMVJ6H",
+  "term": "水銀灯 バスキング UVB 100W 爬虫類"
+ },
+ {
+  "product": "B016B0MXVQ",
+  "term": "GEX テラリウムソイル"
+ },
+ {
+  "product": "B00BF91PYA",
+  "term": "エキゾテラ レプタイルUVB150"
+ },
+ {
+  "product": "B004J2G6XK",
+  "term": "水槽 90cm ガラス"
+ },
+ {
+  "product": "B0CKBKF2ZH",
+  "term": "乾燥エビ 川エビ 亀 餌"
+ },
+ {
+  "product": "B0012UO6Q6",
+  "term": "テトラ オートワンタッチフィルター AT-50"
+ }
 ]
