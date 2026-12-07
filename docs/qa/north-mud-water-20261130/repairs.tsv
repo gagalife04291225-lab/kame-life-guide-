@@ -1,0 +1,9 @@
+﻿URL	検査項目	確認した箇所と条件	結果	根拠URLまたはファイルと行	対応
+https://kamelifeguide.com/species/mississippi-mud-turtle.html	訂正前の掲載内容	ぬるま湯（25℃程度）	FAIL	a7a3fb524980873430f38b49fd1b2530e419f2fa:species/mississippi-mud-turtle.html:181	脱走後に動かない個体を温浴させて待つ案内を撤回。受診先にすぐ連絡。
+https://kamelifeguide.com/species/eastern-mud-turtle.html	訂正前の掲載内容	水温が22℃以上あり	FAIL	a7a3fb524980873430f38b49fd1b2530e419f2fa:species/eastern-mud-turtle.html:117	22℃以上なら問題ないという判断を撤回。
+https://kamelifeguide.com/species/striped-mud-turtle.html	訂正前の掲載内容	25℃未満になると	FAIL	a7a3fb524980873430f38b49fd1b2530e419f2fa:species/striped-mud-turtle.html:109	25℃を活動低下の境目とする説明を撤回。
+https://kamelifeguide.com/species/yellow-mud-turtle.html	訂正前の掲載内容	15℃以下になると	FAIL	a7a3fb524980873430f38b49fd1b2530e419f2fa:species/yellow-mud-turtle.html:118	土中での越冬と水槽の水温を区別。15℃を活動低下の閾値とする説明を撤回。
+https://kamelifeguide.com/species/florida-mud-turtle.html	訂正前の掲載内容	20℃以下では消化	FAIL	a7a3fb524980873430f38b49fd1b2530e419f2fa:species/florida-mud-turtle.html:117	20℃を消化機能低下の境目、23℃を必須とする説明を撤回。
+https://kamelifeguide.com/species/red-cheeked-mud-turtle.html	訂正前の掲載内容	20℃以下は危険	FAIL	a7a3fb524980873430f38b49fd1b2530e419f2fa:species/red-cheeked-mud-turtle.html:110	記事の26〜30℃、診断24〜29℃を熱帯群の資料と照合し、20℃の危険判定を撤回。
+https://kamelifeguide.com/species/white-lipped-mud-turtle.html	訂正前の掲載内容	水温24℃以上	FAIL	a7a3fb524980873430f38b49fd1b2530e419f2fa:species/white-lipped-mud-turtle.html:194	本文・FAQ・診断の複数の水温を照合。24℃以上を必須とする説明を撤回。
+https://kamelifeguide.com/species/herrera-mud-turtle.html	訂正前の掲載内容	トウブドロガメ	FAIL	a7a3fb524980873430f38b49fd1b2530e419f2fa:species/herrera-mud-turtle.html:246	比較先の北米群を明示し、種群ごとの飼育水温を併記。

@@ -1,0 +1,474 @@
+[
+  {
+    "width": 320,
+    "route": 0,
+    "preparation": "可",
+    "answers": [
+      "120cm以上または屋外（1㎡超）",
+      "サーモスタット＋バスキング程度",
+      "はい、毎日準備できます",
+      "はじめて（爬虫類も初）",
+      "欧州産CB・定番地中海系を確実に入手したい",
+      "7万円以上",
+      "臭いが気になりにくい種類がいい",
+      "ペット可の住まいで、同居する人の同意もある",
+      "いる（家族・友人・ペットホテルなど）"
+    ],
+    "resultDisplayed": true,
+    "offers": 30,
+    "jump": true,
+    "firstTap": {
+      "visibleCards": 1,
+      "previewPhotos": 1,
+      "visiblePhotos": 0,
+      "totalCards": 10
+    },
+    "guardPass": true
+  },
+  {
+    "width": 320,
+    "route": 1,
+    "preparation": "可",
+    "answers": [
+      "90cm以上",
+      "こまめに水換えや手入れの時間を取れる",
+      "小型でじっくり観察したい",
+      "はじめて（爬虫類も初）",
+      "丈夫で入手しやすい定番種がいい",
+      "活発に泳ぎ回る姿を楽しみたい",
+      "北米産（北アメリカ産が好み）",
+      "温帯・涼しい環境産が好き（北米北部・日本等）",
+      "7万円以上",
+      "臭いが気になりにくい種類がいい",
+      "ペット可の住まいで、同居する人の同意もある",
+      "いる（家族・友人・ペットホテルなど）"
+    ],
+    "resultDisplayed": true,
+    "offers": 27,
+    "jump": true,
+    "firstTap": {
+      "visibleCards": 1,
+      "previewPhotos": 1,
+      "visiblePhotos": 1,
+      "totalCards": 9
+    },
+    "guardPass": true
+  },
+  {
+    "width": 320,
+    "route": 2,
+    "preparation": "可",
+    "answers": [
+      "温度管理のみ（エアコン＋バスキング）",
+      "陸場メインで水場は少な目でいい",
+      "S（〜15cm）の小型種",
+      "はじめて（爬虫類も初）",
+      "北米産ハコガメ（トウブ・フロリダ・ニシキ等）",
+      "7万円以上",
+      "臭いが気になりにくい種類がいい",
+      "ペット可の住まいで、同居する人の同意もある",
+      "いる（家族・友人・ペットホテルなど）"
+    ],
+    "resultDisplayed": true,
+    "offers": 27,
+    "jump": true,
+    "firstTap": {
+      "visibleCards": 1,
+      "previewPhotos": 1,
+      "visiblePhotos": 1,
+      "totalCards": 9
+    },
+    "guardPass": true
+  },
+  {
+    "width": 320,
+    "route": 3,
+    "preparation": "可",
+    "answers": [
+      "スッポン・ソフトシェル系",
+      "10万円以上、本格的にやりたい",
+      "爬虫類・水棲生物の経験あり",
+      "まずは入手しやすい流通種から始めたい",
+      "7万円以上",
+      "臭いが気になりにくい種類がいい",
+      "ペット可の住まいで、同居する人の同意もある",
+      "いる（家族・友人・ペットホテルなど）"
+    ],
+    "resultDisplayed": true,
+    "offers": 18,
+    "jump": true,
+    "firstTap": {
+      "visibleCards": 1,
+      "previewPhotos": 1,
+      "visiblePhotos": 0,
+      "totalCards": 6
+    },
+    "guardPass": true
+  },
+  {
+    "width": 320,
+    "route": 4,
+    "preparation": "可",
+    "answers": [
+      "水槽・水中メイン",
+      "小型（〜15cm）",
+      "乾燥〜普通（温度管理のみ）",
+      "完全に把握している",
+      "手から餌を食べさせたい・なつかせたい",
+      "はじめて（爬虫類も初）",
+      "7万円以上",
+      "臭いが気になりにくい種類がいい",
+      "ペット可の住まいで、同居する人の同意もある",
+      "いる（家族・友人・ペットホテルなど）"
+    ],
+    "resultDisplayed": true,
+    "offers": 30,
+    "jump": true,
+    "firstTap": {
+      "visibleCards": 1,
+      "previewPhotos": 1,
+      "visiblePhotos": 0,
+      "totalCards": 10
+    },
+    "guardPass": true
+  },
+  {
+    "width": 320,
+    "route": 0,
+    "preparation": "不可",
+    "answers": [
+      "120cm以上または屋外（1㎡超）",
+      "サーモスタット＋バスキング程度",
+      "はい、毎日準備できます",
+      "はじめて（爬虫類も初）",
+      "欧州産CB・定番地中海系を確実に入手したい",
+      "7万円以上",
+      "臭いが気になりにくい種類がいい",
+      "ペット不可、または同意を得られていない",
+      "いる（家族・友人・ペットホテルなど）"
+    ],
+    "resultDisplayed": true,
+    "offers": 0,
+    "jump": false,
+    "guardPass": true
+  },
+  {
+    "width": 320,
+    "route": 1,
+    "preparation": "不可",
+    "answers": [
+      "90cm以上",
+      "こまめに水換えや手入れの時間を取れる",
+      "小型でじっくり観察したい",
+      "はじめて（爬虫類も初）",
+      "丈夫で入手しやすい定番種がいい",
+      "活発に泳ぎ回る姿を楽しみたい",
+      "北米産（北アメリカ産が好み）",
+      "温帯・涼しい環境産が好き（北米北部・日本等）",
+      "7万円以上",
+      "臭いが気になりにくい種類がいい",
+      "ペット不可、または同意を得られていない",
+      "いる（家族・友人・ペットホテルなど）"
+    ],
+    "resultDisplayed": true,
+    "offers": 0,
+    "jump": false,
+    "guardPass": true
+  },
+  {
+    "width": 320,
+    "route": 2,
+    "preparation": "不可",
+    "answers": [
+      "温度管理のみ（エアコン＋バスキング）",
+      "陸場メインで水場は少な目でいい",
+      "S（〜15cm）の小型種",
+      "はじめて（爬虫類も初）",
+      "北米産ハコガメ（トウブ・フロリダ・ニシキ等）",
+      "7万円以上",
+      "臭いが気になりにくい種類がいい",
+      "ペット不可、または同意を得られていない",
+      "いる（家族・友人・ペットホテルなど）"
+    ],
+    "resultDisplayed": true,
+    "offers": 0,
+    "jump": false,
+    "guardPass": true
+  },
+  {
+    "width": 320,
+    "route": 3,
+    "preparation": "不可",
+    "answers": [
+      "スッポン・ソフトシェル系",
+      "10万円以上、本格的にやりたい",
+      "爬虫類・水棲生物の経験あり",
+      "まずは入手しやすい流通種から始めたい",
+      "7万円以上",
+      "臭いが気になりにくい種類がいい",
+      "ペット不可、または同意を得られていない",
+      "いる（家族・友人・ペットホテルなど）"
+    ],
+    "resultDisplayed": true,
+    "offers": 0,
+    "jump": false,
+    "guardPass": true
+  },
+  {
+    "width": 320,
+    "route": 4,
+    "preparation": "不可",
+    "answers": [
+      "水槽・水中メイン",
+      "小型（〜15cm）",
+      "乾燥〜普通（温度管理のみ）",
+      "完全に把握している",
+      "手から餌を食べさせたい・なつかせたい",
+      "はじめて（爬虫類も初）",
+      "7万円以上",
+      "臭いが気になりにくい種類がいい",
+      "ペット不可、または同意を得られていない",
+      "いる（家族・友人・ペットホテルなど）"
+    ],
+    "resultDisplayed": true,
+    "offers": 0,
+    "jump": false,
+    "guardPass": true
+  },
+  {
+    "width": 390,
+    "route": 0,
+    "preparation": "可",
+    "answers": [
+      "120cm以上または屋外（1㎡超）",
+      "サーモスタット＋バスキング程度",
+      "はい、毎日準備できます",
+      "はじめて（爬虫類も初）",
+      "欧州産CB・定番地中海系を確実に入手したい",
+      "7万円以上",
+      "臭いが気になりにくい種類がいい",
+      "ペット可の住まいで、同居する人の同意もある",
+      "いる（家族・友人・ペットホテルなど）"
+    ],
+    "resultDisplayed": true,
+    "offers": 30,
+    "jump": true,
+    "firstTap": {
+      "visibleCards": 1,
+      "previewPhotos": 1,
+      "visiblePhotos": 0,
+      "totalCards": 10
+    },
+    "guardPass": true
+  },
+  {
+    "width": 390,
+    "route": 1,
+    "preparation": "可",
+    "answers": [
+      "90cm以上",
+      "こまめに水換えや手入れの時間を取れる",
+      "小型でじっくり観察したい",
+      "はじめて（爬虫類も初）",
+      "丈夫で入手しやすい定番種がいい",
+      "活発に泳ぎ回る姿を楽しみたい",
+      "北米産（北アメリカ産が好み）",
+      "温帯・涼しい環境産が好き（北米北部・日本等）",
+      "7万円以上",
+      "臭いが気になりにくい種類がいい",
+      "ペット可の住まいで、同居する人の同意もある",
+      "いる（家族・友人・ペットホテルなど）"
+    ],
+    "resultDisplayed": true,
+    "offers": 27,
+    "jump": true,
+    "firstTap": {
+      "visibleCards": 1,
+      "previewPhotos": 1,
+      "visiblePhotos": 1,
+      "totalCards": 9
+    },
+    "guardPass": true
+  },
+  {
+    "width": 390,
+    "route": 2,
+    "preparation": "可",
+    "answers": [
+      "温度管理のみ（エアコン＋バスキング）",
+      "陸場メインで水場は少な目でいい",
+      "S（〜15cm）の小型種",
+      "はじめて（爬虫類も初）",
+      "北米産ハコガメ（トウブ・フロリダ・ニシキ等）",
+      "7万円以上",
+      "臭いが気になりにくい種類がいい",
+      "ペット可の住まいで、同居する人の同意もある",
+      "いる（家族・友人・ペットホテルなど）"
+    ],
+    "resultDisplayed": true,
+    "offers": 27,
+    "jump": true,
+    "firstTap": {
+      "visibleCards": 1,
+      "previewPhotos": 1,
+      "visiblePhotos": 1,
+      "totalCards": 9
+    },
+    "guardPass": true
+  },
+  {
+    "width": 390,
+    "route": 3,
+    "preparation": "可",
+    "answers": [
+      "スッポン・ソフトシェル系",
+      "10万円以上、本格的にやりたい",
+      "爬虫類・水棲生物の経験あり",
+      "まずは入手しやすい流通種から始めたい",
+      "7万円以上",
+      "臭いが気になりにくい種類がいい",
+      "ペット可の住まいで、同居する人の同意もある",
+      "いる（家族・友人・ペットホテルなど）"
+    ],
+    "resultDisplayed": true,
+    "offers": 18,
+    "jump": true,
+    "firstTap": {
+      "visibleCards": 1,
+      "previewPhotos": 1,
+      "visiblePhotos": 0,
+      "totalCards": 6
+    },
+    "guardPass": true
+  },
+  {
+    "width": 390,
+    "route": 4,
+    "preparation": "可",
+    "answers": [
+      "水槽・水中メイン",
+      "小型（〜15cm）",
+      "乾燥〜普通（温度管理のみ）",
+      "完全に把握している",
+      "手から餌を食べさせたい・なつかせたい",
+      "はじめて（爬虫類も初）",
+      "7万円以上",
+      "臭いが気になりにくい種類がいい",
+      "ペット可の住まいで、同居する人の同意もある",
+      "いる（家族・友人・ペットホテルなど）"
+    ],
+    "resultDisplayed": true,
+    "offers": 30,
+    "jump": true,
+    "firstTap": {
+      "visibleCards": 1,
+      "previewPhotos": 1,
+      "visiblePhotos": 0,
+      "totalCards": 10
+    },
+    "guardPass": true
+  },
+  {
+    "width": 390,
+    "route": 0,
+    "preparation": "不可",
+    "answers": [
+      "120cm以上または屋外（1㎡超）",
+      "サーモスタット＋バスキング程度",
+      "はい、毎日準備できます",
+      "はじめて（爬虫類も初）",
+      "欧州産CB・定番地中海系を確実に入手したい",
+      "7万円以上",
+      "臭いが気になりにくい種類がいい",
+      "ペット不可、または同意を得られていない",
+      "いる（家族・友人・ペットホテルなど）"
+    ],
+    "resultDisplayed": true,
+    "offers": 0,
+    "jump": false,
+    "guardPass": true
+  },
+  {
+    "width": 390,
+    "route": 1,
+    "preparation": "不可",
+    "answers": [
+      "90cm以上",
+      "こまめに水換えや手入れの時間を取れる",
+      "小型でじっくり観察したい",
+      "はじめて（爬虫類も初）",
+      "丈夫で入手しやすい定番種がいい",
+      "活発に泳ぎ回る姿を楽しみたい",
+      "北米産（北アメリカ産が好み）",
+      "温帯・涼しい環境産が好き（北米北部・日本等）",
+      "7万円以上",
+      "臭いが気になりにくい種類がいい",
+      "ペット不可、または同意を得られていない",
+      "いる（家族・友人・ペットホテルなど）"
+    ],
+    "resultDisplayed": true,
+    "offers": 0,
+    "jump": false,
+    "guardPass": true
+  },
+  {
+    "width": 390,
+    "route": 2,
+    "preparation": "不可",
+    "answers": [
+      "温度管理のみ（エアコン＋バスキング）",
+      "陸場メインで水場は少な目でいい",
+      "S（〜15cm）の小型種",
+      "はじめて（爬虫類も初）",
+      "北米産ハコガメ（トウブ・フロリダ・ニシキ等）",
+      "7万円以上",
+      "臭いが気になりにくい種類がいい",
+      "ペット不可、または同意を得られていない",
+      "いる（家族・友人・ペットホテルなど）"
+    ],
+    "resultDisplayed": true,
+    "offers": 0,
+    "jump": false,
+    "guardPass": true
+  },
+  {
+    "width": 390,
+    "route": 3,
+    "preparation": "不可",
+    "answers": [
+      "スッポン・ソフトシェル系",
+      "10万円以上、本格的にやりたい",
+      "爬虫類・水棲生物の経験あり",
+      "まずは入手しやすい流通種から始めたい",
+      "7万円以上",
+      "臭いが気になりにくい種類がいい",
+      "ペット不可、または同意を得られていない",
+      "いる（家族・友人・ペットホテルなど）"
+    ],
+    "resultDisplayed": true,
+    "offers": 0,
+    "jump": false,
+    "guardPass": true
+  },
+  {
+    "width": 390,
+    "route": 4,
+    "preparation": "不可",
+    "answers": [
+      "水槽・水中メイン",
+      "小型（〜15cm）",
+      "乾燥〜普通（温度管理のみ）",
+      "完全に把握している",
+      "手から餌を食べさせたい・なつかせたい",
+      "はじめて（爬虫類も初）",
+      "7万円以上",
+      "臭いが気になりにくい種類がいい",
+      "ペット不可、または同意を得られていない",
+      "いる（家族・友人・ペットホテルなど）"
+    ],
+    "resultDisplayed": true,
+    "offers": 0,
+    "jump": false,
+    "guardPass": true
+  }
+]

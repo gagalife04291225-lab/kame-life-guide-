@@ -1955,6 +1955,7 @@ body.klg-home{--home-reading-font:"Yu Gothic UI","Meiryo","Hiragino Sans","Noto 
 .klg-home .hero-cta-primary,.klg-home .hero-cta-secondary,.klg-home .csim-cta,.klg-home .cl-cta-primary{font-family:var(--home-reading-font);font-size:1rem;height:auto;min-height:52px;padding-block:12px;line-height:1.5;}
 .klg-home .hero-cta-group{flex-wrap:wrap;}
 .klg-home .hero-cta-group>a{max-width:100%;}
+.klg-home .hero-gear-shortcut{display:inline-flex;align-items:center;min-height:44px;color:#e1d5b8;font-size:.95rem;text-decoration:underline;text-underline-offset:.22em;}
 .klg-home .csim-reassure,.klg-home .csim-cost-label,.klg-home .csim-path-label,.klg-home .csim-tier,.klg-home .cl-chip,.klg-home .trust-facts span,.klg-home .rtg-own,.klg-home .rtg-latin,.klg-home .rtg-credits a,.klg-home footer,.klg-home .disclaimer,.klg-home .spx-cat-n{font-size:.875rem;line-height:1.7;}
 .klg-home .csim-cost-label,.klg-home .csim-path-label,.klg-home .csim-examples strong,.klg-home .cl-secondary{color:#e0bd85;}
 .klg-home .csim-tab,.klg-home .csim-tier,.klg-home .csim-cta-secondary,.klg-home .cl-chip{color:#d9e0d6;}
@@ -2046,6 +2047,15 @@ body.klg-home{--home-reading-font:"Yu Gothic UI","Meiryo","Hiragino Sans","Noto 
       あなたに合う<em>亀</em>が、わかる。
     </h1>
 
+    <section class="home-product-samples" id="product-photos" aria-label="飼育用品の写真">
+    <h2>飼育用品の写真</h2>
+    <div class="home-photo-list">
+      <figure><div class="product-photo-slot" data-photo-product="filter_small"></div><figcaption>テトラ オートワンタッチフィルター AT-50</figcaption></figure>
+      <figure><div class="product-photo-slot" data-photo-product="heater_gex_heatnavi_160"></div><figcaption>GEX ヒートナビ 160</figcaption></figure>
+      <figure><div class="product-photo-slot" data-photo-product="thermometer_dual_probe"></div><figcaption>シンワ測定 デジタル温度計 73117</figcaption></figure>
+    </div>
+    </section>
+
     <!-- Sub copy -->
     <p class="h12-support">
       119種の亀データから、飼育スペース・経験・初期費用・臭いや掃除の許容度などをもとに、あなたに合う1種を探します。
@@ -2062,6 +2072,7 @@ body.klg-home{--home-reading-font:"Yu Gothic UI","Meiryo","Hiragino Sans","Noto 
         <svg class="klg-ico" aria-hidden="true"><use href="#klg-i-tortoise"/></svg> 診断を始める <span class="arrow" aria-hidden="true">→</span>
       </a>
     </div>
+    <a class="hero-gear-shortcut" href="uvb-light-best10.html">UVBライトを比較する →</a>
 
   </div>
 
@@ -2808,5 +2819,7 @@ body.klg-home{--home-reading-font:"Yu Gothic UI","Meiryo","Hiragino Sans","Noto 
 })();
 </script>
 
+<script defer src="/data/products.js?v=6850b8381be6"></script>
+<script type="module" src="/js/catalog-photos.js"></script>
 </body>
 </html>

@@ -32,6 +32,11 @@ class EnclosureCheckerTests(unittest.TestCase):
                 note = enclosure.get('japan_fit', {}).get('jp_note')
                 if note in replacements:
                     enclosure['japan_fit']['jp_note'] = replacements[note]
+                if slug == 'mississippi-mud-turtle':
+                    expected['care']['brumation'].update(
+                        value='北米群の繁殖飼育で休眠例あり。家庭での一律の越冬水温は未確認',
+                        last_verified='2026-11-30',
+                        sources=['https://bfn.bsz-bw.de/files/1987/Schrift740.pdf#page=306'])
                 self.assertEqual(new[slug], expected)
 
     def test_all_supported_leads_capture_exact_value(self):

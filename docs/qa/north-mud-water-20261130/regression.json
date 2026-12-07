@@ -1,0 +1,30 @@
+{
+  "base": "a7a3fb524980873430f38b49fd1b2530e419f2fa",
+  "before": {
+    "tests": 3,
+    "success": false,
+    "failures": [
+      "test_activity_water_in_article_and_diagnosis (test_north_mud_water.MudTurtleWater.test_activity_water_in_article_and_diagnosis) (prefix='mississippi')",
+      "test_activity_water_in_article_and_diagnosis (test_north_mud_water.MudTurtleWater.test_activity_water_in_article_and_diagnosis) (prefix='eastern')",
+      "test_activity_water_in_article_and_diagnosis (test_north_mud_water.MudTurtleWater.test_activity_water_in_article_and_diagnosis) (prefix='striped')",
+      "test_activity_water_in_article_and_diagnosis (test_north_mud_water.MudTurtleWater.test_activity_water_in_article_and_diagnosis) (prefix='yellow')",
+      "test_activity_water_in_article_and_diagnosis (test_north_mud_water.MudTurtleWater.test_activity_water_in_article_and_diagnosis) (prefix='florida')",
+      "test_activity_water_in_article_and_diagnosis (test_north_mud_water.MudTurtleWater.test_activity_water_in_article_and_diagnosis) (prefix='red-cheeked')",
+      "test_activity_water_in_article_and_diagnosis (test_north_mud_water.MudTurtleWater.test_activity_water_in_article_and_diagnosis) (prefix='white-lipped')",
+      "test_retired_thresholds_and_rescue_instruction (test_north_mud_water.MudTurtleWater.test_retired_thresholds_and_rescue_instruction) (prefix='mississippi')",
+      "test_retired_thresholds_and_rescue_instruction (test_north_mud_water.MudTurtleWater.test_retired_thresholds_and_rescue_instruction) (prefix='eastern')",
+      "test_retired_thresholds_and_rescue_instruction (test_north_mud_water.MudTurtleWater.test_retired_thresholds_and_rescue_instruction) (prefix='striped')",
+      "test_retired_thresholds_and_rescue_instruction (test_north_mud_water.MudTurtleWater.test_retired_thresholds_and_rescue_instruction) (prefix='yellow')",
+      "test_retired_thresholds_and_rescue_instruction (test_north_mud_water.MudTurtleWater.test_retired_thresholds_and_rescue_instruction) (prefix='florida')",
+      "test_retired_thresholds_and_rescue_instruction (test_north_mud_water.MudTurtleWater.test_retired_thresholds_and_rescue_instruction) (prefix='red-cheeked')",
+      "test_retired_thresholds_and_rescue_instruction (test_north_mud_water.MudTurtleWater.test_retired_thresholds_and_rescue_instruction) (prefix='white-lipped')"
+    ],
+    "errors": []
+  },
+  "candidate": {
+    "tests": 3,
+    "success": true,
+    "failures": [],
+    "errors": []
+  }
+}

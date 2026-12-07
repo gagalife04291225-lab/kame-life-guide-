@@ -5,6 +5,7 @@ import assert from 'node:assert/strict';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { execFileSync } from 'node:child_process';
+import { createHash } from 'node:crypto';
 const root=fileURLToPath(new URL('../',import.meta.url));
 const read=p=>fs.readFileSync(path.join(root,p),'utf8');
 const historical='3f6bc64286dc4139dfe7a5ea3402fb160a769546';
@@ -232,14 +233,36 @@ for(const [slug,route,options,enclosure,wording] of reviewedMismatchCases) {
 }
 const guidePath='species/red-cheeked-mud-turtle.html';
 const currentGuide=read(guidePath);
-const guideBefore=execFileSync('git',['show','319f8a1470a2d73c9e57d658d08156e2d4bd0da1:'+guidePath],{encoding:'utf8',cwd:root});
+const readGuideBase=p=>execFileSync('git',['show','319f8a1470a2d73c9e57d658d08156e2d4bd0da1:'+p],{encoding:'utf8',cwd:root});
+const guideBefore=readGuideBase(guidePath);
 assert.doesNotMatch(currentGuide,/45〜60cmの水槽で(?:しっかりした水質管理|陸場)/);
 assert.match(currentGuide,/成体の目安となる90cm級の水槽を用意/);
 assert.match(currentGuide,/開始時60cm級、成体90cm級が当サイトの目安です。体の小さな子亀/);
 assert.match(currentGuide,/<td>開始時60cm級・成体90cm級<\/td><td>本種・熱帯系中型/);
 assert.match(currentGuide,/45cmなら11cm/); // Existing body-size-dependent exception must not become a universal juvenile minimum.
-const preserved=source=>[...source.matchAll(/<a\b[^>]*>|<script\b[^>]*>[\s\S]*?<\/script>/gi)].map(([token])=>token);
-assert.deepEqual(preserved(currentGuide),preserved(guideBefore),'species article links, JS and structured data stay byte-identical');
+const normalize=source=>source.replace(/\r\n/g,'\n');
+const preserved=source=>[...normalize(source).matchAll(/<a\b[^>]*>|<script\b[^>]*>[\s\S]*?<\/script>/gi)].map(([token])=>token);
+function checkedGuideMarkup(source, productData, kitScript) {
+ const version=createHash('sha256').update(normalize(productData),'utf8').digest('hex').slice(0,12);
+ const exact='<script src="../data/products.js?v='+version+'"></script>';
+ // This article gained one source link and one revised winter answer.
+ if (source === currentGuide) {
+  const reviewedLink = '<a href="https://bfn.bsz-bw.de/files/1987/Schrift740.pdf#page=306">';
+  const faqNow = '飼育水温は23〜28℃が目安です。冬は朝晩も水温計を読み、室温が下がったときにどのくらい変わるか確かめてください。本種が耐えられる最低水温は確認できていません。';
+  assert.equal(source.split(reviewedLink).length, 2);
+  assert.equal(source.split(faqNow).length, 3, 'visible and structured winter answers');
+  source = source.replace(reviewedLink, '').replaceAll(faqNow, '熱帯種のため水温は年間を通じて23〜28℃を維持してください。サーモスタット付き水中ヒーターの使用を強く推奨します。20℃以下は危険です。');
+ }
+ const kitVersion=createHash('sha256').update(normalize(kitScript),'utf8').digest('hex').slice(0,12);
+ const exactKit='<script src="../js/starter-kit.js?v='+kitVersion+'"></script>';
+ const tokens=preserved(source);
+ assert.equal(tokens.filter(token=>token===exact).length,1,'products.js version must match the content at that commit');
+ assert.equal(tokens.filter(token=>token===exactKit).length,1,'starter-kit.js version must match the content at that commit');
+ return tokens.map(token=>token===exact?'<script src="../data/products.js?v=verified"></script>':token===exactKit?'<script src="../js/starter-kit.js?v=verified"></script>':token);
+}
+assert.deepEqual(checkedGuideMarkup(currentGuide,read('data/products.js'),read('js/starter-kit.js')),
+ checkedGuideMarkup(guideBefore,readGuideBase('data/products.js'),readGuideBase('js/starter-kit.js')),
+ 'species article links, JS and structured data stay exact except the two verified asset cache versions');
 
 for (const [route,options] of [
  ['land',[2,0,0,0,0,2,2]],

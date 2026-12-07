@@ -129,7 +129,7 @@ const PRODUCTS = {
     rakutenPrice: 12430,
     rakutenShop: 'ペットフォレスト 楽天市場店',
     rakutenConfidence: 5.2,
-    rakutenLastUpdated: '2026-11-26',
+    rakutenLastUpdated: '2026-12-06',
     rakutenImageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/petforest/cabinet/japell/japell-24/pf-4972814019201.jpg?_ex=128x128',
   },
 
@@ -155,7 +155,7 @@ const PRODUCTS = {
     rakutenPrice: 29170,
     rakutenShop: '楽天ビック(ビックカメラ×楽天)',
     rakutenConfidence: 5.2,
-    rakutenLastUpdated: '2026-11-26',
+    rakutenLastUpdated: '2026-12-06',
     rakutenImageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/biccamera/cabinet/product/20260/00000015679481_a01.jpg?_ex=128x128',
   },
 
@@ -198,8 +198,8 @@ const PRODUCTS = {
     rakutenItemCode: null,
     rakutenPrice: null,
     rakutenShop: null,
-    rakutenConfidence: 5.6,
-    rakutenLastUpdated: '2026-11-26',
+    rakutenConfidence: 6.3,
+    rakutenLastUpdated: '2026-12-06',
     rakutenImageUrl: null,
   },
 
@@ -262,7 +262,7 @@ const PRODUCTS = {
     rakutenPrice: null,
     rakutenShop: null,
     rakutenConfidence: 4.2,
-    rakutenLastUpdated: '2026-11-26',
+    rakutenLastUpdated: '2026-12-06',
     rakutenImageUrl: null,
   },
 
@@ -421,14 +421,14 @@ const PRODUCTS = {
     rating: 3.9,
     badge: 'Budget Pick',
     recommendedFor: ['beginner', 'semi_aquatic_small'],
-    rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00r096n.nhbnn0fc.g00r096n.nhbnofdc/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fauc-yabumoto%2Flovely-26514-01%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fauc-yabumoto%2Fi%2F10367962%2F&rafcid=wsc_i_is_fa8391ab-300d-4c4c-be83-ca2ddfdc47be',
+    rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00upqtn.nhbnn454.g00upqtn.nhbno168/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fpalette-market%2Fpab3908bfe3d%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fpalette-market%2Fi%2F10023558%2F&rafcid=wsc_i_is_fa8391ab-300d-4c4c-be83-ca2ddfdc47be',
     rakutenStatus: 'available',
-    rakutenItemCode: 'auc-yabumoto:10367962',
-    rakutenPrice: 3400,
-    rakutenShop: 'プロツールショップヤブモト',
-    rakutenConfidence: 4.9,
-    rakutenLastUpdated: '2026-11-26',
-    rakutenImageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/auc-yabumoto/cabinet/tatempo17/lovely-26514-r.jpg?_ex=128x128',
+    rakutenItemCode: 'palette-market:10023558',
+    rakutenPrice: 2513,
+    rakutenShop: 'パレットマーケット',
+    rakutenConfidence: 5.6,
+    rakutenLastUpdated: '2026-12-06',
+    rakutenImageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/palette-market/cabinet/onesell035/pab3908bfe3d_0.jpg?_ex=128x128',
   },
 
   // ── Task2 追加 ──
@@ -471,7 +471,7 @@ const PRODUCTS = {
     rakutenPrice: 3520,
     rakutenShop: 'ハッピードライブヤブモト',
     rakutenConfidence: 5.6,
-    rakutenLastUpdated: '2026-11-26',
+    rakutenLastUpdated: '2026-12-06',
     rakutenImageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/yabumoto1/cabinet/tatempo17/lovely-26538-r.jpg?_ex=128x128',
   },
 
@@ -497,7 +497,7 @@ const PRODUCTS = {
     rakutenPrice: 6784,
     rakutenShop: '川山商店 楽天市場店',
     rakutenConfidence: 6.3,
-    rakutenLastUpdated: '2026-11-26',
+    rakutenLastUpdated: '2026-12-06',
     rakutenImageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/kawayamasyouten/cabinet/r_2026080753/20261015072942_221_1.jpg?_ex=128x128',
   },
 
@@ -521,7 +521,7 @@ const PRODUCTS = {
     rakutenPrice: null,
     rakutenShop: null,
     rakutenConfidence: 5.6,
-    rakutenLastUpdated: '2026-11-26',
+    rakutenLastUpdated: '2026-12-06',
     rakutenImageUrl: null,
   },
 
@@ -571,7 +571,7 @@ const PRODUCTS = {
     rakutenPrice: 2980,
     rakutenShop: 'charm 楽天市場店',
     rakutenConfidence: 5.7,
-    rakutenLastUpdated: '2026-11-26',
+    rakutenLastUpdated: '2026-12-06',
     rakutenImageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/chanet/cabinet/177/17733-1.jpg?_ex=128x128',
   },
 
@@ -589,14 +589,14 @@ const PRODUCTS = {
     rating: 4.4,
     badge: 'Best Overall',
     recommendedFor: ['tortoise_dry_small', 'semi_aquatic_medium'],
-    rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00upbjn.nhbnn2ac.g00upbjn.nhbnoba7/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fshopflora%2Fue712a567cf5%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fshopflora%2Fi%2F10022605%2F&rafcid=wsc_i_is_fa8391ab-300d-4c4c-be83-ca2ddfdc47be',
+    rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00uoo1n.nhbnn95f.g00uoo1n.nhbno35a/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fcieldeneige%2Fcl9da5840d24%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fcieldeneige%2Fi%2F10039309%2F&rafcid=wsc_i_is_fa8391ab-300d-4c4c-be83-ca2ddfdc47be',
     rakutenStatus: 'available',
-    rakutenItemCode: 'shopflora:10022605',
-    rakutenPrice: 1528,
-    rakutenShop: 'ショップflora楽天市場店',
+    rakutenItemCode: 'cieldeneige:10039309',
+    rakutenPrice: 1534,
+    rakutenShop: 'Ciel de neige',
     rakutenConfidence: 5.2,
-    rakutenLastUpdated: '2026-11-26',
-    rakutenImageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/shopflora/cabinet/onesell018/ue712a567cf5_0.jpg?_ex=128x128',
+    rakutenLastUpdated: '2026-12-06',
+    rakutenImageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/cieldeneige/cabinet/onesell008/cl9da5840d24_0.jpg?_ex=128x128',
   },
 
   basking_100w: {
@@ -620,7 +620,7 @@ const PRODUCTS = {
     rakutenPrice: 2280,
     rakutenShop: 'プロツールショップヤブモト',
     rakutenConfidence: 4.9,
-    rakutenLastUpdated: '2026-11-26',
+    rakutenLastUpdated: '2026-12-06',
     rakutenImageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/auc-yabumoto/cabinet/tatempo17/lovely-19103-r.jpg?_ex=128x128',
   },
 
@@ -646,7 +646,7 @@ const PRODUCTS = {
     rakutenPrice: null,
     rakutenShop: null,
     rakutenConfidence: 7.9,
-    rakutenLastUpdated: '2026-11-26',
+    rakutenLastUpdated: '2026-12-06',
     rakutenImageUrl: null,
   },
 
@@ -670,10 +670,10 @@ const PRODUCTS = {
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00sk0nn.nhbnnb01.g00sk0nn.nhbno155/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fjackknife%2Faj47376a09354647%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fjackknife%2Fi%2F10065969%2F&rafcid=wsc_i_is_fa8391ab-300d-4c4c-be83-ca2ddfdc47be',
     rakutenStatus: 'available',
     rakutenItemCode: 'jackknife:10065969',
-    rakutenPrice: 1303,
+    rakutenPrice: 1336,
     rakutenShop: 'Mori Base',
     rakutenConfidence: 5.2,
-    rakutenLastUpdated: '2026-11-26',
+    rakutenLastUpdated: '2026-12-06',
     rakutenImageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/jackknife/cabinet/onesell071/aj47376a09354647_0.jpg?_ex=128x128',
   },
 
@@ -699,7 +699,7 @@ const PRODUCTS = {
     rakutenPrice: null,
     rakutenShop: null,
     rakutenConfidence: 5.3,
-    rakutenLastUpdated: '2026-11-26',
+    rakutenLastUpdated: '2026-12-06',
     rakutenImageUrl: null,
   },
 
@@ -726,7 +726,7 @@ const PRODUCTS = {
     rakutenPrice: null,
     rakutenShop: null,
     rakutenConfidence: 3.5,
-    rakutenLastUpdated: '2026-11-26',
+    rakutenLastUpdated: '2026-12-06',
     rakutenImageUrl: null,
   },
 
@@ -750,7 +750,7 @@ const PRODUCTS = {
     rakutenPrice: null,
     rakutenShop: null,
     rakutenConfidence: 7.2,
-    rakutenLastUpdated: '2026-11-26',
+    rakutenLastUpdated: '2026-12-06',
     rakutenImageUrl: null,
   },
 
@@ -774,7 +774,7 @@ const PRODUCTS = {
     rakutenPrice: null,
     rakutenShop: null,
     rakutenConfidence: 3.2,
-    rakutenLastUpdated: '2026-11-26',
+    rakutenLastUpdated: '2026-12-06',
     rakutenImageUrl: null,
   },
 
@@ -858,7 +858,7 @@ const PRODUCTS = {
     rakutenPrice: 3080,
     rakutenShop: 'PALMY EXPRESS',
     rakutenConfidence: 6.5,
-    rakutenLastUpdated: '2026-11-26',
+    rakutenLastUpdated: '2026-12-06',
     rakutenImageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/palmyexpress/cabinet/11262572/imgrc0113317321.jpg?_ex=128x128',
   },
 
@@ -882,7 +882,7 @@ const PRODUCTS = {
     rakutenPrice: 3955,
     rakutenShop: 'PALMY EXPRESS',
     rakutenConfidence: 6.8,
-    rakutenLastUpdated: '2026-11-26',
+    rakutenLastUpdated: '2026-12-06',
     rakutenImageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/palmyexpress/cabinet/11262572/imgrc0113317322.jpg?_ex=128x128',
   },
 
@@ -903,7 +903,7 @@ const PRODUCTS = {
     rakutenPrice: null,
     rakutenShop: null,
     rakutenConfidence: 7,
-    rakutenLastUpdated: '2026-11-26',
+    rakutenLastUpdated: '2026-12-06',
     rakutenImageUrl: null,
   },
 
@@ -927,7 +927,7 @@ const PRODUCTS = {
     rakutenPrice: 3780,
     rakutenShop: 'charm 楽天市場店',
     rakutenConfidence: 8.1,
-    rakutenLastUpdated: '2026-11-26',
+    rakutenLastUpdated: '2026-12-06',
     rakutenImageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/chanet/cabinet/3327/332453-1.jpg?_ex=128x128',
   },
 
@@ -951,7 +951,7 @@ const PRODUCTS = {
     rakutenPrice: null,
     rakutenShop: null,
     rakutenConfidence: 6.8,
-    rakutenLastUpdated: '2026-11-26',
+    rakutenLastUpdated: '2026-12-06',
     rakutenImageUrl: null,
   },
 
@@ -975,7 +975,7 @@ const PRODUCTS = {
     rakutenPrice: null,
     rakutenShop: null,
     rakutenConfidence: 7.9,
-    rakutenLastUpdated: '2026-11-26',
+    rakutenLastUpdated: '2026-12-06',
     rakutenImageUrl: null,
   },
 
@@ -999,7 +999,7 @@ const PRODUCTS = {
     rakutenPrice: null,
     rakutenShop: null,
     rakutenConfidence: 2.8,
-    rakutenLastUpdated: '2026-11-26',
+    rakutenLastUpdated: '2026-12-06',
     rakutenImageUrl: null,
   },
 
@@ -1026,7 +1026,7 @@ const PRODUCTS = {
     rakutenPrice: null,
     rakutenShop: null,
     rakutenConfidence: 5.7,
-    rakutenLastUpdated: '2026-11-26',
+    rakutenLastUpdated: '2026-12-06',
     rakutenImageUrl: null,
   },
 
@@ -1056,7 +1056,7 @@ const PRODUCTS = {
     rakutenPrice: 4125,
     rakutenShop: 'charm 楽天市場店',
     rakutenConfidence: 7,
-    rakutenLastUpdated: '2026-11-26',
+    rakutenLastUpdated: '2026-12-06',
     rakutenImageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/chanet/cabinet/2475/247595-1.jpg?_ex=128x128',
   },
 
@@ -1102,7 +1102,7 @@ const PRODUCTS = {
     rakutenPrice: 9350,
     rakutenShop: 'charm 楽天市場店',
     rakutenConfidence: 9.1,
-    rakutenLastUpdated: '2026-11-26',
+    rakutenLastUpdated: '2026-12-06',
     rakutenImageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/chanet/cabinet/1869/186702-1.jpg?_ex=128x128',
   },
 
@@ -1126,7 +1126,7 @@ const PRODUCTS = {
     rakutenPrice: 12300,
     rakutenShop: 'PALMY EXPRESS',
     rakutenConfidence: 6.7,
-    rakutenLastUpdated: '2026-11-26',
+    rakutenLastUpdated: '2026-12-06',
     rakutenImageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/palmyexpress/cabinet/11213506/imgrc0127010697.jpg?_ex=128x128',
   },
 
@@ -1150,7 +1150,7 @@ const PRODUCTS = {
     rakutenPrice: 5980,
     rakutenShop: 'charm 楽天市場店',
     rakutenConfidence: 5.9,
-    rakutenLastUpdated: '2026-11-26',
+    rakutenLastUpdated: '2026-12-06',
     rakutenImageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/chanet/cabinet/1779/177849-1.jpg?_ex=128x128',
   },
 
@@ -1174,7 +1174,7 @@ const PRODUCTS = {
     rakutenPrice: 6028,
     rakutenShop: '水耕栽培専門店のエコゲリラ',
     rakutenConfidence: 7,
-    rakutenLastUpdated: '2026-11-26',
+    rakutenLastUpdated: '2026-12-06',
     rakutenImageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/eco-guerrilla/cabinet/daiichi/pitari_3_700.jpg?_ex=128x128',
   },
 
@@ -1240,7 +1240,7 @@ const PRODUCTS = {
     rakutenPrice: 2095,
     rakutenShop: 'charm 楽天市場店',
     rakutenConfidence: 9.3,
-    rakutenLastUpdated: '2026-11-26',
+    rakutenLastUpdated: '2026-12-06',
     rakutenImageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/chanet/cabinet/129/12725-1.jpg?_ex=128x128',
   },
 
@@ -1264,7 +1264,7 @@ const PRODUCTS = {
     rakutenPrice: null,
     rakutenShop: null,
     rakutenConfidence: 8.8,
-    rakutenLastUpdated: '2026-11-26',
+    rakutenLastUpdated: '2026-12-06',
     rakutenImageUrl: null,
   },
 
@@ -1288,7 +1288,7 @@ const PRODUCTS = {
     rakutenPrice: null,
     rakutenShop: null,
     rakutenConfidence: 8.4,
-    rakutenLastUpdated: '2026-11-26',
+    rakutenLastUpdated: '2026-12-06',
     rakutenImageUrl: null,
   },
 
@@ -1310,7 +1310,7 @@ const PRODUCTS = {
     rakutenPrice: null,
     rakutenShop: null,
     rakutenConfidence: 6.3,
-    rakutenLastUpdated: '2026-11-26',
+    rakutenLastUpdated: '2026-12-06',
     rakutenImageUrl: null,
   },
 
@@ -1330,7 +1330,7 @@ const PRODUCTS = {
     rakutenPrice: null,
     rakutenShop: null,
     rakutenConfidence: 6,
-    rakutenLastUpdated: '2026-11-26',
+    rakutenLastUpdated: '2026-12-06',
     rakutenImageUrl: null,
   },
 
@@ -1354,7 +1354,7 @@ const PRODUCTS = {
     rakutenPrice: null,
     rakutenShop: null,
     rakutenConfidence: 6.3,
-    rakutenLastUpdated: '2026-11-26',
+    rakutenLastUpdated: '2026-12-06',
     rakutenImageUrl: null,
   },
 
@@ -1386,7 +1386,7 @@ const PRODUCTS = {
     asin: 'B002SGX79U',
     rakutenSearchTerm: 'エーハイム クラシック 2217',
     image: '/assets/products/placeholder.webp',
-    why: 'メーカー適合目安90〜150cm水槽（約101〜345L）、流量1000L/h、ろ材容量約6L。大型水棲ガメの高負荷水槽で余裕を取りやすい。2217-NEWはろ材別売のため別途ろ材が必要',
+    why: '50Hz用（2217290）と60Hz用（2217410）は別製品です。購入前に、設置場所の周波数と販売ページの表示が合っているか確認してください。メーカーの適合目安は90〜150cm水槽（約101〜345L）、ポンプの理論上の最大流量は1,000L/h、ろ材容量は約6L。フィルターパッドは付属しますが、エーハイムメックなどのろ材は別売です。',
     rating: 4.9,
     badge: 'Premium',
     recommendedFor: ['fully_aquatic', 'advanced'],
@@ -1396,7 +1396,7 @@ const PRODUCTS = {
     rakutenPrice: 26997,
     rakutenShop: 'charm 楽天市場店',
     rakutenConfidence: 7.7,
-    rakutenLastUpdated: '2026-11-26',
+    rakutenLastUpdated: '2026-12-06',
     rakutenImageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/chanet/cabinet/459/45560-1.jpg?_ex=128x128',
   },
 
@@ -1420,7 +1420,7 @@ const PRODUCTS = {
     rakutenPrice: 10200,
     rakutenShop: 'charm 楽天市場店',
     rakutenConfidence: 9.4,
-    rakutenLastUpdated: '2026-11-26',
+    rakutenLastUpdated: '2026-12-06',
     rakutenImageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/chanet/cabinet/453/45364-1.jpg?_ex=128x128',
   },
 
@@ -1441,10 +1441,10 @@ const PRODUCTS = {
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00tf5pn.nhbnnc05.g00tf5pn.nhbno1cf/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fr-style-ra%2F20240606185858_67%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fr-style-ra%2Fi%2F10052769%2F&rafcid=wsc_i_is_fa8391ab-300d-4c4c-be83-ca2ddfdc47be',
     rakutenStatus: 'available',
     rakutenItemCode: 'r-style-ra:10052769',
-    rakutenPrice: 2733,
+    rakutenPrice: 2796,
     rakutenShop: 'セレクトショップ RST',
     rakutenConfidence: 7.9,
-    rakutenLastUpdated: '2026-11-26',
+    rakutenLastUpdated: '2026-12-06',
     rakutenImageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/r-style-ra/cabinet/r_2023101209/20240606185858_67_1.jpg?_ex=128x128',
   },
 
@@ -1490,7 +1490,7 @@ const PRODUCTS = {
     rakutenPrice: null,
     rakutenShop: null,
     rakutenConfidence: 3.6,
-    rakutenLastUpdated: '2026-11-26',
+    rakutenLastUpdated: '2026-12-06',
     rakutenImageUrl: null,
   },
 
@@ -1546,7 +1546,7 @@ const PRODUCTS = {
     rakutenPrice: null,
     rakutenShop: null,
     rakutenConfidence: 3.6,
-    rakutenLastUpdated: '2026-11-26',
+    rakutenLastUpdated: '2026-12-06',
     rakutenImageUrl: null,
   },
 
@@ -1581,7 +1581,7 @@ const PRODUCTS = {
     rakutenPrice: null,
     rakutenShop: null,
     rakutenConfidence: 6.2,
-    rakutenLastUpdated: '2026-11-26',
+    rakutenLastUpdated: '2026-12-06',
     rakutenImageUrl: null,
   },
 
@@ -1613,7 +1613,7 @@ const PRODUCTS = {
     rakutenPrice: null,
     rakutenShop: null,
     rakutenConfidence: 6.2,
-    rakutenLastUpdated: '2026-11-26',
+    rakutenLastUpdated: '2026-12-06',
     rakutenImageUrl: null,
   },
 
@@ -1641,7 +1641,7 @@ const PRODUCTS = {
     rakutenPrice: null,
     rakutenShop: null,
     rakutenConfidence: 6.2,
-    rakutenLastUpdated: '2026-11-26',
+    rakutenLastUpdated: '2026-12-06',
     rakutenImageUrl: null,
   },
 
@@ -1675,7 +1675,7 @@ const PRODUCTS = {
     rakutenPrice: null,
     rakutenShop: null,
     rakutenConfidence: 5.9,
-    rakutenLastUpdated: '2026-11-26',
+    rakutenLastUpdated: '2026-12-06',
     rakutenImageUrl: null,
   },
 
@@ -1705,7 +1705,7 @@ const PRODUCTS = {
     rakutenPrice: null,
     rakutenShop: null,
     rakutenConfidence: 6.2,
-    rakutenLastUpdated: '2026-11-26',
+    rakutenLastUpdated: '2026-12-06',
     rakutenImageUrl: null,
   },
 
@@ -1735,7 +1735,7 @@ const PRODUCTS = {
     rakutenPrice: null,
     rakutenShop: null,
     rakutenConfidence: 7.2,
-    rakutenLastUpdated: '2026-11-26',
+    rakutenLastUpdated: '2026-12-06',
     rakutenImageUrl: null,
   },
 
@@ -1765,7 +1765,7 @@ const PRODUCTS = {
     rakutenPrice: null,
     rakutenShop: null,
     rakutenConfidence: 6.8,
-    rakutenLastUpdated: '2026-11-26',
+    rakutenLastUpdated: '2026-12-06',
     rakutenImageUrl: null,
   },
 
@@ -1796,7 +1796,7 @@ const PRODUCTS = {
     rakutenPrice: null,
     rakutenShop: null,
     rakutenConfidence: 6.6,
-    rakutenLastUpdated: '2026-11-26',
+    rakutenLastUpdated: '2026-12-06',
     rakutenImageUrl: null,
   },
 
@@ -1826,7 +1826,7 @@ const PRODUCTS = {
     rakutenPrice: null,
     rakutenShop: null,
     rakutenConfidence: 6.6,
-    rakutenLastUpdated: '2026-11-26',
+    rakutenLastUpdated: '2026-12-06',
     rakutenImageUrl: null,
   },
 
@@ -1856,7 +1856,7 @@ const PRODUCTS = {
     rakutenPrice: null,
     rakutenShop: null,
     rakutenConfidence: 6.2,
-    rakutenLastUpdated: '2026-11-26',
+    rakutenLastUpdated: '2026-12-06',
     rakutenImageUrl: null,
   },
 
@@ -1886,7 +1886,7 @@ const PRODUCTS = {
     rakutenPrice: null,
     rakutenShop: null,
     rakutenConfidence: 5.9,
-    rakutenLastUpdated: '2026-11-26',
+    rakutenLastUpdated: '2026-12-06',
     rakutenImageUrl: null,
   },
 
@@ -1917,7 +1917,7 @@ const PRODUCTS = {
     rakutenPrice: null,
     rakutenShop: null,
     rakutenConfidence: 7.6,
-    rakutenLastUpdated: '2026-11-26',
+    rakutenLastUpdated: '2026-12-06',
     rakutenImageUrl: null,
   },
 
@@ -1948,7 +1948,7 @@ const PRODUCTS = {
     rakutenPrice: null,
     rakutenShop: null,
     rakutenConfidence: 7.6,
-    rakutenLastUpdated: '2026-11-26',
+    rakutenLastUpdated: '2026-12-06',
     rakutenImageUrl: null,
   },
 
@@ -1978,7 +1978,7 @@ const PRODUCTS = {
     rakutenPrice: null,
     rakutenShop: null,
     rakutenConfidence: 4.2,
-    rakutenLastUpdated: '2026-11-26',
+    rakutenLastUpdated: '2026-12-06',
     rakutenImageUrl: null,
   },
 
@@ -2008,7 +2008,7 @@ const PRODUCTS = {
     rakutenPrice: null,
     rakutenShop: null,
     rakutenConfidence: 4.2,
-    rakutenLastUpdated: '2026-11-26',
+    rakutenLastUpdated: '2026-12-06',
     rakutenImageUrl: null,
   },
 
@@ -2061,7 +2061,7 @@ const PRODUCTS = {
     rakutenPrice: null,
     rakutenShop: null,
     rakutenConfidence: 8.5,
-    rakutenLastUpdated: '2026-11-26',
+    rakutenLastUpdated: '2026-12-06',
     rakutenImageUrl: null,
   },
 
@@ -2129,7 +2129,7 @@ const PRODUCTS = {
     rakutenPrice: 1714,
     rakutenShop: 'ペットフォレスト 楽天市場店',
     rakutenConfidence: 5.7,
-    rakutenLastUpdated: '2026-11-26',
+    rakutenLastUpdated: '2026-12-06',
     rakutenImageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/petforest/cabinet/japell/japell-15/pf-4972547031426.jpg?_ex=128x128',
   },
 
@@ -2149,14 +2149,14 @@ const PRODUCTS = {
     badge: 'Best Overall',
     recommendedFor: ['tortoise_dry_small'],
     rakutenSearchTerm: 'GEX EXOTERRA デザートベース 細目 3L', // Phase 39-P6: 商品名変更に伴い検索語も統一
-    rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00ub3bn.nhbnn1e1.g00ub3bn.nhbnoe82/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fenisey%2F20260509044538_210%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fenisey%2Fi%2F10112871%2F&rafcid=wsc_i_is_fa8391ab-300d-4c4c-be83-ca2ddfdc47be',
+    rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00r8a2n.nhbnnc77.g00r8a2n.nhbno0af/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fpalmyexpress%2F4972547040084%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fpalmyexpress%2Fi%2F10005505%2F&rafcid=wsc_i_is_fa8391ab-300d-4c4c-be83-ca2ddfdc47be',
     rakutenStatus: 'available',
-    rakutenItemCode: 'enisey:10112871',
-    rakutenPrice: 1009,
-    rakutenShop: 'バラエティショップ平和',
-    rakutenConfidence: 5.9,
-    rakutenLastUpdated: '2026-11-26',
-    rakutenImageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/enisey/cabinet/r_2025061801/20260509044538_210_1.jpg?_ex=128x128',
+    rakutenItemCode: 'palmyexpress:10005505',
+    rakutenPrice: 860,
+    rakutenShop: 'PALMY EXPRESS',
+    rakutenConfidence: 5.3,
+    rakutenLastUpdated: '2026-12-06',
+    rakutenImageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/palmyexpress/cabinet/10614472/10614487/imgrc0104785400.jpg?_ex=128x128',
   },
 
   substrate_sphagnum_moss: {
@@ -2285,7 +2285,7 @@ const PRODUCTS = {
     rakutenPrice: 760,
     rakutenShop: '爬虫類用品店 トップクリエイト',
     rakutenConfidence: 7.7,
-    rakutenLastUpdated: '2026-11-26',
+    rakutenLastUpdated: '2026-12-06',
     rakutenImageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/topcreate/cabinet/0036/0036-00121.jpg?_ex=128x128',
   },
 
@@ -2309,7 +2309,7 @@ const PRODUCTS = {
     rakutenPrice: 1210,
     rakutenShop: 'charm 楽天市場店',
     rakutenConfidence: 7.7,
-    rakutenLastUpdated: '2026-11-26',
+    rakutenLastUpdated: '2026-12-06',
     rakutenImageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/chanet/cabinet/1077/107334-1.jpg?_ex=128x128',
   },
 
@@ -2472,8 +2472,8 @@ const PRODUCTS = {
     category: 'water_dish',
     tier: 'budget',
     priceRange: '',
-    affiliateUrl: 'https://www.amazon.co.jp/dp/B00167XQLG?tag=kamelife090e-22',
-    asin: 'B00167XQLG',
+    affiliateUrl: 'https://www.amazon.co.jp/dp/B00BUFVR56?tag=kamelife090e-22',
+    asin: 'B00BUFVR56',
     image: '/assets/products/placeholder.webp',
     why: 'スロープ付きで歩いて入れる浅型の水入れ（外寸 約25.4×20.4×高さ5.8cm・販売店表記）。用途は飲み水と浅い水浴び。内寸が未確認のため「全身が入れる最大甲長」は断定しない。成体では主に飲み水用。全身浴には個体サイズに合う別容器を用意する',
     rating: 4.0,
@@ -2489,8 +2489,8 @@ const PRODUCTS = {
     rakutenItemCode: null,
     rakutenPrice: null,
     rakutenShop: null,
-    rakutenConfidence: 3.6,
-    rakutenLastUpdated: '2026-11-26',
+    rakutenConfidence: 4,
+    rakutenLastUpdated: '2026-12-06',
     rakutenImageUrl: null,
   },
 
@@ -2564,7 +2564,7 @@ const PRODUCTS = {
     rakutenPrice: null,
     rakutenShop: null,
     rakutenConfidence: 3.5,
-    rakutenLastUpdated: '2026-11-26',
+    rakutenLastUpdated: '2026-12-06',
     rakutenImageUrl: null,
   },
 
@@ -2584,14 +2584,14 @@ const PRODUCTS = {
     badge: 'Best Overall',
     recommendedFor: ['tortoise_dry_small', 'tortoise_dry_large'],
     rakutenSearchTerm: 'シンワ測定 デジタル温度計 73117',
-    rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00ttarn.nhbnn1e9.g00ttarn.nhbno58d/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fsmartnormal%2F10000624%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fsmartnormal%2Fi%2F10000624%2F&rafcid=wsc_i_is_fa8391ab-300d-4c4c-be83-ca2ddfdc47be',
+    rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00pm62n.nhbnn77a.g00pm62n.nhbno09e/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Flamd%2F4960910731172%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Flamd%2Fi%2F10108677%2F&rafcid=wsc_i_is_fa8391ab-300d-4c4c-be83-ca2ddfdc47be',
     rakutenStatus: 'available',
-    rakutenItemCode: 'smartnormal:10000624',
-    rakutenPrice: 2101,
-    rakutenShop: 'Smart normal',
-    rakutenConfidence: 6.4,
-    rakutenLastUpdated: '2026-11-26',
-    rakutenImageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/smartnormal/cabinet/compass1610971031.jpg?_ex=128x128',
+    rakutenItemCode: 'lamd:10108677',
+    rakutenPrice: 2300,
+    rakutenShop: 'Arclands Online 楽天市場支店',
+    rakutenConfidence: 7.3,
+    rakutenLastUpdated: '2026-12-06',
+    rakutenImageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/lamd/cabinet/image70/496091073117_1.jpg?_ex=128x128',
   },
 
   thermometer_infrared: {
@@ -2614,7 +2614,7 @@ const PRODUCTS = {
     rakutenPrice: null,
     rakutenShop: null,
     rakutenConfidence: 5,
-    rakutenLastUpdated: '2026-11-26',
+    rakutenLastUpdated: '2026-12-06',
     rakutenImageUrl: null,
   },
 
@@ -2634,15 +2634,17 @@ const PRODUCTS = {
     rating: 4.8,
     badge: 'Premium',
     recommendedFor: ['advanced'],
-    rakutenSearchTerm: 'INKBIRD WiFi 温湿度計 IBS-TH3',
-    rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00u5w8n.nhbnnd94.g00u5w8n.nhbnocaa/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fscintitur%2Fb0b429n9l2%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fscintitur%2Fi%2F11495099%2F&rafcid=wsc_i_is_fa8391ab-300d-4c4c-be83-ca2ddfdc47be',
-    rakutenStatus: 'available',
-    rakutenItemCode: 'scintitur:11495099',
-    rakutenPrice: 4399,
-    rakutenShop: 'サンティチュール',
-    rakutenConfidence: 5.9,
-    rakutenLastUpdated: '2026-11-26',
-    rakutenImageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/scintitur/cabinet/rakus127_0011/b0b429n9l200.jpg?_ex=128x128',
+    rakutenSearchTerm: 'INKBIRD WiFi 温湿度計 IBS-TH3 PLUS',
+    // 通常版と別製品。IBS-TH3 WIFI PLUS の販売ページと画像を直接照合するまで再掲載しない。
+    rakutenIdentityHold: true,
+    rakutenUrl: null,
+    rakutenStatus: 'pending',
+    rakutenItemCode: null,
+    rakutenPrice: null,
+    rakutenShop: null,
+    rakutenConfidence: null,
+    rakutenLastUpdated: null,
+    rakutenImageUrl: null,
   },
 
   thermometer_analog: {
@@ -2665,7 +2667,7 @@ const PRODUCTS = {
     rakutenPrice: null,
     rakutenShop: null,
     rakutenConfidence: 7.7,
-    rakutenLastUpdated: '2026-11-26',
+    rakutenLastUpdated: '2026-12-06',
     rakutenImageUrl: null,
   },
 
@@ -2693,7 +2695,7 @@ const PRODUCTS = {
     rakutenPrice: null,
     rakutenShop: null,
     rakutenConfidence: 7.3,
-    rakutenLastUpdated: '2026-11-26',
+    rakutenLastUpdated: '2026-12-06',
     rakutenImageUrl: null,
   },
 
@@ -2739,7 +2741,7 @@ const PRODUCTS = {
     rakutenPrice: null,
     rakutenShop: null,
     rakutenConfidence: 5.7,
-    rakutenLastUpdated: '2026-11-26',
+    rakutenLastUpdated: '2026-12-06',
     rakutenImageUrl: null,
   },
 
@@ -2763,7 +2765,7 @@ const PRODUCTS = {
     rakutenPrice: null,
     rakutenShop: null,
     rakutenConfidence: 5.3,
-    rakutenLastUpdated: '2026-11-26',
+    rakutenLastUpdated: '2026-12-06',
     rakutenImageUrl: null,
   },
 
@@ -2792,20 +2794,20 @@ const PRODUCTS = {
     rakutenPrice: null,
     rakutenShop: null,
     rakutenConfidence: 5.7,
-    rakutenLastUpdated: '2026-11-26',
+    rakutenLastUpdated: '2026-12-06',
     rakutenImageUrl: null,
   },
 
   food_dried_shrimp: {
     id: 'food_dried_shrimp',
-    name: 'キョーリン カメのごほうび 乾燥川エビ 12g×3個',
+    name: 'キョーリン カメのごほうび 乾燥川エビ',
     category: 'food',
     tier: 'budget',
     priceRange: '¥300–800',
     affiliateUrl: 'https://www.amazon.co.jp/dp/B0CKBKF2ZH?tag=kamelife090e-22',
     asin: 'B0CKBKF2ZH',
     image: '/assets/products/placeholder.webp',
-    why: 'たんぱく質補給のおやつ。水棲・半水棲ガメが好んで食べる',
+    why: '水棲ガメのおやつに。楽天の掲載品は12g入り1袋です。Amazonでは注文前にセット数を確認してください。',
     rating: 4.1,
     badge: 'Budget Pick',
     recommendedFor: ['semi_aquatic_small', 'beginner'],
@@ -2816,7 +2818,7 @@ const PRODUCTS = {
     rakutenPrice: 210,
     rakutenShop: 'charm 楽天市場店',
     rakutenConfidence: 8.9,
-    rakutenLastUpdated: '2026-11-26',
+    rakutenLastUpdated: '2026-12-06',
     rakutenImageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/chanet/cabinet/147/14730-1.jpg?_ex=128x128',
   },
 
@@ -2862,8 +2864,8 @@ const PRODUCTS = {
     rakutenItemCode: null,
     rakutenPrice: null,
     rakutenShop: null,
-    rakutenConfidence: 5.7,
-    rakutenLastUpdated: '2026-11-26',
+    rakutenConfidence: 6.3,
+    rakutenLastUpdated: '2026-12-06',
     rakutenImageUrl: null,
   },
 
@@ -2886,10 +2888,10 @@ const PRODUCTS = {
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00ui8un.nhbnn353.g00ui8un.nhbno1b3/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fuchinomofu%2Fkyorin-maru-v%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fuchinomofu%2Fi%2F10000391%2F&rafcid=wsc_i_is_fa8391ab-300d-4c4c-be83-ca2ddfdc47be',
     rakutenStatus: 'available',
     rakutenItemCode: 'uchinomofu:10000391',
-    rakutenPrice: 1735,
+    rakutenPrice: 1100,
     rakutenShop: 'ペットショップ うちのmofu',
     rakutenConfidence: 9.1,
-    rakutenLastUpdated: '2026-11-26',
+    rakutenLastUpdated: '2026-12-06',
     rakutenImageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/uchinomofu/cabinet/kyorin/maru/imgrc0098716274.jpg?_ex=128x128',
   },
 
@@ -2951,7 +2953,7 @@ const PRODUCTS = {
     rakutenPrice: null,
     rakutenShop: null,
     rakutenConfidence: 4.2,
-    rakutenLastUpdated: '2026-11-26',
+    rakutenLastUpdated: '2026-12-06',
     rakutenImageUrl: null,
   },
 
@@ -2970,7 +2972,7 @@ const PRODUCTS = {
     rakutenPrice: null,
     rakutenShop: null,
     rakutenConfidence: 4.2,
-    rakutenLastUpdated: '2026-11-26',
+    rakutenLastUpdated: '2026-12-06',
     rakutenImageUrl: null,
   },
 
@@ -2988,8 +2990,8 @@ const PRODUCTS = {
     rakutenItemCode: null,
     rakutenPrice: null,
     rakutenShop: null,
-    rakutenConfidence: 4.2,
-    rakutenLastUpdated: '2026-11-26',
+    rakutenConfidence: 4.6,
+    rakutenLastUpdated: '2026-12-06',
     rakutenImageUrl: null,
   },
 
@@ -3008,7 +3010,7 @@ const PRODUCTS = {
     rakutenPrice: null,
     rakutenShop: null,
     rakutenConfidence: 6.2,
-    rakutenLastUpdated: '2026-11-26',
+    rakutenLastUpdated: '2026-12-06',
     rakutenImageUrl: null,
   },
 
@@ -3027,7 +3029,7 @@ const PRODUCTS = {
     rakutenPrice: null,
     rakutenShop: null,
     rakutenConfidence: 6.4,
-    rakutenLastUpdated: '2026-11-26',
+    rakutenLastUpdated: '2026-12-06',
     rakutenImageUrl: null,
   },
 
@@ -3048,7 +3050,7 @@ const PRODUCTS = {
     rakutenPrice: null,
     rakutenShop: null,
     rakutenConfidence: 6.4,
-    rakutenLastUpdated: '2026-11-26',
+    rakutenLastUpdated: '2026-12-06',
     rakutenImageUrl: null,
   },
 
@@ -3067,7 +3069,7 @@ const PRODUCTS = {
     rakutenPrice: null,
     rakutenShop: null,
     rakutenConfidence: 6,
-    rakutenLastUpdated: '2026-11-26',
+    rakutenLastUpdated: '2026-12-06',
     rakutenImageUrl: null,
   },
 
@@ -3086,7 +3088,7 @@ const PRODUCTS = {
     rakutenPrice: null,
     rakutenShop: null,
     rakutenConfidence: 6,
-    rakutenLastUpdated: '2026-11-26',
+    rakutenLastUpdated: '2026-12-06',
     rakutenImageUrl: null,
   },
 
@@ -3105,7 +3107,7 @@ const PRODUCTS = {
     rakutenPrice: null,
     rakutenShop: null,
     rakutenConfidence: 6.4,
-    rakutenLastUpdated: '2026-11-26',
+    rakutenLastUpdated: '2026-12-06',
     rakutenImageUrl: null,
   },
 
@@ -3124,7 +3126,7 @@ const PRODUCTS = {
     rakutenPrice: null,
     rakutenShop: null,
     rakutenConfidence: 4,
-    rakutenLastUpdated: '2026-11-26',
+    rakutenLastUpdated: '2026-12-06',
     rakutenImageUrl: null,
   },
 
@@ -3143,7 +3145,7 @@ const PRODUCTS = {
     rakutenPrice: null,
     rakutenShop: null,
     rakutenConfidence: 4.2,
-    rakutenLastUpdated: '2026-11-26',
+    rakutenLastUpdated: '2026-12-06',
     rakutenImageUrl: null,
   },
 
@@ -3162,7 +3164,7 @@ const PRODUCTS = {
     rakutenPrice: null,
     rakutenShop: null,
     rakutenConfidence: 4.6,
-    rakutenLastUpdated: '2026-11-26',
+    rakutenLastUpdated: '2026-12-06',
     rakutenImageUrl: null,
   },
 
@@ -3186,7 +3188,7 @@ const PRODUCTS = {
     rakutenPrice: null,
     rakutenShop: null,
     rakutenConfidence: 4.6,
-    rakutenLastUpdated: '2026-11-26',
+    rakutenLastUpdated: '2026-12-06',
     rakutenImageUrl: null,
   },
 
@@ -3215,7 +3217,7 @@ const PRODUCTS = {
     rakutenPrice: 1229,
     rakutenShop: '感花楽天市場店',
     rakutenConfidence: 6.3,
-    rakutenLastUpdated: '2026-11-26',
+    rakutenLastUpdated: '2026-12-06',
     rakutenImageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/kankapro/cabinet/r_2024061642/20240616094044_138_1.jpg?_ex=128x128',
   },
 
@@ -3238,10 +3240,10 @@ const PRODUCTS = {
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00scsrn.nhbnnad3.g00scsrn.nhbno2ac/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Frayon%2F11633%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Frayon%2Fi%2F10026318%2F&rafcid=wsc_i_is_fa8391ab-300d-4c4c-be83-ca2ddfdc47be',
     rakutenStatus: 'available',
     rakutenItemCode: 'rayon:10026318',
-    rakutenPrice: 1180,
+    rakutenPrice: 1130,
     rakutenShop: 'レヨンベールアクア楽天市場店',
-    rakutenConfidence: 6.9,
-    rakutenLastUpdated: '2026-11-26',
+    rakutenConfidence: 7.6,
+    rakutenLastUpdated: '2026-12-06',
     rakutenImageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/rayon/cabinet/12000/11633.jpg?_ex=128x128',
   },
 
@@ -3268,7 +3270,7 @@ const PRODUCTS = {
     rakutenPrice: 502,
     rakutenShop: 'ペット用品専門店HUG',
     rakutenConfidence: 5.7,
-    rakutenLastUpdated: '2026-11-26',
+    rakutenLastUpdated: '2026-12-06',
     rakutenImageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/pet-hug/cabinet/images143/4972547020673_1.jpg?_ex=128x128',
   },
 
@@ -3289,10 +3291,10 @@ const PRODUCTS = {
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00un4en.nhbnn3b1.g00un4en.nhbno1fc/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fhanatomori%2F20261106075921_161%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fhanatomori%2Fi%2F10131696%2F&rafcid=wsc_i_is_fa8391ab-300d-4c4c-be83-ca2ddfdc47be',
     rakutenStatus: 'available',
     rakutenItemCode: 'hanatomori:10131696',
-    rakutenPrice: 984,
+    rakutenPrice: 934,
     rakutenShop: 'hanatomori楽天市場店',
     rakutenConfidence: 5.9,
-    rakutenLastUpdated: '2026-11-26',
+    rakutenLastUpdated: '2026-12-06',
     rakutenImageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/hanatomori/cabinet/r_2024100121/20261106075921_161_1.jpg?_ex=128x128',
   },
 
@@ -3374,7 +3376,7 @@ const PRODUCTS = {
     rakutenPrice: null,
     rakutenShop: null,
     rakutenConfidence: 3.6,
-    rakutenLastUpdated: '2026-11-26',
+    rakutenLastUpdated: '2026-12-06',
     rakutenImageUrl: null,
   },
 
@@ -3403,7 +3405,7 @@ const PRODUCTS = {
     rakutenPrice: null,
     rakutenShop: null,
     rakutenConfidence: 3.6,
-    rakutenLastUpdated: '2026-11-26',
+    rakutenLastUpdated: '2026-12-06',
     rakutenImageUrl: null,
   },
 
@@ -3428,7 +3430,7 @@ const PRODUCTS = {
     rakutenPrice: 2017,
     rakutenShop: 'レヨンベールアクア楽天市場店',
     rakutenConfidence: 6.1,
-    rakutenLastUpdated: '2026-11-26',
+    rakutenLastUpdated: '2026-12-06',
     rakutenImageUrl: 'https://thumbnail.image.rakuten.co.jp/@0_mall/rayon/cabinet/50000/41840.jpg?_ex=128x128',
   },
 };

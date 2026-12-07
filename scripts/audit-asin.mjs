@@ -89,7 +89,7 @@ function walk(dir, out = []) {
       if (SKIP_DIRS.has(e.name)) continue;
       walk(p, out);
     } else if (/\.(html|js)$/.test(e.name)) {
-      out.push(path.relative(ROOT, p));
+      out.push(path.relative(ROOT, p).split(path.sep).join('/'));
     }
   }
   return out;
@@ -101,7 +101,7 @@ const KID_EVIDENCE_URL = /^([ \t]+product_verification: \{ asin: "([A-Z0-9]{10})
 
 function readAuditSource(file) {
   const source = fs.readFileSync(path.join(ROOT, file), 'utf8');
-  if (file !== path.join('data', 'kid.js')) return source;
+  if (file !== 'data/kid.js') return source;
   return source.replace(KID_EVIDENCE_URL, (_, before, _asin, url, after) =>
     before + ' '.repeat(url.length) + after);
 }

@@ -1,4 +1,4 @@
-import { applyCommittedRakutenSync, RAKUTEN_FEED_KEYS } from './commerce-identity-baseline.mjs';
+import { applyCommittedRakutenSync, RAKUTEN_FEED_KEYS, reviewedEheim2217Text, reviewedInkbirdText, reviewedShrimpText } from './commerce-identity-baseline.mjs';
 // Offline only: no browser, network, GA4 account or real events.
 import fs from 'node:fs';
 import vm from 'node:vm';
@@ -6,9 +6,9 @@ import assert from 'node:assert/strict';
 import {execFileSync} from 'node:child_process';
 import {fileURLToPath} from 'node:url';
 const root=fileURLToPath(new URL('../',import.meta.url));
-const read=p=>fs.readFileSync(root+p,'utf8');
+const read=p=>fs.readFileSync(root+p,'utf8').replace(/\r\n/g,'\n');
 const BASE='5c2b665555dc513072b7385f66786bc49f5ac154';
-const old=p=>execFileSync('git',['-C',root,'show',BASE+':'+p],{encoding:'utf8'});
+const old=p=>execFileSync('git',['-C',root,'show',BASE+':'+p],{encoding:'utf8'}).replace(/\r\n/g,'\n');
 const pages={'guide-beginner.html':12,'guide-brackish.html':3,'trouble/not-eating.html':4,'trouble/runny-nose.html':4,'trouble/swollen-eyes.html':2,'guides/keeper-hacks.html':12};
 const decode=s=>s.replace(/&amp;/g,'&');
 const attrs=s=>Object.fromEntries([...s.matchAll(/([\w-]+)="([^"]*)"/g)].map(m=>[m[1],decode(m[2])]));
@@ -87,7 +87,7 @@ const withoutFeed = source => source.replace(
  new RegExp('^    (?:' + RAKUTEN_FEED_KEYS.join('|') + '): [^\\r\\n]+,\\r?\\n', 'gm'), '');
 const productObjects = source => JSON.parse(JSON.stringify(vm.runInNewContext(source+'\nPRODUCTS;')));
 const historicalProducts = old('data/products.js'), currentProducts = read('data/products.js');
-assert.equal(withoutFeed(currentProducts), withoutFeed(historicalProducts), 'product data outside Rakuten feed fields unchanged');
+assert.equal(withoutFeed(currentProducts), withoutFeed(reviewedEheim2217Text(reviewedInkbirdText(reviewedShrimpText(historicalProducts)))).replaceAll('B00167XQLG','B00BUFVR56'), 'product data outside Rakuten feed fields unchanged');
 applyCommittedRakutenSync(productObjects(historicalProducts), productObjects(currentProducts), root);
 console.log(JSON.stringify(examples,null,2));
 console.log('PASS:37 exact hrefs preserved;22 tagged affiliate_click +15 separate retailer_outbound_click;single listener;dynamic/unrelated ignored;3 KID real unlock flows, legacy+canonical payload,placeholders/disabled/unsafe/unknown gated;no real events.');

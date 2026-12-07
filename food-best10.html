@@ -180,7 +180,7 @@
   }
   .who b{color:var(--forest);}
   .btn-area{margin-top:16px;}
-  .amazon-btn{
+  .amazon-btn,.shop-btn{
     display:inline-block;
     background:var(--accent);
     color:#fff;
@@ -191,7 +191,7 @@
     border-radius:8px;
     transition:background .2s;
   }
-  .amazon-btn:hover{background:var(--accent-dark);}
+  .amazon-btn:hover,.shop-btn:hover{background:var(--accent-dark);}
   .amazon-btn.disabled{
     background:#c8c8c0;
     color:#fff;
@@ -213,7 +213,7 @@
   .rakuten-btn:hover{background:#8c0000;}
   @media(max-width:480px){
     .rakuten-btn{margin-left:0;margin-top:10px;display:block;text-align:center;}
-    .amazon-btn{display:block;text-align:center;}
+    .amazon-btn,.shop-btn{display:block;text-align:center;}
   }
 
   .diy{
@@ -478,16 +478,17 @@
       <div class="item-head">
         <div class="rank-num" aria-label="掲載番号 1">1</div>
         <div class="titles">
-          <h3>ビバリア リクガメフード 354g</h3>
+          <h3>ビバリア レップカル リクガメフード 340g</h3>
           <div class="maker">ビバリア</div>
         </div>
       </div>
       <div class="item-body">
+        <div class="product-photo-slot" data-photo-asin="B0DXDXL57M"></div>
         <div class="spec"><span>草食リクガメ</span><span>幼体から</span><span>Ca・D3配合</span><span>ふやかして給餌</span></div>
         <p>草食性のすべてのリクガメに幼体期から使える定番フード。植物繊維質を強化し、カルシウムとビタミンD3を配合しているため、これ単体でも栄養バランスが取れます。水やぬるま湯、100%果汁でふやかして与えるタイプで、水分補給も兼ねられます。まず試すならこの小容量から。</p>
         <div class="who"><b>こんなカメに：</b>ヘルマン・ギリシャ・ロシアなどの地中海系リクガメ。野菜・野草と組み合わせるのが理想です。</div>
         <div class="btn-area">
-          <a class="amazon-btn" href="#" data-asin="B00BBR33ZK">Amazonで見る</a>
+          <a class="amazon-btn" href="#" data-asin="B0DXDXL57M">Amazonで見る</a>
         </div>
       </div>
     </div>
@@ -496,14 +497,14 @@
       <div class="item-head">
         <div class="rank-num" aria-label="掲載番号 2">2</div>
         <div class="titles">
-          <h3>レップカル リクガメフード 907g（大容量）</h3>
+          <h3>レップカル リクガメフード 907g（大容量）</h3><span class="product-photo-slot" data-photo-asin="B0DF2SJMCJ"></span>
           <div class="maker">ビバリア ／ RO-407</div>
         </div>
       </div>
       <div class="item-body">
         <div class="spec"><span>草食リクガメ</span><span>大容量</span><span>経済的</span><span>複数飼育向け</span></div>
         <p>1番と同じフードの大容量版。よく食べる個体や、複数飼育・大型リクガメではこちらが経済的です。レビューでも「他のフードは食べないがこれは食べる」という声が見られ、嗜好性の高さも定番たる所以。開封後は密閉して冷暗所で早めに使い切ってください。</p>
-        <div class="who"><b>こんなカメに：</b>食べる量が増えてきた成体、複数飼育の家庭。まずは354gで食べることを確認してから。</div>
+        <div class="who"><b>こんなカメに：</b>食べる量が増えてきた成体、複数飼育の家庭。まずは340gで食べることを確認してから。</div>
         <div class="btn-area">
           <a class="amazon-btn" href="#" data-asin="B0DF2SJMCJ">Amazonで見る</a>
         </div>
@@ -520,28 +521,27 @@
       </div>
       <div class="item-body">
         <div class="spec"><span>草食リクガメ</span><span>高繊維</span><span>無着色</span><span>動物園実績</span></div>
-        <p>栄養学者・獣医師チームが開発し、世界中の動物園でも使われる高繊維質フード。着色料不使用で、結石予防の観点からも評価されています。粒は大きめなので、まずは小容量で食べるか試すのがおすすめ。水でふやかすと食いつきが良くなる個体が多いです。</p>
+        <p>栄養学者・獣医師チームが開発し、世界中の動物園でも使われる高繊維質フード。着色料は使われていません。粒は大きめなので、まずは小容量で食べるか試すのがおすすめ。水でふやかすと食いつきが良くなる個体が多いです。</p>
         <div class="who"><b>こんなカメに：</b>ケヅメ・ヒョウモンなどの草食リクガメ。着色料が気になる飼育者にも。</div>
-        <div class="btn-area">
-          <a class="amazon-btn" href="#" data-asin="B0DH1Z6T3H">Amazonで見る</a>
-        </div>
+        <p>2026年12月7日の確認では、Amazonは在庫切れで再入荷予定の表示はありませんでした。 別容量も検討するなら、確認できた560g単品はこちらです。</p>
+        <a class="shop-btn" href="#mazuri-560g">560gの案内を見る</a>
       </div>
     </div>
 
-    <div class="item">
+    <div class="item" id="mazuri-560g">
       <div class="item-head">
         <div class="rank-num" aria-label="掲載番号 4">4</div>
         <div class="titles">
-          <h3>マズリ トータスダイエット 5M21 600g（詰替）</h3>
+          <h3>マズリ トータスダイエット 5M21-S 560g</h3>
           <div class="maker">SBS ／ Mazuri</div>
         </div>
       </div>
       <div class="item-body">
-        <div class="spec"><span>草食リクガメ</span><span>大容量</span><span>密封パック</span><span>脱酸素剤入り</span></div>
-        <p>マズリ5M21の大容量・密封パック。マズリは元々窒素充填で鮮度を保つ設計のため、脱酸素剤入りの密封小分けは長く使ううえで実用的です。食べることを確認できた個体の、日常使いの主力としてどうぞ。</p>
-        <div class="who"><b>こんなカメに：</b>マズリを主食に決めた草食リクガメ。複数飼育やよく食べる成体に。</div>
+        <div class="spec"><span>リクガメ用</span><span>約560g</span><span>大きめの粒</span></div>
+        <p>マズリのリクガメ用フード。国内の取り扱い元では、5M21-Sは約560gで、大きめの粒と案内しています。下のリンクはステッカー付きセットではなく、フード1袋の販売ページです。</p>
+        <div class="who"><b>こんなカメに：</b>5M21を食べ慣れているリクガメ。初めて選ぶなら、飼っている種の食性に合うか確認してください。</div>
         <div class="btn-area">
-          <a class="amazon-btn" href="#" data-asin="B0DXZW2XGT">Amazonで見る</a>
+          <a class="shop-btn" href="https://www.e-tomcat.com/view/item/000000005298" target="_blank" rel="noopener">トムキャットで560gを見る</a>
         </div>
       </div>
     </div>
@@ -557,6 +557,7 @@
         </div>
       </div>
       <div class="item-body">
+        <div class="product-photo-slot" data-photo-asin="B0F6JWRMSL" data-photo-product="food_box_turtle_omnivore"></div>
         <div class="spec"><span>雑食</span><span>ハコガメ・ヤマガメ</span><span>植物＋動物質</span><span>バランス型</span></div>
         <p>雑食性のカメ向けに、植物質と動物質をバランスよく配合したフード。レビューでも雑食性が強くなったイシガメの亜成体に使われるなど、ハコガメ・ヤマガメ系の人工フードの土台として便利です。ただし雑食種は人工フード一辺倒にせず、昆虫やミミズ、少量の果実も組み合わせてあげてください。</p>
         <div class="who"><b>こんなカメに：</b>ミツユビハコガメ・スペングラーヤマガメ・ヒラセガメなどの雑食種。生き餌・果実と併用を。</div>
@@ -570,17 +571,13 @@
       <div class="item-head">
         <div class="rank-num" aria-label="掲載番号 6">6</div>
         <div class="titles">
-          <h3>レオパゲル 60g（拒食・餌付け用）</h3>
+          <h3>レオパゲル 60g（カメ用フードの比較対象外）</h3>
           <div class="maker">キョーリン</div>
         </div>
       </div>
       <div class="item-body">
-        <div class="spec"><span>動物質ゲル</span><span>嗜好性高</span><span>口元給餌可</span><span>レスキュー用</span></div>
-        <p>本来はヤモリ用ですが、嗜好性が高く、水でふやかして口元に付けると舐めてくれることから、拒食気味の個体の「つなぎ」として知っておくと心強い一品。動物質寄りの雑食ガメの食欲が落ちたときや、新入りの餌付けの突破口に使えます。主食ではなく、あくまでレスキュー・補助の位置づけで。</p>
-        <div class="who"><b>こんなカメに：</b>拒食気味・餌付かない雑食〜動物質寄りの個体に、一時的な栄養補給として。</div>
-        <div class="btn-area">
-          <a class="amazon-btn" href="#" data-asin="B0BY5WMMHG">Amazonで見る</a>
-        </div>
+        <div class="spec"><span>昆虫食の爬虫類向け</span></div>
+        <p>ヒョウモントカゲモドキなど、昆虫を食べる爬虫類向けのフードです。このページでは、カメの餌付けや食欲不振への対策としてはすすめません。</p>
       </div>
     </div>
 
@@ -590,7 +587,7 @@
       <div class="item-head">
         <div class="rank-num" aria-label="掲載番号 7">7</div>
         <div class="titles">
-          <h3>レプトミン 大粒 200g</h3>
+          <h3>レプトミン 大粒 200g</h3><span class="product-photo-slot" data-photo-asin="B0F31WW4Q2"></span>
           <div class="maker">テトラ</div>
         </div>
       </div>
@@ -604,7 +601,7 @@
       </div>
     </div>
 
-    <div class="item">
+    <div class="item" id="reptomin-super-80g">
       <div class="item-head">
         <div class="rank-num" aria-label="掲載番号 8">8</div>
         <div class="titles">
@@ -613,29 +610,31 @@
         </div>
       </div>
       <div class="item-body">
+        <div class="product-photo-slot" data-photo-asin="B0F31TRPRF"></div>
         <div class="spec"><span>水棲ガメ</span><span>甲長5〜10cm</span><span>プレミアム</span><span>中粒</span></div>
         <p>レプトミンの上位「スーパー」シリーズ。エビ・甲殻類を主体に嗜好性を高め、ビタミンA・D3・カルシウムを強化したプレミアムタイプです。中粒は甲長5〜10cmの個体向け。少量サイズなので、食いつきを試したいときにも。</p>
         <div class="who"><b>こんなカメに：</b>甲長5〜10cmの水棲ガメ。嗜好性重視で選びたいときに。</div>
         <div class="btn-area">
-          <a class="amazon-btn" href="#" data-asin="B08XBQDYM2">Amazonで見る</a>
+          <a class="amazon-btn" href="#" data-asin="B0F31TRPRF">Amazonで見る</a>
         </div>
       </div>
     </div>
 
-    <div class="item">
+    <div class="item" id="reptomin-super-260g">
       <div class="item-head">
         <div class="rank-num" aria-label="掲載番号 9">9</div>
         <div class="titles">
-          <h3>レプトミンスーパー 大粒 280g</h3>
+          <h3>テトラ レプトミンスーパー 大粒 260g</h3>
           <div class="maker">テトラ</div>
         </div>
       </div>
       <div class="item-body">
-        <div class="spec"><span>水棲ガメ</span><span>大型個体</span><span>プレミアム</span><span>大粒</span></div>
-        <p>スーパーの大粒・大容量版。育って食べる量が増えた大型の水棲ガメの主食に。栄養強化の方向性は中粒と同じで、サイズと容量だけが異なります。よく食べる個体ならコスパも良好です。</p>
-        <div class="who"><b>こんなカメに：</b>甲長10cm超の大型水棲ガメ。食べる量が増えてきたら中粒からこちらへ。</div>
+        <div class="product-photo-slot" data-photo-asin="B0F31XT1KJ" data-photo-product="food_reptomin_super_large_260"></div>
+        <div class="spec"><span>水棲ガメ</span><span>大粒</span></div>
+        <p>食いつきに配慮した、水棲ガメ用の大粒フードです。旧規格は280gですが、この欄のリンクは現行の260gです。</p>
+        <div class="who"><b>こんなカメに：</b>口の大きさに大粒が合う水棲ガメ。</div>
         <div class="btn-area">
-          <a class="amazon-btn" href="#" data-asin="B093CY2D93">Amazonで見る</a>
+          <a class="amazon-btn" href="#" data-asin="B0F31XT1KJ">Amazonで見る</a>
         </div>
       </div>
     </div>
@@ -649,11 +648,12 @@
         </div>
       </div>
       <div class="item-body">
+        <div class="product-photo-slot" data-photo-asin="B00BR05SFO"></div>
         <div class="spec"><span>水棲ガメ</span><span>沈下性</span><span>水が汚れにくい</span><span>ひかり菌配合</span></div>
         <p>「水の汚れと臭いをおさえる」が特徴の主食フード。ひかり菌と茶葉の働きで飼育水が汚れにくく、適度に固い粒で食べ散らかしも減らせます。沈下性なので、浮きエサを怖がる神経質な個体や、水底で落ち着いて食べたい個体に向いています。レプトミンと交互に与えて飽きを防ぐ使い方も人気です。</p>
         <div class="who"><b>こんなカメに：</b>水質維持を重視したい人、浮きエサが苦手な個体、ニオイガメなどの小型種に。</div>
         <div class="btn-area">
-          <a class="amazon-btn" href="#" data-asin="B0CSD6VR97">Amazonで見る</a>
+          <a class="amazon-btn" href="#" data-asin="B00BR05SFO">Amazonで見る</a>
         </div>
       </div>
     </div>
@@ -667,6 +667,7 @@
         </div>
       </div>
       <div class="item-body">
+        <div class="product-photo-slot" data-photo-asin="B08XYJKX15" data-photo-product="food_kamepros_large_60"></div>
         <div class="spec"><span>水棲ガメ</span><span>大粒スティック</span><span>ひかり菌配合</span><span>大型種向け</span></div>
         <p>アカミミガメ・ペニンシュラクーター・大型ドロガメなど甲長20cm超の水棲ガメには、標準サイズのカメプロスでは食べ応えが足りないことがあります。大スティックは一粒が大きく、成体が一口でしっかり食べられるサイズ感。ひかり菌配合で水質維持の効果はそのままです。</p>
         <div class="who"><b>こんなカメに：</b>アカミミガメ・大型チズガメ・スジオオニオイガメなど20cm超の大型水棲ガメ成体。</div>
@@ -678,15 +679,17 @@
       <div class="item-head">
         <div class="rank-num" aria-label="掲載番号 12">12</div>
         <div class="titles">
-          <h3>テトラ レプトミン スーパー（高タンパク強化版）</h3>
+          <h3>テトラ レプトミンスーパー 170g（旧掲載品）</h3>
           <div class="maker">テトラ</div>
         </div>
       </div>
       <div class="item-body">
-        <div class="spec"><span>水棲ガメ</span><span>高タンパク</span><span>浮きペレット</span><span>幼体・成長期向け</span></div>
-        <p>レプトミン通常版より動物性タンパク質を強化した配合。成長期の幼体や、産卵後の体力回復が必要なメスのリカバリー食として使われます。日常の主食にするよりも、通常のレプトミンにローテーションで組み合わせる使い方が効果的です。</p>
-        <div class="who"><b>こんなカメに：</b>水棲ガメ幼体・産卵後のメス・体力回復が必要な個体のタンパク補給に。</div>
-        <div class="btn-area"><a class="amazon-btn" href="#" data-asin="B000V2AE58">Amazonで見る</a></div>
+        <div class="spec"><span>水棲ガメ</span><span>スティック</span></div>
+        <p>食いつきに配慮した水棲ガメ用フードです。メーカーは中粒と大粒を案内しています。販売ページで粒の大きさと内容量を確認してください。</p>
+        <div class="who"><b>こんなカメに：</b>体の大きさと口に合う粒を選びたい水棲ガメ。</div>
+        <p>2026年12月7日の確認では、Amazonは在庫切れで再入荷予定の表示はありませんでした。 現行品は粒と容量が違うので、口の大きさに合わせて選んでください。</p>
+        <a class="shop-btn" href="#reptomin-super-80g">中粒80gの案内を見る</a>
+        <a class="shop-btn" href="#reptomin-super-260g">大粒260gの案内を見る</a>
       </div>
     </div>
 
@@ -694,14 +697,15 @@
       <div class="item-head">
         <div class="rank-num" aria-label="掲載番号 13">13</div>
         <div class="titles">
-          <h3>テトラ レプトミン ニオイブロック 大粒 200g</h3>
+          <h3>テトラ レプトミン 大粒 200g（ニオイブロック）</h3>
           <div class="maker">テトラ</div>
         </div>
       </div>
       <div class="item-body">
-        <div class="spec"><span>水棲ガメ</span><span>大粒</span><span>ニオイ・汚れ軽減</span><span>成体向け</span></div>
-        <p>飼育水の臭いと汚れを抑える機能を強化したレプトミンの大粒版。腸内の善玉菌を増やす成分が配合されており、水換え頻度を少し下げながら水質を保ちやすくなります。成体〜大型個体が食べやすい大粒サイズで、水棲ガメを飼い慣れた方が「水質維持」を重視して選ぶフードです。</p>
-        <div class="who"><b>こんなカメに：</b>チズガメ・クサガメ・アカミミガメなど中〜大型水棲ガメ成体。</div>
+        <div class="product-photo-slot" data-photo-asin="B093CX3Z1K"></div>
+        <div class="spec"><span>水棲ガメ</span><span>大粒</span><span>ニオイ・汚れ対策</span></div>
+        <p>メーカーは、ニオイ戻りを防ぎ、消化吸収を助けて水の汚れを抑えると案内しています。現行品の表示では、水換えの回数を減らせるとは確認できません。</p>
+        <div class="who"><b>こんなカメに：</b>メーカーの目安は甲長10cm以上。口に合う大きさか確認してください。</div>
         <div class="btn-area"><a class="amazon-btn" href="#" data-asin="B093CX3Z1K">Amazonで見る</a></div>
       </div>
     </div>
@@ -715,6 +719,7 @@
         </div>
       </div>
       <div class="item-body">
+        <div class="product-photo-slot" data-photo-asin="B01GTF8ZVK" data-photo-product="food_kamepros_mini_40"></div>
         <div class="spec"><span>水棲ガメ</span><span>超小粒</span><span>幼体・小型種</span><span>ひかり菌配合</span></div>
         <p>ニオイガメやドロガメの幼体など、口が非常に小さい個体には通常サイズのカメプロスが大きすぎることがあります。カメプロスミニは極小粒で幼体でも食べやすく、食べ残しによる水質悪化も抑えられます。ヒメニオイガメの成体など小型種の主食としても使えます。</p>
         <div class="who"><b>こんなカメに：</b>ニオイガメ・ドロガメ幼体・ヒメニオイガメ成体など口の小さい種に。</div>
@@ -726,14 +731,14 @@
       <div class="item-head">
         <div class="rank-num" aria-label="掲載番号 15">15</div>
         <div class="titles">
-          <h3>カメプロス プレミアム（高品質版）</h3>
+          <h3>キョーリン カメプロス プレミアム</h3>
           <div class="maker">キョーリン（ヒカリ）</div>
         </div>
       </div>
       <div class="item-body">
-        <div class="spec"><span>水棲ガメ</span><span>プレミアム配合</span><span>高嗜好性</span></div>
-        <p>通常のカメプロスより素材にこだわった上位版。食欲が落ちている個体のきっかけ食や、長期飼育している個体に変化をつけるための副食として使われます。嗜好性が高いため、人工フードを嫌がる個体のならし食としても効果的です。</p>
-        <div class="who"><b>こんなカメに：</b>食欲の低い個体・拒食ぎみの個体のきっかけ食として全水棲ガメに。</div>
+        <div class="spec"><span>水棲ガメ</span><span>食いつきに配慮</span></div>
+        <p>オキアミやシジミエキスを配合し、食いつきに配慮した水棲ガメ用フードです。購入前に、スティックの大きさと内容量を確認してください。</p>
+        <div class="who"><b>こんなカメに：</b>口に合う大きさのスティックを選びたい水棲ガメ。</div>
         <div class="btn-area"><a class="amazon-btn" href="#" data-asin="B07B4WJYZW">Amazonで見る</a></div>
       </div>
     </div>
@@ -742,15 +747,16 @@
       <div class="item-head">
         <div class="rank-num" aria-label="掲載番号 16">16</div>
         <div class="titles">
-          <h3>Mazuri トータスダイエット（リクガメ上級者向け）</h3>
+          <h3>マズリ トータスダイエット 5M21 1kg</h3>
           <div class="maker">Mazuri（アメリカ）</div>
         </div>
       </div>
       <div class="item-body">
         <div class="spec"><span>リクガメ</span><span>高繊維質</span><span>海外定番フード</span><span>草食性強化</span></div>
-        <p>米国のマズリ社が開発したリクガメ専用配合食。草本植物を主原料とする高繊維質で、本来の草食性に近い配合が評価されています。国内ではペット専門店や通販で入手できます。野草・野菜の主食を補う副食として使うのが定番の使い方です。</p>
-        <div class="who"><b>こんなカメに：</b>ロシア・ヘルマン・ギリシャリクガメなど地中海系リクガメの副食に。</div>
-        <div class="btn-area"><a class="amazon-btn" href="#" data-asin="B0BLM2HRB7">Amazonで見る</a></div>
+        <p>マズリ5M21の1kg入り。販売店によって容量や包装が違うので、別の商品ページを開いたときは品番と内容量を確かめてください。</p>
+        <div class="who"><b>こんなカメに：</b>5M21を食べ慣れているリクガメ。初めて選ぶなら、飼っている種の食性と製品表示を確認してください。</div>
+        <p>2026年12月7日の確認では、Amazonは在庫切れで再入荷予定の表示はありませんでした。 下の案内は1kgではなく、560gの単品です。</p>
+        <a class="shop-btn" href="#mazuri-560g">560gの案内を見る</a>
       </div>
     </div>
 
@@ -763,6 +769,7 @@
         </div>
       </div>
       <div class="item-body">
+        <div class="product-photo-slot" data-photo-asin="B0CKBKF2ZH" data-photo-product="food_dried_shrimp"></div>
         <div class="spec"><span>おやつ・副食</span><span>乾燥川エビ</span><span>高タンパク</span><span>全水棲ガメ</span></div>
         <p>乾燥させた川エビを丸ごと与えるおやつ。カメは本来甲殻類も食べるため、こうした副食で食性の多様性を補えます。人工フードに飽きた個体のきっかけ食にもなりますが、高タンパクなので与えすぎには注意が必要です。週に1〜2回、数粒程度の補助的な使い方が適切です。</p>
         <div class="who"><b>こんなカメに：</b>水棲ガメ全般のおやつ・副食として。食欲が落ちているときのきっかけにも。</div>
@@ -808,7 +815,7 @@
   <div class="wrap">
     <p>カメライフガイド｜運営：亀好きさん（実飼育者）</p>
     <p class="disclaimer">
-      当サイトはAmazonアソシエイト・プログラムの参加者です。楽天アフィリエイトも利用しています。リンクを経由して商品が購入された場合、運営者が紹介料を受け取ることがあります。商品の仕様・価格・容量は変更される場合がありますので、購入前にAmazonの商品ページで最新情報をご確認ください。餌は飼育する種の食性に合わせて選び、人工フードと野菜・野草・生き餌などを適切に組み合わせてください。給餌量や避けるべき食材は種により異なります。
+      当サイトはAmazonアソシエイト・プログラムの参加者です。楽天アフィリエイトも利用しています。リンクを経由して商品が購入された場合、運営者が紹介料を受け取ることがあります。商品の仕様・価格・容量は変更される場合がありますので、購入前に販売店の商品ページで最新情報をご確認ください。餌は飼育する種の食性に合わせて選び、人工フードと野菜・野草・生き餌などを適切に組み合わせてください。給餌量や避けるべき食材は種により異なります。
     </p>
   </div>
 </footer>
@@ -852,5 +859,7 @@
 </script>
 
   <script src="/js/affiliate-track-static.js"></script>
+<script defer src="/data/products.js?v=6850b8381be6"></script>
+<script type="module" src="/js/catalog-photos.js"></script>
 </body>
 </html>

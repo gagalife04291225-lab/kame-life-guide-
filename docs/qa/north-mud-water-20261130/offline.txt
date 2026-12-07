@@ -1,0 +1,41 @@
+==> C:\Users\user\AppData\Local\Programs\Python\Python312\python.exe -m unittest discover -s tools -p test_*.py
+Ran 203 tests in 22.309s
+OK
+==> node tools/test-annainin-numbers.mjs
+==> node tools/test-asin-audit.mjs
+==> node tools/test-asset-versions.mjs
+==> node tools/test-audit-analytics.mjs
+==> node tools/test-commerce-identity-baseline.mjs
+==> node tools/test-commerce-identity.mjs
+==> node tools/test-diagnosis-async.mjs
+==> node tools/test-diagnosis-equipment.mjs
+==> node tools/test-diagnosis-mobile-kit-entry.mjs
+==> node tools/test-diagnosis-preparation-guard.mjs
+==> node tools/test-diagnosis-ux.mjs
+==> node tools/test-equipment-route-consistency.mjs
+==> node tools/test-forest-round3-guidance.mjs
+==> node tools/test-home-equipment-guidance.mjs
+==> node tools/test-home-legal-routing.mjs
+==> node tools/test-impressed-guidance.mjs
+==> node tools/test-kid-lookup.mjs
+==> node tools/test-lifespan-crosspages.mjs
+==> node tools/test-lifespan-evidence.mjs
+==> node tools/test-lifespan-style.mjs
+==> node tools/test-measurement-labels.mjs
+==> node tools/test-next-species-conditions.mjs
+==> node tools/test-other-cites.mjs
+==> node tools/test-quick-facts-copy.mjs
+==> node tools/test-rakuten-image.mjs
+==> node tools/test-readiness-quiz.mjs
+==> node tools/test-redfoot-setup-enclosure.mjs
+==> node tools/test-shared-products-round3.mjs
+==> node tools/test-shindan-route-labels.mjs
+==> node tools/test-species-equipment-conditions.mjs
+==> node tools/test-starter-kit-routing.mjs
+==> C:\Users\user\AppData\Local\Programs\Python\Python312\python.exe tools/validate_species.py --strict
+==> C:\Users\user\AppData\Local\Programs\Python\Python312\python.exe scripts/check_enclosure_sync.py
+==> C:\Users\user\AppData\Local\Programs\Python\Python312\python.exe scripts/check_compare_enclosure.py
+==> C:\Users\user\AppData\Local\Programs\Python\Python312\python.exe scripts/check_audited_enclosure.py
+==> node scripts/update-asset-versions.mjs --check
+==> git diff --check
+Offline checks: PASS

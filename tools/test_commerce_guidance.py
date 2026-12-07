@@ -34,6 +34,19 @@ class CommerceGuidanceTest(unittest.TestCase):
   for name in ['food-best10.html','dish-best10.html','shelter-best10.html']:
    s=(ROOT/name).read_text(encoding='utf-8')
    self.assertNotRegex(s,'筆者も使用中|筆者実使用品|筆者も実際に使っています|筆者が.*実際に使っています|筆者自身|実際にムオヒラセガメ')
+ def test_water_dish_drinking_use_and_official_exterior_dimensions(self):
+  s=(ROOT/'dish-best10.html').read_text(encoding='utf-8')
+  self.assertIn('まずは水を飲みやすい皿を選ぶ',s)
+  self.assertNotRegex(s,r'水分を皮膚から直接吸収|甲長40cm以上|水場不要|深さ(?:3|5|6\.5)cm')
+  for code,dims in {'PT2809':'6×D5.5×H3','PT2801':'9×D7.9×H3','PT2802':'12.4×D9.5×H3.5','PT2803':'21.4×D17.5×H5.1','PT2804':'28×D23.2×H7.1'}.items():
+   with self.subTest(code=code):
+    card=s.split(code,1)[1].split('class="btn-area"',1)[0]
+    self.assertIn('W'+dims+'cm',card)
+    self.assertIn('<span>水飲み皿</span>',card)
+  descriptions=re.findall(r'<meta (?:name="description"|property="og:description") content="([^"]+)"',s)
+  self.assertEqual(len(descriptions),2)
+  self.assertEqual(descriptions[0],descriptions[1])
+  self.assertIn(json.dumps(descriptions[0],ensure_ascii=False),s)
  def test_jsonld_valid(self):
   for p in PAGES:
    for raw in re.findall(r'<script type="application/ld\+json">(.*?)</script>',p.read_text(encoding='utf-8'),re.S):json.loads(raw)

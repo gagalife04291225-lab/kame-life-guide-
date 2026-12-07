@@ -1,3 +1,5 @@
+import {applyReviewedWaterSpace} from './shared-water-space-baseline.mjs';
+import { reviewedMarshTurtleOrigin } from './reviewed-marsh-turtle-origin.mjs';
 import {normalizeSourcedLifespan} from './lifespan-baseline.mjs';
 import fs from 'node:fs';import vm from 'node:vm';import assert from 'node:assert/strict';import {execFileSync} from 'node:child_process';import {fileURLToPath} from 'node:url';
 const cwd=fileURLToPath(new URL('../',import.meta.url));const read=p=>fs.readFileSync(new URL('../'+p,import.meta.url),'utf8').replace(/\r\n/g,'\n');const base=p=>execFileSync('git',['-C',cwd,'show','893e89d2:'+p],{encoding:'utf8'}).replace(/\r\n/g,'\n');
@@ -5,7 +7,17 @@ function data(text){const c=vm.createContext({});vm.runInContext(text+';this.spe
 const old=data(base('shindan/species.js')),now=data(read('shindan/species.js')),plain=x=>JSON.parse(JSON.stringify(x));
 const targets=['elongated-tortoise','red-footed-tortoise'];let count=0,changes=0;
 // Reviewed stage clarification only; preserve function sources and every other field.
-export function expectReviewedRedCheekedEnclosure(expected) {
+export function expectReviewedSpeciesCopy(expected) {
+ applyReviewedWaterSpace(expected);
+ if (expected.slug === 'amazon-matamata') {
+  const temp = '通年約26℃（飼育資料の目安）';
+  const tank = '成体が無理なく向きを変えられる幅と奥行き';
+  expected.specs = {...expected.specs, '水温': temp, '水槽サイズ': tank};
+  expected.coreSpecs = {...expected.coreSpecs, temp};
+  expected.extraSpecs = {...expected.extraSpecs, tankSize: tank};
+  expected.links = [{label: 'オリノコマタマタの飼育環境・水温の出典', href: '../species/amazon-matamata.html'}, ...expected.links];
+ }
+ if(expected.slug==='asian-black-marsh-turtle') expected.reason=reviewedMarshTurtleOrigin(expected.reason);
  if(expected.slug!=='red-cheeked-mud-turtle') return;
  assert.match(expected.reason,/温和な性格で45cm水槽から飼育可能。/);
  assert.equal(expected.specs['水槽サイズ'],'45cm〜');
@@ -25,7 +37,7 @@ for(const [route,list] of Object.entries(now.species).filter(([r])=>r!=='all'))f
  if(actual.slug==='impressed-tortoise'){expected.reason='リクガメ科で最も飼育が難しいとされるアジア産ムツアシガメ属。高標高の多湿林にすむ種。湿った床と通気、暑さを避ける場所と冷え込んだときの保温を両立させます。長期飼育記録が少なく専門家でも難しい究極の挑戦種。';expected.specs['主な食事']='キノコを中心に植物性の餌';expected.specs['温度']='場所・昼夜で調整（種ページ参照）';expected.coreSpecs.temp='場所・昼夜で調整（種ページ参照）';expected.coreSpecs.diet='菌食中心（キノコ・植物）';}
  if(actual.slug==='chinese-stripe-necked-turtle'){assert.equal(actual.cites,'CITES III');expected.cites='CITES III';}
  normalizeSourcedLifespan(expected,actual);
- expectReviewedRedCheekedEnclosure(expected);
+ expectReviewedSpeciesCopy(expected);
  assert.deepEqual(actual,expected,actual.name);count++;
 }assert.equal(count,119);assert.equal(changes,2);
 assert.equal(Object.keys(now.conditions).length,119);assert.equal(Object.keys(now.conditions).filter(k=>!old.conditions[k]).length,103);

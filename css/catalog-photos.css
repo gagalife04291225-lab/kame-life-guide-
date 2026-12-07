@@ -1,0 +1,20 @@
+.product-photo { display: flex; align-items: center; justify-content: center; width: min(100%, 240px); min-height: 148px; padding: 8px; margin: 8px 0; border: 1px solid #d8dfd5; border-radius: 9px; background: white; box-sizing: border-box; }
+.product-photo img { display: block; width: 128px; height: 128px; max-width: 100%; object-fit: contain; }
+.product-photo--kit { width: 100%; margin: 0; }
+.product-photo:focus-visible { outline: 3px solid #395f46; outline-offset: 2px; }
+.product-photo-slot:empty { display: none; }
+.home-product-samples { max-width: 400px; margin: 12px 0; color: #f4efdf; text-align: left; }
+.home-product-samples h2 { margin: 0 0 6px; color: inherit; font: inherit; font-weight: 700; }
+.home-photo-list { display: grid; gap: 8px; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.home-photo-list figure { margin: 0; }
+.home-photo-list .product-photo { width: 100%; min-height: 0; aspect-ratio: 1.4; padding: 3px; margin: 0 0 4px; }
+.home-photo-list img { height: 100%; width: 100%; object-fit: contain; }
+.home-photo-list figcaption { color: inherit; font-size: 13px; line-height: 1.4; }
+
+.diagnosis-product-photo { display: flex; align-items: center; gap: 10px; margin: 8px 0; }
+.diagnosis-product-photo:empty { display: none; }
+.result-equipment-entry .diagnosis-product-photo a { display: inline-flex; flex: 0 0 auto; margin: 0; padding: 4px; background: white; border-radius: 6px; }
+.diagnosis-product-photo img { width: 80px; height: 80px; object-fit: contain; }
+.diagnosis-product-photo figcaption { font-size: 14px; line-height: 1.5; }
+
+.photo-accessory { display: inline-flex; flex-direction: column; align-items: center; max-width: 100%; }
