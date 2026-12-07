@@ -16,3 +16,5 @@
 .result-equipment-entry .diagnosis-product-photo a { display: inline-flex; flex: 0 0 auto; margin: 0; padding: 4px; background: white; border-radius: 6px; }
 .diagnosis-product-photo img { width: 80px; height: 80px; object-fit: contain; }
 .diagnosis-product-photo figcaption { font-size: 14px; line-height: 1.5; }
+
+.photo-accessory { display: inline-flex; flex-direction: column; align-items: center; max-width: 100%; }

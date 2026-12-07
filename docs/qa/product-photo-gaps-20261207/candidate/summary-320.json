@@ -1,0 +1,41 @@
+{
+  "width": "320",
+  "entries": 207,
+  "destinations": 204,
+  "aliases": {
+    "https://kamelifeguide.com/species/hime-nioi-turtle.html": "https://kamelifeguide.com/species/loggerhead-musk-turtle.html",
+    "https://kamelifeguide.com/species/ornate-cuora.html": "https://kamelifeguide.com/species/ornate-box-turtle.html",
+    "https://kamelifeguide.com/species/ouachita-map-turtle.html": "https://kamelifeguide.com/species/ouachita-map-turtle-sp.html"
+  },
+  "totals": {
+    "入口URL取得": {
+      "PASS": 207,
+      "FAIL": 0,
+      "未確認": 0,
+      "対象外": 0
+    },
+    "販売先・写真の掲載位置": {
+      "PASS": 4555,
+      "FAIL": 2070,
+      "未確認": 0,
+      "対象外": 0
+    },
+    "写真が1点以上見える": {
+      "PASS": 146,
+      "FAIL": 1,
+      "未確認": 0,
+      "対象外": 57
+    },
+    "全掲載位置で写真が見える": {
+      "PASS": 2,
+      "FAIL": 145,
+      "未確認": 0,
+      "対象外": 57
+    }
+  },
+  "shownTypes": {
+    "item": 4533,
+    "example": 21,
+    "owner": 1
+  }
+}
