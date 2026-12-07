@@ -35,7 +35,23 @@ const productObjects = source => JSON.parse(JSON.stringify(vm.runInNewContext(so
 const historicalProducts = old('data/products.js'), currentProducts = read('data/products.js');
 assert.equal(withoutFeed(currentProducts), withoutFeed(reviewedEheim2217Text(reviewedInkbirdText(reviewedShrimpText(historicalProducts)))), 'product data outside Rakuten feed fields unchanged');
 applyCommittedRakutenSync(productObjects(historicalProducts), productObjects(currentProducts), fileURLToPath(root));
-assert.equal(read('js/starter-kit.js'),old('js/starter-kit.js'),'kit engine unchanged');
+const reviewed2217Kit = [
+  ["function renderSkCardMedia(p) {", "function renderSkCardMedia(p, disableLink) {"],
+  ["  if (p.rakutenStatus === 'available' && p.rakutenUrl) {", "  if (!disableLink && p.rakutenStatus === 'available' && p.rakutenUrl) {"],
+  ["    renderSkCardMedia(p) +", "    renderSkCardMedia(p, eheim2217) +"],
+  ["  var amazonCtaText = 'Amazonで在庫・価格を見る →';", "  var eheim2217 = p.id === 'filter_canister_premium' && item.cat === 'filter' &&\n    ((equipmentKey === 'semi_aquatic_medium' && item.tier === 'premium') ||\n     (equipmentKey === 'fully_aquatic' && item.tier === 'standard'));\n  var amazonCtaText = eheim2217 ? 'Amazonで周波数を確認 →' : 'Amazonで在庫・価格を見る →';"],
+  ["  if (showRakuten) {\n    // CASE A:", "  if (showRakuten) {\n    var isEheimRakuten50 = eheim2217 && p.rakutenItemCode === 'chanet:10034011' &&\n      p.rakutenUrl.indexOf('pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fchanet%2F45560%2F&') !== -1;\n    // CASE A:"],
+  ["      ' aria-label=\"' + p.name + 'を楽天市場で見る\"' +", "      ' aria-label=\"' + p.name + (isEheimRakuten50 ? ' 50Hz用' : '') + 'を楽天市場で見る\"' +"],
+  ["      ' data-click-url=\"' + p.rakutenUrl + '\">楽天で価格・ポイントを見る →</a>';", "      ' data-click-url=\"' + p.rakutenUrl + '\">' +\n      (isEheimRakuten50 ? '50Hz用を楽天で見る →' : '楽天で価格・ポイントを見る →') + '</a>';"],
+  ["  var btn = amazonBtn + rakutenBtn;", "  // 60Hz (2217410): reviewed retailer listing, not an affiliate URL.\n  var eheimRakuten60 = eheim2217\n    ? '<a class=\"sk-card-btn sk-card-btn--rakuten\" data-sk-direct=\"1\"' +\n      ' href=\"https://item.rakuten.co.jp/chanet/182873/\" target=\"_blank\" rel=\"noopener noreferrer\"' +\n      ' aria-label=\"EHEIM クラシック 2217 60Hz用を楽天市場で見る\">60Hz用を楽天で見る →</a>'\n    : '';\n  var btn = eheim2217 ? rakutenBtn + eheimRakuten60 + amazonBtn : amazonBtn + rakutenBtn;"],
+  ["  root.querySelectorAll('.sk-card-btn[href]').forEach(function(a) {", "  root.querySelectorAll('.sk-card-btn[href]').forEach(function(a) {\n    if (a.dataset.skDirect === '1') return; // A direct retailer listing is not an affiliate click."],
+];
+let expectedKit = old('js/starter-kit.js');
+for (const [was, now] of reviewed2217Kit) {
+  assert.equal(expectedKit.split(was).length, 2, 'one reviewed EHEIM 2217 edit');
+  expectedKit = expectedKit.replace(was, () => now);
+}
+assert.equal(read('js/starter-kit.js'), expectedKit, 'only verified EHEIM 2217 controls differ');
 const sourcedSpecies = reviewedMarshTurtleOrigin(old('shindan/species.js'));
 const priorSpecies = sourcedSpecies.replace(/\{ name: 'オリノコマタマタ'[\s\S]*?\n  \},/, record => record
  .replaceAll("'26〜30℃'", "'通年約26℃（飼育資料の目安）'")
