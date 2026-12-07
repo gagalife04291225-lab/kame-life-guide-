@@ -1,0 +1,78 @@
+{
+  "index.html": {
+    "match": true,
+    "publicHash": "bb20d7ed260b7e64eec092b203072cbdefd6257cbbed47bd6b626f073775cb4d"
+  },
+  "css/catalog-photos.css": {
+    "match": true,
+    "publicHash": "43fc9e6ef712a92cdc0ae05c3c1377df91195d0cff64284b85db86eeac7c6dba"
+  },
+  "js/catalog-photos.js": {
+    "match": true,
+    "publicHash": "a3b19840085e66c94235f8b4af64e2e308ae065f6449a06d52aa69df7bf0b288"
+  },
+  "js/reviewed-product-photos.js": {
+    "match": true,
+    "publicHash": "d0ab2b04123fbc5564275498355aad6fd22df455207ac030196e9f8859e19873"
+  },
+  "320": [
+    {
+      "alt": "テトラ オートワンタッチフィルター AT-50",
+      "decoded": true,
+      "top": 531,
+      "inScreen": true
+    },
+    {
+      "alt": "GEX NEW セーフカバー ヒートナビ 160",
+      "decoded": true,
+      "top": 531,
+      "inScreen": true
+    },
+    {
+      "alt": "シンワ測定 デジタル温度計 73117",
+      "decoded": true,
+      "top": 531,
+      "inScreen": true
+    }
+  ],
+  "390": [
+    {
+      "alt": "テトラ オートワンタッチフィルター AT-50",
+      "decoded": true,
+      "top": 546,
+      "inScreen": true
+    },
+    {
+      "alt": "GEX NEW セーフカバー ヒートナビ 160",
+      "decoded": true,
+      "top": 546,
+      "inScreen": true
+    },
+    {
+      "alt": "シンワ測定 デジタル温度計 73117",
+      "decoded": true,
+      "top": 546,
+      "inScreen": true
+    }
+  ],
+  "1280": [
+    {
+      "alt": "テトラ オートワンタッチフィルター AT-50",
+      "decoded": true,
+      "top": 310,
+      "inScreen": true
+    },
+    {
+      "alt": "GEX NEW セーフカバー ヒートナビ 160",
+      "decoded": true,
+      "top": 310,
+      "inScreen": true
+    },
+    {
+      "alt": "シンワ測定 デジタル温度計 73117",
+      "decoded": true,
+      "top": 310,
+      "inScreen": true
+    }
+  ]
+}
