@@ -169,6 +169,11 @@
     .inline-cta{flex-direction:column;text-align:center;}
     .stat-item{padding:6px 14px;}
   }
+
+  /* 共有 css/system.css を読み込まないページ向けに、アイコンの寸法だけ同値で補う。
+     指定が無いと SVG 既定の 300x150px で描画され、320px 幅で横溢れする。 */
+  .klg-ico{width:1em;height:1em;display:inline-block;vertical-align:-.14em;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;flex:0 0 auto;}
+  .klg-sprite{position:absolute;width:0;height:0;overflow:hidden;}
 </style>
 <script type="application/ld+json">
 {
@@ -466,7 +471,7 @@
       <div class="gear-card">
         <div class="gear-icon">🐠</div>
         <div class="gear-info">
-          <div class="gear-name">ガラス水槽 60〜90cm</div>
+          <div class="gear-name">ガラス水槽 60〜90cm</div><span class="product-photo-slot" data-category-photo="cat_glass_tank_60_90" data-photo-heading="ガラス水槽 60〜90cm"></span>
           <div class="gear-why">泳ぎ回れる水量が最優先。幼体は60cm（約60L）から始め、成体は90cm（約160L以上）へ移行する。陸場を設置してもなお十分な水量が確保できるサイズを選ぶ。前面開口タイプは観賞性も高くメンテナンスしやすい。</div>
           <div class="gear-btns">
             <a class="btn-amz" href="https://www.amazon.co.jp/s?k=ガラス水槽+60cm+亀&tag=kamelife090e-22" rel="nofollow sponsored noopener" target="_blank">Amazonで探す</a>
@@ -636,7 +641,7 @@
 </footer>
 
 <script src="../js/analytics-funnel.js"></script>
-<script defer src="/data/products.js?v=6850b8381be6"></script>
+<script defer src="/data/products.js?v=8016ec772f22"></script>
 <script type="module" src="/js/catalog-photos.js"></script>
 </body>
 </html>

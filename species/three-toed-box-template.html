@@ -175,6 +175,11 @@
     .inline-cta{flex-direction:column;text-align:center;}
     .stat-item{padding:6px 14px;}
   }
+
+  /* 共有 css/system.css を読み込まないページ向けに、アイコンの寸法だけ同値で補う。
+     指定が無いと SVG 既定の 300x150px で描画され、320px 幅で横溢れする。 */
+  .klg-ico{width:1em;height:1em;display:inline-block;vertical-align:-.14em;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;flex:0 0 auto;}
+  .klg-sprite{position:absolute;width:0;height:0;overflow:hidden;}
 </style>
 <script type="application/ld+json">
 {
@@ -481,7 +486,7 @@
       <div class="gear-card">
         <div class="gear-icon">🏠</div>
         <div class="gear-info">
-          <div class="gear-name">通気付きテラリウム・衣装ケース（60cm〜）</div>
+          <div class="gear-name">通気付きテラリウム・衣装ケース（60cm〜）</div><span class="product-photo-slot" data-category-photo="cat_vented_terrarium" data-photo-heading="通気付きテラリウム・衣装ケース（60cm〜）"></span>
           <div class="gear-why">密閉ガラス水槽は蒸れの原因になる。通気口付きの木製ケージ・衣装ケース（上部メッシュ加工）・爬虫類用テラリウムが適切。落葉床材を15cm敷ける深さが必要。成体は90×60cm以上を推奨。</div>
           <div class="gear-btns">
             <a class="btn-amz" href="https://www.amazon.co.jp/s?k=爬虫類+テラリウム+通気+60cm&tag=kamelife090e-22" rel="nofollow sponsored noopener" target="_blank">Amazonで探す</a>
@@ -652,7 +657,7 @@
 </footer>
 
 <script src="../js/analytics-funnel.js"></script>
-<script defer src="/data/products.js?v=6850b8381be6"></script>
+<script defer src="/data/products.js?v=8016ec772f22"></script>
 <script type="module" src="/js/catalog-photos.js"></script>
 </body>
 </html>

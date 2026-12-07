@@ -130,7 +130,8 @@ export function renderCatalogPhotos(root, products) {
       provider.rel = 'noopener';
       provider.textContent = 'Supported by Rakuten Developers';
       credit.append(provider);
-      (document.querySelector('footer') || root).append(credit);
+      // A page without a footer must not abort the remaining slots: Document.append() throws.
+      (document.querySelector('footer') || document.body || root).append(credit);
     }
   }
   void fillAmazonPhotos(fallback,styles).catch(()=>{});

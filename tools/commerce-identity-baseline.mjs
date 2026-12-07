@@ -78,6 +78,66 @@ export function reviewedInkbirdText(source){
   return block.replace(oldLine,`    rakutenSearchTerm: '${INKBIRD_SEARCH}',\n${INKBIRD_HOLD_COMMENT}\n    rakutenIdentityHold: true,`);
  });
 }
+// 2026-12-07 Owner approved. thermometer_digital resolves to a ThermoPro TP-49
+// on Amazon, but the offer the feed had chosen was an unbranded generic
+// hygrometer: a different product. The wrong offer is removed and the search
+// term carries the model number so the retailer route reaches the same product.
+const THERMOPRO_ID='thermometer_digital';
+const THERMOPRO_SEARCH='ThermoPro TP-49';
+export function reviewedThermoProText(source){
+ return source.replace(/(^  thermometer_digital: {\r?\n)[\s\S]*?(?=^  },)/m,block=>{
+  const oldLine="    rakutenSearchTerm: 'デジタル 温湿度計 爬虫類',";
+  assert.equal(block.split(oldLine).length,2,'expected original ThermoPro search term');
+  return block.replace(oldLine,`    rakutenSearchTerm: '${THERMOPRO_SEARCH}',`);
+ });
+}
+// 2026-12-07 Owner approved. Rakuten carries no offer that is the same product
+// as these two listings, so their retailer route is withdrawn rather than left
+// pointing at a different item. 'pending' renders no Rakuten element at all.
+const NO_RAKUTEN_IDS=Object.freeze(['supplement_mineral_block','uvb_t5_tropical_6']);
+const NO_RAKUTEN_COMMENT='    // \u697d\u5929\u306b\u540c\u4e00\u5546\u54c1\u304c\u7121\u3044\u3053\u3068\u3092\u78ba\u8a8d\u6e08\u307f\uff082026-12-07\uff09\u3002\u5225\u5546\u54c1\u3078\u8a98\u5c0e\u3057\u306a\u3044\u305f\u3081\u697d\u5929\u5c0e\u7dda\u3092\u51fa\u3055\u306a\u3044\u3002';
+// The Turtle Bank M is only sold on a page shared with the S, so its search term
+// drops the standalone size letter the Rakuten API refuses and names the range.
+const TURTLE_BANK_ID='shelter_turtle_dock_m';
+const TURTLE_BANK_SEARCH='\u30a8\u30ad\u30be\u30c6\u30e9 \u30bf\u30fc\u30c8\u30eb\u30d0\u30f3\u30af';
+function applyReviewedRakutenWithdrawal(before,after){
+ for(const id of NO_RAKUTEN_IDS){
+  const old=before[id],now=after[id];
+  if(!old&&!now)continue;
+  assert.equal(now.rakutenStatus,'pending',id+' withdrawn status');
+  assert.equal(now.rakutenIdentityHold,true,id+' withdrawn hold');
+  for(const key of RAKUTEN_FEED_KEYS.filter(key=>key!=='rakutenStatus')){
+   assert.ok(now[key]==null,id+' withdrawn '+key);
+  }
+  old.rakutenIdentityHold=true;
+  for(const key of RAKUTEN_FEED_KEYS)if(Object.hasOwn(now,key))old[key]=now[key];else delete old[key];
+ }
+ const oldBank=before[TURTLE_BANK_ID],nowBank=after[TURTLE_BANK_ID];
+ if(oldBank&&nowBank){
+  assert.equal(nowBank.rakutenSearchTerm,TURTLE_BANK_SEARCH,TURTLE_BANK_ID+' search term');
+  oldBank.rakutenSearchTerm=TURTLE_BANK_SEARCH;
+ }
+}
+export function reviewedRakutenWithdrawalText(source){
+ let out=source;
+ for(const [id,term] of [['supplement_mineral_block','\u30ab\u30c8\u30eb\u30dc\u30fc\u30f3 \u7532\u30a4\u30ab \u4e80 \u30ab\u30eb\u30b7\u30a6\u30e0'],['uvb_t5_tropical_6','Arcadia T5 6% UVB \u722c\u866b\u985e']]){
+  const line=`    rakutenSearchTerm: '${term}',`;
+  assert.equal(out.split(line).length,2,id+' expected original search term line');
+  out=out.replace(line,`${line}\n${NO_RAKUTEN_COMMENT}\n    rakutenIdentityHold: true,`);
+ }
+ const bankOld="    rakutenSearchTerm: 'GEX \u30bf\u30fc\u30c8\u30eb\u30d0\u30f3\u30af M PT3801',";
+ assert.equal(out.split(bankOld).length,2,'expected original Turtle Bank search term');
+ return out.replace(bankOld,`    rakutenSearchTerm: '${TURTLE_BANK_SEARCH}',`);
+}
+function applyReviewedThermoProTp49(before,after){
+ const old=before[THERMOPRO_ID],now=after[THERMOPRO_ID];
+ if(!old&&!now)return;
+ assert.equal(now.rakutenStatus,'search');
+ for(const key of RAKUTEN_FEED_KEYS.filter(key=>key!=='rakutenStatus'))assert.equal(now[key],null,THERMOPRO_ID+' cleared '+key);
+ assert.equal(now.rakutenSearchTerm,THERMOPRO_SEARCH);
+ old.rakutenSearchTerm=THERMOPRO_SEARCH;
+ for(const key of RAKUTEN_FEED_KEYS)old[key]=now[key];
+}
 function applyReviewedInkbirdHold(before,after){
  const old=before[INKBIRD_ID],now=after[INKBIRD_ID];
  if(!old&&!now)return;
@@ -179,10 +239,12 @@ export function applyCommittedRakutenSync(before,after,root){
  assert.deepEqual(Object.keys(committed),Object.keys(before));
  assert.deepEqual(Object.keys(after),Object.keys(before));
  applyReviewedInkbirdHold(before,after);
+ applyReviewedThermoProTp49(before,after);
+ applyReviewedRakutenWithdrawal(before,after);
  applyReviewedEheim2217(before,after);
  for(const [id,product] of Object.entries(before))for(const key of RAKUTEN_FEED_KEYS){
   // The exact hold was validated above; all other products remain pinned to the trusted feed.
-  if(id===INKBIRD_ID)continue;
+  if(id===INKBIRD_ID||id===THERMOPRO_ID||NO_RAKUTEN_IDS.includes(id))continue;
   const pinned=committed[id],actual=after[id];
   assert.equal(Object.hasOwn(actual,key),Object.hasOwn(pinned,key),id+' committed feed presence '+key);
   assert.deepEqual(actual[key],pinned[key],id+' committed feed '+key);
