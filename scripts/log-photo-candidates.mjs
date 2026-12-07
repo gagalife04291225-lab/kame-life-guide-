@@ -1,0 +1,63 @@
+// One-off, read-only Rakuten lookup that prints candidates to the job log.
+// The artifact host is unreachable from the review session, so the findings go
+// to the log, which api.github.com serves. Writes no file and changes no record.
+// Rakuten item names, item codes, thumbnails and affiliate links are already
+// published in js/reviewed-product-photos.js, so the log adds no new secret.
+import fs from 'node:fs';
+import { setTimeout as sleep } from 'node:timers/promises';
+import helpers from './update-rakuten.js';
+
+const rows = JSON.parse(fs.readFileSync(new URL('./photo-candidate-terms.json', import.meta.url), 'utf8'));
+const secrets = [process.env.RAKUTEN_APP_ID, process.env.RAKUTEN_ACCESS_KEY].filter(Boolean);
+const safe = (text) => secrets.reduce((acc, value) => acc.split(value).join('***'), String(text));
+
+for (const row of rows) {
+  const url = new URL('https://openapi.rakuten.co.jp/ichibams/api/IchibaItem/Search/20260701');
+  const params = {
+    applicationId: process.env.RAKUTEN_APP_ID,
+    accessKey: process.env.RAKUTEN_ACCESS_KEY,
+    affiliateId: process.env.RAKUTEN_AFFILIATE_ID,
+    keyword: row.term, hits: '12', format: 'json',
+  };
+  if (Object.values(params).some((value) => !value)) throw new Error('Missing required setting');
+  url.search = new URLSearchParams(params);
+
+  let res;
+  try {
+    res = await fetch(url, {
+      headers: { Origin: 'https://gagalife04291225-lab.github.io', Referer: 'https://gagalife04291225-lab.github.io/' },
+      redirect: 'error', signal: AbortSignal.timeout(20000),
+    });
+  } catch (error) {
+    console.log(`### ${row.product} / ${row.term}\n  REQUEST FAILED: ${safe(error.message)}`);
+    await sleep(1150);
+    continue;
+  }
+
+  if (!res.ok) {
+    console.log(`### ${row.product} / ${row.term}\n  http=${res.status} (no candidates read)`);
+    if ([401, 403, 429, 503].includes(res.status)) break;
+    await sleep(1150);
+    continue;
+  }
+
+  const data = await res.json();
+  const items = (data.Items || []).map((entry) => entry.Item || entry);
+  const usable = items
+    .map((item) => ({
+      title: item.itemName, itemCode: item.itemCode,
+      image: helpers.extractRakutenImageUrl(item), affiliateUrl: item.affiliateUrl,
+    }))
+    .filter((item) => item.image && item.affiliateUrl);
+
+  console.log(`### ${row.product} / ${row.term}`);
+  console.log(`  http=${res.status} total=${data.count ?? 'n/a'} returned=${items.length} usable=${usable.length}`);
+  usable.forEach((item, index) => {
+    console.log(`  [${index + 1}] ${safe(item.title)}`);
+    console.log(`      itemCode=${item.itemCode}`);
+    console.log(`      image=${safe(item.image)}`);
+    console.log(`      affiliate=${safe(item.affiliateUrl)}`);
+  });
+  await sleep(1150);
+}
+console.log('Lookup finished. No file written, no record changed.');
