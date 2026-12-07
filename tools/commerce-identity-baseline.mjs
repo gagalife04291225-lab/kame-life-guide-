@@ -39,6 +39,25 @@ export function reviewedShrimpText(source){
  });
 }
 
+// Manufacturer-confirmed 2217 variants; this reviewed copy must not change offers.
+const EHEIM_2217_ID = 'filter_canister_premium';
+const EHEIM_2217_WAS = 'メーカー適合目安90〜150cm水槽（約101〜345L）、流量1000L/h、ろ材容量約6L。大型水棲ガメの高負荷水槽で余裕を取りやすい。2217-NEWはろ材別売のため別途ろ材が必要';
+const EHEIM_2217_COPY = '50Hz用（2217290）と60Hz用（2217410）は別製品です。購入前に、設置場所の周波数と販売ページの表示が合っているか確認してください。メーカーの適合目安は90〜150cm水槽（約101〜345L）、ポンプの理論上の最大流量は1,000L/h、ろ材容量は約6L。フィルターパッドは付属しますが、エーハイムメックなどのろ材は別売です。';
+export function reviewedEheim2217Text(source) {
+ return source.replace(/(^  filter_canister_premium: {\r?\n)[\s\S]*?(?=^  },)/m, block=>{
+  const old = `    why: '${EHEIM_2217_WAS}',`;
+  assert.equal(block.split(old).length,2,'expected one reviewed 2217 description');
+  return block.replace(old,`    why: '${EHEIM_2217_COPY}',`);
+ });
+}
+function applyReviewedEheim2217(before,after) {
+ const old=before[EHEIM_2217_ID],now=after[EHEIM_2217_ID];
+ if(!old&&!now)return;
+ assert.ok([EHEIM_2217_WAS,EHEIM_2217_COPY].includes(old.why));
+ assert.equal(now.why,EHEIM_2217_COPY);
+ old.why=EHEIM_2217_COPY;
+}
+
 // Reviewed exact-variant hold. This is not a feed-generated price change.
 const INKBIRD_ID = 'thermometer_wifi';
 const INKBIRD_SEARCH = 'INKBIRD WiFi 温湿度計 IBS-TH3 PLUS';
@@ -151,6 +170,7 @@ export function applyCommittedRakutenSync(before,after,root){
  assert.deepEqual(Object.keys(committed),Object.keys(before));
  assert.deepEqual(Object.keys(after),Object.keys(before));
  applyReviewedInkbirdHold(before,after);
+ applyReviewedEheim2217(before,after);
  for(const [id,product] of Object.entries(before))for(const key of RAKUTEN_FEED_KEYS){
   // The exact hold was validated above; all other products remain pinned to the trusted feed.
   if(id===INKBIRD_ID)continue;

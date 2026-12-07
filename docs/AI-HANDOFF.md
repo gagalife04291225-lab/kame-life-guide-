@@ -1,3 +1,8 @@
+## 12月7日　エーハイム2217の周波数の案内
+
+- 対象は用品DBの `filter_canister_premium` 1件（半水棲・中型の本格セット、完全水棲の標準セット）。[メーカー公式](https://eheim.jp/filter_top/2217-html/)の50Hz用2217290・60Hz用2217410、付属パッド、理論最大流量を説明。購入前に設置場所と販売ページの周波数を照合する案内を先頭に置いた。
+- [楽天の既存掲載先](https://item.rakuten.co.jp/chanet/45560/)は確認時点で50Hz。楽天の掲載先・画像・Amazon ASIN・計測は未変更。60Hz販売先の追加、Amazon掲載品の周波数、画像拡大は別工程。
+
 ## 12月7日　INKBIRD IBS-TH3 PLUSの楽天掲載先
 
 - `data/products.js` の `thermometer_wifi` 1件。楽天掲載先・価格・販売店・画像を削除し、既存の `pending` と同一性保留フラグを設定。通常版を拾う検索語に PLUS を追記。
