@@ -1003,6 +1003,12 @@ function mountStarterKit(species, mountId, analyticsCtx) {
   if (!html) { root.style.display = 'none'; return; }
 
   root.innerHTML = html + renderRakutenAttribution();
+  // Add reviewed photos after the actual kit has been mounted (including diagnosis rerenders).
+  if (root.ownerDocument && root.querySelector('.sk-card[data-sk-product]')) {
+    import('./catalog-photos.js').then(function (module) {
+      module.renderCatalogPhotos(root, PRODUCTS);
+    }).catch(function () { /* The existing text and purchase controls stay usable offline. */ });
+  }
   var _tabCtrl = initSkTabs(root, species, _ctx);
 
   // ── Bundle card click: scroll-to-tab + GA4 ───────────────

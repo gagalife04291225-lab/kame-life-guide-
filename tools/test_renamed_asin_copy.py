@@ -2,6 +2,7 @@
 from html.parser import HTMLParser
 from pathlib import Path
 import unittest
+import re
 
 ROOT = Path(__file__).resolve().parents[1]
 FOREST = 'B00JZFJ5LQ'
@@ -35,7 +36,7 @@ class ProductHTML(HTMLParser):
 
 def article_before_link(path, asin, start):
     body = source(path)
-    where = body.index(asin)
+    where = re.search(r'<a\b[^>]*(?:data-asin="' + asin + r'"|href="[^"]*/dp/' + asin + r'[^"]*")', body).start()
     return body[body.rindex(start, 0, where):where]
 
 class RenamedASINCopy(unittest.TestCase):
@@ -87,5 +88,5 @@ class RenamedASINCopy(unittest.TestCase):
                             ('B00AQU8HAO', 'OS5-24')):
             card = article_before_link('uvb-light-best10.html', asin, '<div class="item">')
             self.assertIn(label, card)
-        self.assertEqual(source('cage-review.html').count('B00M2P5DIK'), 2)
+        self.assertEqual(sum('B00M2P5DIK' in attrs.get('href', '') for attrs, _ in ProductHTML(source('cage-review.html')).links), 2)
         self.assertIn("asin: 'B00AQU8HAO'", source('data/products.js'))
