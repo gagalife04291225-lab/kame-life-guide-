@@ -648,6 +648,14 @@ export const reviewedPhotos = {
     "link": "https://hb.afl.rakuten.co.jp/hgc/g00pyjhn.nhbnncfa.g00pyjhn.nhbnodd2/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fchanet%2F102990%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fchanet%2Fi%2F10549957%2F&rafcid=wsc_i_is_fa8391ab-300d-4c4c-be83-ca2ddfdc47be",
     "itemCode": "chanet:10549957"
   },
+  "B07B4WJYZW": {
+    "label": "キョーリン カメプロス プレミアム 小スティック 70g",
+    "productId": null,
+    "masterName": null,
+    "image": "https://thumbnail.image.rakuten.co.jp/@0_mall/chanet/cabinet/1077/107212-1.jpg?_ex=128x128",
+    "link": "https://hb.afl.rakuten.co.jp/hgc/g00pyjhn.nhbnncfa.g00pyjhn.nhbnodd2/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fchanet%2F107212%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fchanet%2Fi%2F10579117%2F&rafcid=wsc_i_is_fa8391ab-300d-4c4c-be83-ca2ddfdc47be",
+    "itemCode": "chanet:10579117"
+  },
   "B07BB7PX5Z": {
     "label": "キョーリン カメプロス 沈下性 大スティック 120g",
     "productId": "food_kamepros_sinking_large_120",
@@ -855,6 +863,14 @@ export const reviewedPhotos = {
     "image": "https://thumbnail.image.rakuten.co.jp/@0_mall/cheeky/cabinet/23501-23750/u523700.jpg?_ex=128x128",
     "link": "https://hb.afl.rakuten.co.jp/hgc/g00s4gan.nhbnn5f6.g00s4gan.nhbno532/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fcheeky%2Fu523700%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fcheeky%2Fi%2F10429106%2F&rafcid=wsc_i_is_fa8391ab-300d-4c4c-be83-ca2ddfdc47be",
     "itemCode": "cheeky:10429106"
+  },
+  "B0CSSLGH2C": {
+    "label": "邑楽ファーム THEヤシガラ 極細目（写真は2L）",
+    "productId": null,
+    "masterName": null,
+    "image": "https://thumbnail.image.rakuten.co.jp/@0_mall/aurafarm/cabinet/11697039/11697042/11715635/imgrc0101676007.jpg?_ex=128x128",
+    "link": "https://hb.afl.rakuten.co.jp/hgc/g00uok9n.nhbnn090.g00uok9n.nhbnofff/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Faurafarm%2Fcompass1737944454%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Faurafarm%2Fi%2F10000028%2F&rafcid=wsc_i_is_fa8391ab-300d-4c4c-be83-ca2ddfdc47be",
+    "itemCode": "aurafarm:10000028"
   },
   "B0D13VZGQD": {
     "label": "キョーリン カメプロス ヘルスケア 大スティック 215g",

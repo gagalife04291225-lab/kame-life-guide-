@@ -409,3 +409,220 @@ client_id/secret を受理し、`access_token` を発行したうえで、`creat
 **API を叩かずに切り分ける手段**: Amazon 側の管理画面で、アプリの承認状態・
 パートナータグの紐付け・付与されたスコープを目視確認する（Owner 作業）。
 本フェーズでは API 再試行・課金・契約変更はいずれも行っていない。認証情報の値も出力していない。
+
+---
+
+# 第4フェーズ（2026-12-07・PR #284 に追加／内部修正の完結）
+
+**BASE**: `d5b3ea0c` ／ 承認範囲: 60cm水槽の写真・商品情報不足18種20か所・スマホ表示崩れ・
+改名で発生した写真FAIL・写真表示の品質確認・Amazon画像取得問題の切り分け。
+
+## 1. 60cm水槽（`tank_60`・36か所）— 内部では直せない
+
+指定どおり `chanet:10092671` を楽天APIで照会した。
+
+| 照会 | 結果 |
+|---|---|
+| `itemCode=chanet:10092671` | `http=200 total=0 returned=0 usable=0` |
+
+**出品が存在しない。** メーカー・型番・寸法・販売単位を突き合わせる対象そのものが返らないので、
+「一致する場合のみ修正する」という条件を満たさない。**写真レジストリは変更していない。**
+
+さらに `data/products.js` の `tank_60` を読むと、`rakutenStatus` は `available` なのに
+**`rakutenImageUrl` が空**である。写真が出ない直接の原因はこれで、
+`js/catalog-photos.js` の `current` 判定（`rakutenStatus==='available' && rakutenImageUrl && rakutenUrl`）を通らない。
+レジストリ側で補うには `item.rakutenItemCode === p.rakutenItemCode`（= `chanet:10092671`）の
+写真が要るが、その出品が消えているので取得できない。
+
+**所有者への申し送り（本フェーズのScope外）**: `rakutenStatus==='available'` の34商品のうち、
+`rakutenImageUrl` が空なのは **`tank_60` の1件だけ**。出品が消えているなら、
+**購入リンクの飛び先も失効している可能性が高い**。購入リンク・`rakutenSearchTerm` の変更は
+禁止事項のため本フェーズでは触っていない。日次同期で別の出品に切り替わるかを確認してほしい。
+
+## 2. 商品情報不足18種20か所 — 4種5か所を解消、14種15か所は据え置き
+
+`hold-triage.jsonl` の各行に `第4フェーズ結果` を追記した（同ファイルが正本）。
+
+**解消した4種**
+
+| 掲載名 | 箇所 | 何をしたか |
+|---|---|---|
+| GEX エキゾテラ テラリウムソイル 4kg | 2 | 楽天 `petforest:10011895` を照会し `gex_terrarium_soil_4kg` として登録。`substrate-review.html` の2か所に反映 |
+| キョーリン カメプロス プレミアム | 1 | `docs/asin-audit.csv` の `B07B4WJYZW`（検証状態 **OK**・Amazon実名「キョーリン カメプロス プレミアム 70g」）から内容量を確定し掲載名に補った。楽天 `chanet:10579117`（小スティック70g）の写真を登録 |
+| GEX エキゾテラ リプタイルケイブ | 1 | 表記ゆれを正した（正：**レプタイルケイブ**）。写真は楽天0件のため未取得 |
+| GEX エキゾテラ リプタイルケイブ（S） | 1 | 同上 |
+
+カメプロスの内容量は推測していない。リポジトリ内の検証済み監査が
+`data-asin="B07B4WJYZW"` に対して実名を記録しており、その掲載位置に紐付いた値をそのまま使った。
+掲載名に内容量が入ったので、本文の「スティックの大きさ**と内容量**を確認してください」から
+「と内容量」だけを外した。
+
+**意図的に直していない非対称（所有者判断）**: レプタイルケイブ2か所は**表示名だけ**を正した。
+購入リンクの検索語は `?k=GEX+エキゾテラ+リプタイルケイブ` のまま残っている。
+**購入リンクの変更は禁止事項**のため触っていない。Amazonの検索は表記ゆれを吸収するので
+導線は機能するが、検索語も揃えるかどうかは所有者の判断。
+
+**据え置いた14種15か所**
+
+掲載が `?k=` の**検索リンク**で、特定のSKUに紐付いていない。
+型番・容量・W数を確定できる根拠が社内データ（`asin-audit.csv` / `data/products.js` /
+写真レジストリ）に無い。20掲載位置のうち**自分のASINに紐付いているのは1件だけ**
+（上記カメプロス）で、残りはリンク自体が検索である。
+
+例: コトブキ レグラス 600（R-600S / F-600S / F-600SH）、GEX マリーナ 900、
+レプタイルUVB150 / UVB100（13W か 26W か）、ひかりクレスト タートル（容量）、
+GEX カメ元気フード（ごちそうごはん／プロバイオフードのどちらか）。
+
+**推測で型番を補わない**（禁止事項）。どれを指すかは掲載方針の判断なので、所有者の指示を待つ。
+
+## 3. スマホ表示崩れ — 原因は `.compare-table` ではなかった（第3フェーズの訂正）
+
+**前回「`.compare-table` 由来」と書いたのは誤り。** 実測すると `.compare-wrap` には
+既に `overflow-x:auto` が効いており、320px で**幅276px**に収まっていた。
+
+実際に溢れていたのは `.rel-btn`（計測値 **right=360 / width=338**）で、
+その中の `<svg class="klg-ico">` が **300×150px** で描画されていた。
+
+**根本原因**: `.klg-ico` の寸法指定は `css/system.css` にしか無く、
+この2ページは **`system.css` を一切読み込んでいない**。
+指定が無い SVG は既定の 300×150px で描画されるため、320px幅で横に溢れる。
+
+```
+$ grep -rl 'class="klg-ico"' *.html species/*.html | while read f; do grep -q system.css "$f" || echo "$f"; done
+  species/three-toed-box-template.html
+  species/pink-bellied-template.html
+  species/hermann-dry-template.html
+  species/_template-monetized.html
+```
+
+**修正**: 4ページの `<style>` に `.klg-ico` / `.klg-sprite` の規則を
+`css/system.css` から**同値のまま**転記した。比較表のCSSには触っていない。
+文字サイズも変えていない（禁止事項）。横スクロールは既存の `.compare-wrap` がそのまま担う。
+
+報告された2ページだけでなく、同じ欠落を持つ**残り2ページも同時に直した**
+（指示「同じCSSを使用するページへの影響も確認する」に対応）。
+
+**実Chromium 320 / 390 / 1280px での実測**
+
+| ページ | 修正前 320px | 修正後 320px | `.klg-ico` 実測 | `.compare-wrap` |
+|---|---|---|---|---|
+| `species/three-toed-box-template.html` | scrollW **360** / innerW 320 | **320 / 320** | 14×14px | `overflow-x: auto` |
+| `species/pink-bellied-template.html` | scrollW **360** / innerW 320 | **320 / 320** | 14×14px | `overflow-x: auto` |
+| `species/hermann-dry-template.html` | （同じ欠落） | **320 / 320** | 14×14px | `overflow-x: auto` |
+| `species/_template-monetized.html` | （同じ欠落） | **320 / 320** | 14×14px | `overflow-x: auto` |
+
+390px / 1280px でも全ページ `scrollWidth == innerWidth`。比較対象として
+`system.css` を読む `species/eastern-box-turtle.html` を同時に測り、`.klg-ico` が 17×17px、
+横溢れ無しであることを確認した。
+
+**残る既知の状態**: この4ページは `.klg-sprite` を持たない（`<use href="#klg-i-forest">` の
+参照先が無い）。アイコンは 1em の空枠として描画される。寸法の問題は消えたが、
+絵は出ない。スプライトの追加は本フェーズの承認範囲外なので行っていない。
+
+## 4. 改名で発生した写真FAIL（ヤシガラ）— 正式名を保ったまま写真を復旧
+
+`substrate-best10.html` の掲載位置は**1か所**（スキャナは掲載名とASINで2行に数える）。
+Amazon側は `data-asin="B0CSSLGH2C"`、楽天側は写真スロットで、同じ `.item` の中にある。
+
+照会の結果:
+
+| 対象 | 結果 |
+|---|---|
+| キーワード「THEヤシガラパウダー」 | `total=0`（楽天にこの表記の出品は無い） |
+| キーワード「THEヤシガラ 極細目 6L」 | `total=0` |
+| キーワード「邑楽ファーム ヤシガラ」 | `total=19 / usable=12`。うち極細目6Lは `almeria:15270943` の1件 |
+| `itemCode=almeria:15270943` 再照会 | `total=1`。**出品は生きている** |
+| その出品の画像URL | **HTTP 404**（`thumbnail.image.rakuten.co.jp` も `image.rakuten.co.jp` も404） |
+
+**楽天APIが返す画像URLが実体として存在しない**（フィードが古い）。同じ almeria の他の出品
+（`14971086` / `408…`）は200で返るので、ショップ全体ではなくこの1出品の画像だけが消えている。
+
+**対応**: メーカー自店（`aurafarm:10000028`、「邑楽ファーム ヤシガラ 極細目/細目/中目/粗目 2L/6L/10L」）の
+写真に差し替え、掲載様式を `data-photo-asin` から **`data-photo-example`**（キャプション「写真の例：」）へ変えた。
+原寸1280pxで実物を目視し、パッケージに **「THE ヤシガラ」「極細目」にチェック**が入っていることを確認した。
+ただし容量のチェックは **2ℓ** に入っている。そのため label を
+**「邑楽ファーム THEヤシガラ 極細目（写真は2L）」** とし、
+掲載見出しの6Lと取り違えないようにした。**掲載名（正式名）は変えていない。購入リンクも変えていない。**
+
+## 5. 写真表示の品質確認
+
+**サイト内の全写真URLの死活確認（175本・HTTPステータス実測）**
+
+| 対象 | 本数 | 結果 |
+|---|---|---|
+| `js/reviewed-product-photos.js` | 121 | **全件 200** |
+| `js/category-photo-examples.js` | 22 | **全件 200** |
+| `data/products.js`（`rakutenStatus==='available'` かつ画像あり） | 33 | **全件 200** |
+
+この確認で `B0CSSLGH2C` の404（§4）が見つかった。差し替え後は**404ゼロ**。
+
+**実Chrome・207URL・320 / 390 / 1280px の全数スキャン（確定版）**
+
+| 検査項目 | 320px | 390px | 1280px |
+|---|---|---|---|
+| 入口URL取得 | PASS 207 / FAIL 0 | 同左 | 同左 |
+| 販売先・写真の掲載位置 | **PASS 4790 / FAIL 1602** | 同左 | 同左 |
+| 写真が1点以上見える | PASS 146 / FAIL 1 / 対象外 57 | 同左 | 同左 |
+| 全掲載位置で写真が見える | PASS 4 / FAIL 143 | 同左 | 同左 |
+| 表示種別 | item 4724 / example 65 / owner 1 | 同左 | 同左 |
+
+**第3フェーズとの差（行単位の照合・推計ではない）**
+
+```
+第3フェーズ FAIL 1608  →  第4フェーズ FAIL 1602   （-6）
+  -2  GEX エキゾテラ テラリウムソイル 4kg（2掲載位置）
+  -2  THEヤシガラパウダー 極細目 6L ＋ B0CSSLGH2C（同じ1掲載位置の2行）
+  -2  キョーリン カメプロス プレミアム ＋ B07B4WJYZW（同じ1掲載位置の2行）
+  +1  GEX エキゾテラ レプタイルケイブ   （リプタイルケイブからの改名。写真は依然0件）
+  +1  GEX エキゾテラ レプタイルケイブ（S）（同上）
+```
+
+→ **写真が新たに出るようになった掲載位置は4か所（スキャナ行では6行）。**
+改名した2か所は、名前が正しくなっただけで写真は出ない（楽天0件＝外部要因）。
+「全掲載位置で写真が見える」ページは 3 → **4** に増えた。
+
+**その他の品質項目（実Chromium・変更したページ）**
+
+| 項目 | 結果 |
+|---|---|
+| 商品名・写真・購入リンクの同一性 | 写真スロットは `data-photo-asin` が同じ箱の `/dp/ASIN`・`data-asin` と一致しなければ描画しない（`js/catalog-photos.js`）。新規2件はいずれも一致を実測 |
+| 写真の欠落・読み込み失敗 | 変更ページの全スロットで `naturalWidth>0`。失敗0件 |
+| 写真が無い場合の余白 | 写真の無いスロットの高さ **0px**（空の箱が余白を作っていない）を3幅で実測 |
+| 320 / 390 / 1280px | 変更した7ページすべてで `scrollWidth == innerWidth` |
+| JSエラー | `pageerror` 0件 |
+| 楽天クレジット | 写真を出すページすべてに「商品写真の提供：楽天市場」が1つだけ出る |
+| 商品ボタンの押しやすさ | `.amazon-btn` / `.btn-area a` で高さ32px未満のものは **0件**（3幅とも） |
+
+## 6. Amazon公式画像の403 — 候補が2つに絞れた（API再試行なし）
+
+Amazon公式のエラー表を一次情報として読んだ結果、**HTTPステータスだけで2つ除外できる。**
+
+| 疑っていた原因 | Amazonが返すステータス | 403の説明になるか |
+|---|---|---|
+| 認証情報・トークンが無効 | **401** UnauthorizedException | ならない（除外） |
+| パートナータグが紐付いていない | **400** ValidationException（`InvalidPartnerTag` / `InvalidAssociate`） | ならない（除外） |
+| アカウントが利用資格を満たしていない | **403** AccessDeniedException（`AssociateNotEligible`） | **なる** |
+| 操作そのものの認可が通っていない | **403** AccessDeniedException（`AuthorizationFailed`） | **なる** |
+
+**第3フェーズの記述を1点訂正する。** 当時 `eligibility` フラグが false だったことを
+「資格の問題は示唆されていない」と読んだが、その正規表現は
+`not eligible|ineligible|qualifying sales|qualified sales|資格|eligible associate` であるのに対し、
+Amazonの資格エラーの実文は "Your account does not currently meet the eligibility requirements." で、
+**どれにも一致しない。** つまりフラグでは資格かどうかを判別できない。
+
+どちらかは応答本文の `reason` フィールドで分かるが、ログ取得スクリプトは `reason` を出していない。
+**API再試行は行わない**ため、保存済みの記録からこれ以上は絞れない。
+
+所有者が管理画面で確認する手順は
+**[`amazon-console-checklist.md`](amazon-console-checklist.md)** に分けて書いた
+（利用資格 / アプリ承認・資格情報 / パートナータグ紐付け / 規約・承認状態を個別に扱い、操作手順付き）。
+認証情報の値はどこにも出力していない。
+
+## 7. 本フェーズで変更していないもの（禁止事項の確認）
+
+- 購入リンク・追跡タグ（`kamelife090e-22`）・`rakutenSearchTerm` … 差分なし
+- GA4 設定（`G-QQTE5CVF3K`） … 差分なし
+- 日次処理・火金監査の実行時刻（`.github/workflows/*.yml` の `schedule`） … 差分なし
+- Amazon側の実装（`scripts/refresh-approved-photos.mjs`） … 差分なし
+- 正常に出ていた既存写真 … 新たにFAILになった行は改名由来の2件のみで、写真を失った掲載位置は**0**
+- 一時的な照会用ワークフロー（`log-photo-candidates.yml` 等3ファイル）は**本PRから撤去済み**
