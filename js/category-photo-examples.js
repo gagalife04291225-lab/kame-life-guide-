@@ -119,5 +119,53 @@ export const categoryPhotos = {
     "image": "https://thumbnail.image.rakuten.co.jp/@0_mall/chanet/cabinet/2679/267850-1.jpg?_ex=128x128",
     "link": "https://hb.afl.rakuten.co.jp/hgc/g00pyjhn.nhbnncfa.g00pyjhn.nhbnodd2/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fchanet%2F267850%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fchanet%2Fi%2F11074771%2F&rafcid=wsc_i_is_fa8391ab-300d-4c4c-be83-ca2ddfdc47be",
     "itemCode": "chanet:11074771"
+  },
+  "cat_rock_shelter_resin": {
+    "label": "スドー ロックシェルターSP L2",
+    "productId": null,
+    "masterName": null,
+    "image": "https://thumbnail.image.rakuten.co.jp/@0_mall/chanet/cabinet/1077/107336-1.jpg?_ex=128x128",
+    "link": "https://hb.afl.rakuten.co.jp/hgc/g00pyjhn.nhbnncfa.g00pyjhn.nhbnodd2/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fchanet%2F107336%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fchanet%2Fi%2F10575209%2F&rafcid=wsc_i_is_fa8391ab-300d-4c4c-be83-ca2ddfdc47be",
+    "itemCode": "chanet:10575209"
+  },
+  "cat_hide_xxl": {
+    "label": "スドー ロックシェルターSP XXL",
+    "productId": null,
+    "masterName": null,
+    "image": "https://thumbnail.image.rakuten.co.jp/@0_mall/chanet/cabinet/1077/107338-1.jpg?_ex=128x128",
+    "link": "https://hb.afl.rakuten.co.jp/hgc/g00pyjhn.nhbnncfa.g00pyjhn.nhbnodd2/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fchanet%2F107338%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fchanet%2Fi%2F10575211%2F&rafcid=wsc_i_is_fa8391ab-300d-4c4c-be83-ca2ddfdc47be",
+    "itemCode": "chanet:10575211"
+  },
+  "cat_wet_hide": {
+    "label": "ビバリア ハイドロボックス RP-340",
+    "productId": null,
+    "masterName": null,
+    "image": "https://thumbnail.image.rakuten.co.jp/@0_mall/chanet/cabinet/1029/102990-1.jpg?_ex=128x128",
+    "link": "https://hb.afl.rakuten.co.jp/hgc/g00pyjhn.nhbnncfa.g00pyjhn.nhbnodd2/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fchanet%2F102990%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fchanet%2Fi%2F10549957%2F&rafcid=wsc_i_is_fa8391ab-300d-4c4c-be83-ca2ddfdc47be",
+    "itemCode": "chanet:10549957"
+  },
+  "cat_turtle_dock": {
+    "label": "GEX エキゾテラ タートルバンク S PT3800",
+    "productId": null,
+    "masterName": null,
+    "image": "https://thumbnail.image.rakuten.co.jp/@0_mall/kichibei0318/cabinet/onesell066/kichibee6f15141744.jpg?_ex=128x128",
+    "link": "https://hb.afl.rakuten.co.jp/hgc/g00u3ajn.nhbnn951.g00u3ajn.nhbno2bf/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fkichibei0318%2Fkichibee6f15141744%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fkichibei0318%2Fi%2F10091086%2F&rafcid=wsc_i_is_fa8391ab-300d-4c4c-be83-ca2ddfdc47be",
+    "itemCode": "kichibei0318:10091086"
+  },
+  "cat_vented_terrarium": {
+    "label": "GEX エキゾテラ グラステラリウム 6045 PT2610",
+    "productId": null,
+    "masterName": null,
+    "image": "https://thumbnail.image.rakuten.co.jp/@0_mall/chanet/cabinet/501/49753-1.jpg?_ex=128x128",
+    "link": "https://hb.afl.rakuten.co.jp/hgc/g00pyjhn.nhbnncfa.g00pyjhn.nhbnodd2/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fchanet%2F49753%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fchanet%2Fi%2F10105590%2F&rafcid=wsc_i_is_fa8391ab-300d-4c4c-be83-ca2ddfdc47be",
+    "itemCode": "chanet:10105590"
+  },
+  "cat_glass_tank_60_90": {
+    "label": "GEX マリーナ MR600BKL-N ガラス水槽 LOW",
+    "productId": null,
+    "masterName": null,
+    "image": "https://thumbnail.image.rakuten.co.jp/@0_mall/chanet/cabinet/2697/269465-1.jpg?_ex=128x128",
+    "link": "https://hb.afl.rakuten.co.jp/hgc/g00pyjhn.nhbnncfa.g00pyjhn.nhbnodd2/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fchanet%2F269465%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fchanet%2Fi%2F11078585%2F&rafcid=wsc_i_is_fa8391ab-300d-4c4c-be83-ca2ddfdc47be",
+    "itemCode": "chanet:11078585"
   }
 };
