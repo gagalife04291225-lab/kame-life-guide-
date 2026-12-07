@@ -1,6 +1,8 @@
 import assert from 'node:assert/strict';
 const ids=['B000NGQZU0'];
 const rules={};
+const mock=process.argv.includes('--simulate');
+const tag='kamelife090e-22';
 const header={'Content-Type':'application/json'};
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
 const tokenUrl='https://api.amazon.co.jp/auth/o2/token', itemsUrl='https://creatorsapi.amazon/catalog/v1/getItems';
