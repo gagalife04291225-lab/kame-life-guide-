@@ -1,0 +1,24 @@
+name: Confirm photo feed signature
+on:
+  push:
+    branches: [audit/shop-photo-research-20261207]
+    paths: [.github/workflows/check-photo-feed-signature.yml]
+permissions: {}
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Verify signing key against the deployed Worker with an expired empty payload
+        env:
+          PHOTO_FEED_SIGNING_KEY: ${{ secrets.PHOTO_FEED_SIGNING_KEY }}
+        shell: bash
+        run: |
+          node --input-type=module <<'NODE'
+          import {createPrivateKey,sign} from 'node:crypto';
+          const body=JSON.stringify({checkedAt:1,photos:{}});
+          const key=createPrivateKey({key:Buffer.from(process.env.PHOTO_FEED_SIGNING_KEY,'base64'),format:'der',type:'pkcs8'});
+          const signature=sign(null,Buffer.from(body),key).toString('base64');
+          const res=await fetch('https://klg-amazon-photo-staging-20261129.gagalife04291225.workers.dev/refresh',{method:'POST',redirect:'error',headers:{'Content-Type':'application/json','X-Photo-Signature':signature},body});
+          console.log('Signed expired payload:',res.status);
+          if(res.status!==400)process.exitCode=1;
+          NODE
