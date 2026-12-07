@@ -1,3 +1,8 @@
 [
- { "product": "B07TYN8584", "itemCode": "palpito:10000011", "term": "ThermoPro TP-49" }
+ { "product": "supplement_mineral_block", "term": "カトルボーン 甲イカ 亀 カルシウム", "searchPage": true },
+ { "product": "supplement_mineral_block", "term": "カトルボーン 爬虫類", "searchPage": true },
+ { "product": "shelter_turtle_dock_m", "term": "GEX タートルバンク M PT3801", "searchPage": true },
+ { "product": "shelter_turtle_dock_m", "term": "エキゾテラ タートルバンク M", "searchPage": true },
+ { "product": "uvb_t5_tropical_6", "term": "Arcadia T5 6% UVB 爬虫類", "searchPage": true },
+ { "product": "uvb_t5_tropical_6", "term": "アーケディア T5 UVB", "searchPage": true }
 ]

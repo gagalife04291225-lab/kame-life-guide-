@@ -11,6 +11,24 @@ const rows = JSON.parse(fs.readFileSync(new URL('./photo-candidate-terms.json', 
 const secrets = [process.env.RAKUTEN_APP_ID, process.env.RAKUTEN_ACCESS_KEY].filter(Boolean);
 const safe = (text) => secrets.reduce((acc, value) => acc.split(value).join('***'), String(text));
 
+// A row marked searchPage checks what a reader actually reaches on Rakuten's own
+// search page, which the API's result count does not answer. Only the status and
+// a few count probes are printed, never page content.
+async function checkSearchPage(term) {
+  const url = 'https://search.rakuten.co.jp/search/mall/' + encodeURIComponent(term) + '/';
+  try {
+    const res = await fetch(url, { redirect: 'follow', signal: AbortSignal.timeout(25000),
+      headers: { 'accept-language': 'ja', 'user-agent': 'Mozilla/5.0 (compatible; research)' } });
+    const body = res.ok ? await res.text() : '';
+    const hits = [...body.matchAll(/"count"\s*:\s*(\d+)/g)].map(m => Number(m[1])).slice(0, 4);
+    const itemLinks = (body.match(/item\.rakuten\.co\.jp\//g) || []).length;
+    const zero = /該当する商品は見つかりません|検索結果がありません|0件/.test(body);
+    console.log(`  searchPage http=${res.status} bytes=${body.length} count=${JSON.stringify(hits)} itemLinks=${itemLinks} zeroText=${zero}`);
+  } catch (error) {
+    console.log(`  searchPage FAILED: ${safe(error.message)}`);
+  }
+}
+
 for (const row of rows) {
   const url = new URL('https://openapi.rakuten.co.jp/ichibams/api/IchibaItem/Search/20260701');
   const params = {
@@ -22,6 +40,7 @@ for (const row of rows) {
   // An offer already chosen by the daily sync is looked up by its itemCode, so the
   // photo that is filled in belongs to that exact offer and not to a similar one.
   if (row.itemCode) params.itemCode = row.itemCode; else params.keyword = row.term;
+  if (row.searchPage) { console.log(`### ${row.product} / ${row.term}`); await checkSearchPage(row.term); await sleep(1150); continue; }
   if (Object.values(params).some((value) => !value)) throw new Error('Missing required setting');
   url.search = new URLSearchParams(params);
 
