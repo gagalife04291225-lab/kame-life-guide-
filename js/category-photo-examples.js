@@ -111,5 +111,13 @@ export const categoryPhotos = {
     "image": "https://thumbnail.image.rakuten.co.jp/@0_mall/palmyexpress/cabinet/10607682/mazuri-td-560.jpg?_ex=128x128",
     "link": "https://hb.afl.rakuten.co.jp/hgc/g00r8a2n.nhbnnc77.g00r8a2n.nhbno0af/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fpalmyexpress%2F4522119204576%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fpalmyexpress%2Fi%2F10006331%2F&rafcid=wsc_i_is_fa8391ab-300d-4c4c-be83-ca2ddfdc47be",
     "itemCode": "palmyexpress:10006331"
+  },
+  "suisaku_eight_core_m": {
+    "label": "水作 エイトコア M 本体",
+    "productId": null,
+    "masterName": null,
+    "image": "https://thumbnail.image.rakuten.co.jp/@0_mall/chanet/cabinet/2679/267850-1.jpg?_ex=128x128",
+    "link": "https://hb.afl.rakuten.co.jp/hgc/g00pyjhn.nhbnncfa.g00pyjhn.nhbnodd2/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fchanet%2F267850%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fchanet%2Fi%2F11074771%2F&rafcid=wsc_i_is_fa8391ab-300d-4c4c-be83-ca2ddfdc47be",
+    "itemCode": "chanet:11074771"
   }
 };
