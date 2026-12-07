@@ -21,7 +21,7 @@ RESULT **PARTIAL** ／ BASE `2d983baae68a59463b830ab15871d444acf78c6e` ／ 公�
 - 2,070行は実際の未表示。商品写真が1枚もない唯一の対象ページは、仮の商品名と販売ボタンが残る `species/_template-monetized.html`。検索結果やナビから外れていても、公開URLを直接取得できたので台帳に含めた。
 - 商品IDによる集計ではカトルボーン286行、タートルバンクM 274行、Arcadia T5 HO 6% 180行など。タートルバンクは販売先がS/M共通で画像の選択仕様を確定できなかった。別の大きさ、まとめ売り、交換部品の写真は見送った。
 - 追加で調べた楽天の検索語は197件と51件。後者を含めHTTP 400が計14件。検索結果があっても掲載品と突き合わせてから採用した。楽天の照合記録、Amazonの取得結果と署名試験は別ファイルに保管した。
-- Amazonは最初の10 ASINへの公式商品照会が403。残り190 ASINへの送信を中止した。GitHub→Workerの実際の署名検証は成功。写真の取得に成功した本番更新は未確認。Amazon公式のアクセス状態を確認し、回復後に5商品の照合と配信を見る。
+- Amazonは最初の10 ASINへの公式商品照会が403。残り190 ASINへの送信を中止した。GitHub→Workerの実際の署名検証は成功。写真の取得に成功した本番更新は未確認。Amazonの管理画面では対象アプリの日本向け認証情報はバージョン3.3・ACTIVE。公式手順と一致する同じ認証経路でエラーの種類だけを1商品で確認したところ、GetItems は HTTP 403 / AccessDenied。対象外売上・タグ・資格等の個別理由は取得できなかった。[エラー分類の実行記録](https://github.com/gagalife04291225-lab/kame-life-guide-/actions/runs/47803882790)。次はAmazonアソシエイトの窓口に当該アプリのGetItems利用資格を照会する。
 - マリーナ60cm水槽がフィルター付きに読めた案内を、水槽本体のみのメーカー仕様に修正。写真のある実際のカードはケージ比較の3番目。[公開カード](https://kamelifeguide.com/cage-best10.html#:~:text=MR600BKST-N) ・ [メーカー仕様](https://product.gex-fp.co.jp/fish/index.php?cid=319&id=2325&m=ProductListDetail)
 
 ## 保存先

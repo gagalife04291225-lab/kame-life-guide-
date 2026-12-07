@@ -26,5 +26,15 @@
     "published-390.jsonl.gz": "e3e0a7445cbb68f5a547410368bdea9bc714ce20d0432d79c835686fff2f582c",
     "published-diagnosis.json": "f7d9c1c6aa3726571f8968e057cbab89425b91f596197b9d9ae1221069703e9b",
     "shared-ledger.jsonl": "e39b1b937feaec5367e5711ee41a00d7f4212f0fbc78c95552176286576df4a0"
+  },
+  "amazonAccount": {
+    "credentialVersion": "3.3",
+    "displayedStatus": "ACTIVE",
+    "sameEndpointDiagnostic": {
+      "attempted": 1,
+      "HTTP": 403,
+      "code": "AccessDenied",
+      "run": 47803882790
+    }
   }
 }
