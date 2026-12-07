@@ -1,6 +1,6 @@
 import {applyReviewedWaterSpaceText} from './shared-water-space-baseline.mjs';
 import { reviewedMarshTurtleOrigin } from './reviewed-marsh-turtle-origin.mjs';
-import { applyCommittedRakutenSync, RAKUTEN_FEED_KEYS, reviewedShrimpText } from './commerce-identity-baseline.mjs';
+import { applyCommittedRakutenSync, RAKUTEN_FEED_KEYS, reviewedInkbirdText, reviewedShrimpText } from './commerce-identity-baseline.mjs';
 import { fileURLToPath } from 'node:url';
 import fs from 'node:fs';
 import vm from 'node:vm';
@@ -33,7 +33,7 @@ const withoutFeed = source => source.replace(
  new RegExp('^    (?:' + RAKUTEN_FEED_KEYS.join('|') + '): [^\\r\\n]+,\\r?\\n', 'gm'), '');
 const productObjects = source => JSON.parse(JSON.stringify(vm.runInNewContext(source+'\nPRODUCTS;')));
 const historicalProducts = old('data/products.js'), currentProducts = read('data/products.js');
-assert.equal(withoutFeed(currentProducts), withoutFeed(reviewedShrimpText(historicalProducts)), 'product data outside Rakuten feed fields unchanged');
+assert.equal(withoutFeed(currentProducts), withoutFeed(reviewedInkbirdText(reviewedShrimpText(historicalProducts))), 'product data outside Rakuten feed fields unchanged');
 applyCommittedRakutenSync(productObjects(historicalProducts), productObjects(currentProducts), fileURLToPath(root));
 assert.equal(read('js/starter-kit.js'),old('js/starter-kit.js'),'kit engine unchanged');
 const sourcedSpecies = reviewedMarshTurtleOrigin(old('shindan/species.js'));

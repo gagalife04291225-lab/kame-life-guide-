@@ -39,6 +39,28 @@ export function reviewedShrimpText(source){
  });
 }
 
+// Reviewed exact-variant hold. This is not a feed-generated price change.
+const INKBIRD_ID = 'thermometer_wifi';
+const INKBIRD_SEARCH = 'INKBIRD WiFi 温湿度計 IBS-TH3 PLUS';
+const INKBIRD_HOLD_COMMENT = '    // 通常版と別製品。IBS-TH3 WIFI PLUS の販売ページと画像を直接照合するまで再掲載しない。';
+export function reviewedInkbirdText(source){
+ return source.replace(/(^  thermometer_wifi: {\r?\n)[\s\S]*?(?=^  },)/m,block=>{
+  const oldLine="    rakutenSearchTerm: 'INKBIRD WiFi 温湿度計 IBS-TH3',";
+  assert.equal(block.split(oldLine).length,2,'expected original INKBIRD search term');
+  return block.replace(oldLine,`    rakutenSearchTerm: '${INKBIRD_SEARCH}',\n${INKBIRD_HOLD_COMMENT}\n    rakutenIdentityHold: true,`);
+ });
+}
+function applyReviewedInkbirdHold(before,after){
+ const old=before[INKBIRD_ID],now=after[INKBIRD_ID];
+ if(!old&&!now)return;
+ assert.equal(now.rakutenStatus,'pending');
+ for(const key of RAKUTEN_FEED_KEYS.filter(key=>key!=='rakutenStatus'))assert.equal(now[key],null,INKBIRD_ID+' hold '+key);
+ assert.equal(now.rakutenIdentityHold,true);
+ assert.equal(now.rakutenSearchTerm,INKBIRD_SEARCH);
+ old.rakutenSearchTerm=INKBIRD_SEARCH;
+ old.rakutenIdentityHold=true;
+ for(const key of RAKUTEN_FEED_KEYS)old[key]=now[key];
+}
 // Only these feed-owned fields can advance. All identity/search/safety fields
 // continue to be checked against the historical fixtures by the calling suites.
 export const RAKUTEN_FEED_KEYS=Object.freeze(['rakutenLastUpdated','rakutenUrl','rakutenStatus','rakutenItemCode','rakutenPrice','rakutenShop','rakutenConfidence','rakutenImageUrl']);
@@ -128,7 +150,10 @@ export function applyCommittedRakutenSync(before,after,root){
  const committed=productsAt(root,ref);
  assert.deepEqual(Object.keys(committed),Object.keys(before));
  assert.deepEqual(Object.keys(after),Object.keys(before));
+ applyReviewedInkbirdHold(before,after);
  for(const [id,product] of Object.entries(before))for(const key of RAKUTEN_FEED_KEYS){
+  // The exact hold was validated above; all other products remain pinned to the trusted feed.
+  if(id===INKBIRD_ID)continue;
   const pinned=committed[id],actual=after[id];
   assert.equal(Object.hasOwn(actual,key),Object.hasOwn(pinned,key),id+' committed feed presence '+key);
   assert.deepEqual(actual[key],pinned[key],id+' committed feed '+key);
