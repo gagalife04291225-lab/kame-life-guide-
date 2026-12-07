@@ -1,54 +1,26 @@
 [
  {
-  "product": "tank_60",
-  "itemCode": "chanet:11078587"
+  "product": "grande_custom",
+  "term": "GEX \u30b0\u30e9\u30f3\u30c7\u30ab\u30b9\u30bf\u30e0 600 \u4e0a\u90e8\u30d5\u30a3\u30eb\u30bf\u30fc"
  },
  {
-  "product": "uvb150",
-  "term": "\u30a8\u30ad\u30be\u30c6\u30e9 \u30ec\u30d7\u30bf\u30a4\u30ebUVB150 26W"
+  "product": "grande600r_body",
+  "term": "GEX \u30b0\u30e9\u30f3\u30c7600R \u4e0a\u90e8\u30d5\u30a3\u30eb\u30bf\u30fc \u672c\u4f53"
  },
  {
-  "product": "marina900",
-  "term": "GEX \u30de\u30ea\u30fc\u30ca 90cm\u6c34\u69fd"
+  "product": "powerbox_body",
+  "term": "\u30b3\u30c8\u30d6\u30ad \u30d1\u30ef\u30fc\u30dc\u30c3\u30af\u30b9 \u5916\u90e8\u30d5\u30a3\u30eb\u30bf\u30fc 90cm"
  },
  {
-  "product": "leglass900",
-  "term": "\u30b3\u30c8\u30d6\u30ad \u30ec\u30b0\u30e9\u30b9 900"
+  "product": "glassteria600",
+  "term": "GEX \u30b0\u30e9\u30b9\u30c6\u30ea\u30a2 600"
  },
  {
-  "product": "glassaqua600",
-  "term": "GEX \u30b0\u30e9\u30b9\u30a2\u30af\u30a2 600"
+  "product": "zoomed1",
+  "term": "\u30ba\u30fc\u30e1\u30c3\u30c9 \u30ea\u30af\u30ac\u30e1 \u30d5\u30fc\u30c9"
  },
  {
-  "product": "hikari_turtle",
-  "term": "\u3072\u304b\u308a\u30af\u30ec\u30b9\u30c8 \u30bf\u30fc\u30c8\u30eb"
- },
- {
-  "product": "sudo_tortoise",
-  "term": "\u30b9\u30c9\u30fc \u30c8\u30fc\u30bf\u30b9\u30d5\u30fc\u30c9"
- },
- {
-  "product": "zoomed_tortoise",
-  "term": "\u30ba\u30fc\u30e1\u30c3\u30c9 \u30c8\u30fc\u30bf\u30b9\u30d5\u30fc\u30c9"
- },
- {
-  "product": "wet_shelter",
-  "term": "\u30b9\u30c9\u30fc \u30a6\u30a7\u30c3\u30c8\u30b7\u30a7\u30eb\u30bf\u30fc"
- },
- {
-  "product": "grande600r",
-  "term": "GEX \u30b0\u30e9\u30f3\u30c7 600R"
- },
- {
-  "product": "superturbo600",
-  "term": "\u30b3\u30c8\u30d6\u30ad \u30b9\u30fc\u30d1\u30fc\u30bf\u30fc\u30dc 600"
- },
- {
-  "product": "powerbox_sv900x",
-  "term": "\u30b3\u30c8\u30d6\u30ad \u30d1\u30ef\u30fc\u30dc\u30c3\u30af\u30b9 SV900X"
- },
- {
-  "product": "ranchu600",
-  "term": "\u3089\u3093\u3061\u3085\u3046\u6c34\u69fd 600 \u9234\u6728\u88fd\u4f5c\u6240"
+  "product": "zoomed2",
+  "term": "Zoo Med \u30c8\u30fc\u30bf\u30b9"
  }
 ]
