@@ -1,0 +1,28 @@
+name: Read shop photo candidates
+on:
+  push:
+    branches: [audit/shop-photo-research-20261207]
+    paths: [scripts/photo-queries.json, scripts/lookup-review-photos.mjs, .github/workflows/read-shop-photo-candidates.yml]
+permissions:
+  contents: read
+jobs:
+  lookup:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node scripts/lookup-review-photos.mjs
+        env:
+          RAKUTEN_APP_ID: ${{ secrets.RAKUTEN_APP_ID }}
+          RAKUTEN_ACCESS_KEY: ${{ secrets.RAKUTEN_ACCESS_KEY }}
+          RAKUTEN_AFFILIATE_ID: ${{ secrets.RAKUTEN_AFFILIATE_ID }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: shop-photo-candidates
+          path: photo-review.json
+          retention-days: 1
