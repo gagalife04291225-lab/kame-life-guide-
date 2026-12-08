@@ -1241,18 +1241,6 @@
     display:flex;justify-content:center;gap:8px;
     flex-wrap:wrap;margin-bottom:36px;
   }
-  /* 320px では「Essential — 最低限、安心して始める構成」がピル幅を超え、
-     親の .cost-sim が overflow:hidden のため文字が切れていた。
-     狭い画面では折り返して全文を読めるようにする（広い画面のピル表示は維持）。 */
-  @media(max-width:430px){
-    .csim-tiers{flex-direction:column;align-items:stretch;gap:6px;}
-    .csim-tier{
-      white-space:normal;max-width:100%;
-      border-radius:12px;align-items:flex-start;
-      line-height:1.6;text-align:left;
-    }
-    .csim-tier .csim-tier-dot{margin-top:.45em;flex-shrink:0;}
-  }
   .csim-tier{
     display:inline-flex;align-items:center;gap:6px;
     background:rgba(255,255,255,.038);
@@ -1271,6 +1259,18 @@
   .csim-tier--essential{border-color:rgba(120,200,160,.18);}
   .csim-tier--comfort  {border-color:rgba(201,169,107,.20);}
   .csim-tier--advanced {border-color:rgba(126,215,193,.18);}
+  /* 320px では「Essential — 最低限、安心して始める構成」がピル幅を超え、
+     親の .cost-sim が overflow:hidden のため文字が切れていた。
+     狭い画面では折り返して全文を読めるようにする（広い画面のピル表示は維持）。 */
+  @media(max-width:430px){
+    .csim-tiers{flex-direction:column;align-items:stretch;gap:6px;}
+    .csim-tier{
+      white-space:normal;max-width:100%;
+      border-radius:12px;align-items:flex-start;
+      line-height:1.6;text-align:left;
+    }
+    .csim-tier .csim-tier-dot{margin-top:.45em;flex-shrink:0;}
+  }
 
   /* Tabs — re-skin for dark context */
   .csim-tabs{
@@ -2187,17 +2187,17 @@ body.klg-home{--home-reading-font:"Yu Gothic UI","Meiryo","Hiragino Sans","Noto 
            onclick="(typeof gtag==='function')&amp;&amp;gtag('event','homepage_cost_entry_click',{path:'simulator'})">
           <span class="cost-entry-icon" aria-hidden="true">🧮</span>
           <span class="cost-entry-body">
-            <span class="cost-entry-title">飼育費用シミュレーター</span>
-            <span class="cost-entry-sub">設備の小計・電気代・年間交換費を試算。電力単価やヒーターの通電率は自分の条件に変えられます。</span>
-            <span class="cost-entry-cta">自分の条件で計算する <span aria-hidden="true">→</span></span>
+            <span class="cost-entry-title">カメを飼うには、いくらかかる？</span>
+            <span class="cost-entry-sub">水槽やライト、毎月の電気代など、あなたの飼育環境に合わせて計算できます。</span>
+            <span class="cost-entry-cta">飼育費用を計算する <span aria-hidden="true">→</span></span>
           </span>
         </a>
         <a href="ranking-cost-top10.html" class="cost-entry-card"
            onclick="(typeof gtag==='function')&amp;&amp;gtag('event','homepage_cost_entry_click',{path:'ranking'})">
           <span class="cost-entry-icon" aria-hidden="true">📊</span>
           <span class="cost-entry-body">
-            <span class="cost-entry-title">費用の負担を抑えやすい亀ランキング</span>
-            <span class="cost-entry-sub">初期費用40点を最重視した5軸の採点結果。金額の安い順ではありません。成長に伴う容器の買い替えまで種ごとに書いています。</span>
+            <span class="cost-entry-title">なるべく費用を抑えてカメを飼いたい方へ</span>
+            <span class="cost-entry-sub">最初にかかる費用や必要な広さ、お世話のしやすさから10種類のカメを比較しました。成長してから必要になる設備も紹介します。</span>
             <span class="cost-entry-cta">ランキングを見る <span aria-hidden="true">→</span></span>
           </span>
         </a>
@@ -2484,7 +2484,7 @@ body.klg-home{--home-reading-font:"Yu Gothic UI","Meiryo","Hiragino Sans","Noto 
         <span class="pc-card-s2-num">03</span>
         <span class="pc-card-s2-icon" aria-hidden="true"><svg class="klg-ico" aria-hidden="true"><use href="#klg-i-coin"/></svg></span>
         <p class="pc-card-s2-q">いくらかかる？</p>
-        <p class="pc-card-s2-body">初期費用と毎月の維持費の目安を、下のタブで確認できます。</p>
+        <p class="pc-card-s2-body">最初にかかる用品代と、毎月かかるお金の目安を、下のタブで確認できます。</p>
       </div>
 
       <div class="pc-card-s2 reveal-soft reveal-soft--delay-4">
@@ -2525,15 +2525,15 @@ body.klg-home{--home-reading-font:"Yu Gothic UI","Meiryo","Hiragino Sans","Noto 
       <div class="csim-card">
         <div class="csim-costs">
           <div class="csim-cost-item">
-            <div class="csim-cost-label">初期設備費（確認済み分の小計）</div>
-            <div class="csim-cost-val">小型水棲ガメ ¥13,274（未計上2点）</div>
+            <div class="csim-cost-label">最初にかかる用品代（価格が分かっているぶん）</div>
+            <div class="csim-cost-val">小型水棲ガメ ¥13,274（ほか2点は価格未確認）</div>
           </div>
           <div class="csim-cost-item">
-            <div class="csim-cost-label">月の電気代（確認できた機器のみ・31円/kWh）</div>
+            <div class="csim-cost-label">1か月の電気代（分かっている用品のみ・31円/kWh）</div>
             <div class="csim-cost-val">約¥848</div>
           </div>
         </div>
-        <p class="csim-cost-note">当サイトが実売を確認できた商品で小型水棲ガメの設備の小計です。最低額ではありません。電気代は消費電力をメーカー公式で確認できた機器だけを計算した分で、<b>月の総額ではありません</b>（確認できていない機器は入っていません）。水中ヒーターの費用はこの小計に含めていません。必要な場合は<a href="cost-simulator.html#heater-comparison">ヒーターの費用比較</a>で、通電率と交換費も確認できます。生体価格・水道代・診療費は確認できる値がないため入れていません。<a href="cost-simulator.html">自分の条件で計算する</a></p>
+        <p class="csim-cost-note">価格が分かっている用品だけを合計した金額です。ヒーターや、まだ価格を確認できていない用品は入っていないので、実際はこれより上がります。電気代も、消費電力が分かっているライト類だけの金額です。カメ本体の値段・水道代・診療費は含みません。<a href="cost-simulator.html">自分の環境で計算してみる</a></p>
         <p class="csim-examples"><strong>代表種：</strong>ミシシッピニオイガメ、クサガメ</p>
         <p class="csim-reassure">ミシシッピニオイガメは、体格に合うなら子ガメのうちは45cm水槽から始めることもできます。成長に合わせて広さを見直しましょう。当サイトでは、成体1匹なら60cm以上、クサガメの成体メスなら90cm以上を目安にしています。</p>
       </div>
@@ -2542,15 +2542,15 @@ body.klg-home{--home-reading-font:"Yu Gothic UI","Meiryo","Hiragino Sans","Noto 
       <div class="csim-card">
         <div class="csim-costs">
           <div class="csim-cost-item">
-            <div class="csim-cost-label">初期設備費（確認済み分の小計）</div>
-            <div class="csim-cost-val">半水棲ガメ・ハコガメ ¥46,166（未計上2点）</div>
+            <div class="csim-cost-label">最初にかかる用品代（価格が分かっているぶん）</div>
+            <div class="csim-cost-val">半水棲ガメ・ハコガメ ¥46,166（ほか2点は価格未確認）</div>
           </div>
           <div class="csim-cost-item">
-            <div class="csim-cost-label">月の電気代（確認できた機器のみ・31円/kWh）</div>
+            <div class="csim-cost-label">1か月の電気代（分かっている用品のみ・31円/kWh）</div>
             <div class="csim-cost-val">約¥848</div>
           </div>
         </div>
-        <p class="csim-cost-note">当サイトが実売を確認できた商品で半水棲ガメ・ハコガメの設備の小計です。最低額ではありません。電気代は消費電力をメーカー公式で確認できた機器だけを計算した分で、<b>月の総額ではありません</b>（確認できていない機器は入っていません）。水中ヒーターの費用はこの小計に含めていません。必要な場合は<a href="cost-simulator.html#heater-comparison">ヒーターの費用比較</a>で、通電率と交換費も確認できます。生体価格・水道代・診療費は確認できる値がないため入れていません。<a href="cost-simulator.html">自分の条件で計算する</a></p>
+        <p class="csim-cost-note">価格が分かっている用品だけを合計した金額です。ヒーターや、まだ価格を確認できていない用品は入っていないので、実際はこれより上がります。電気代も、消費電力が分かっているライト類だけの金額です。カメ本体の値段・水道代・診療費は含みません。<a href="cost-simulator.html">自分の環境で計算してみる</a></p>
         <p class="csim-examples"><strong>代表種：</strong>ミツユビハコガメ、トウブハコガメ</p>
         <p class="csim-reassure">半陸棲・半水棲で、水場と陸場の両方が必要です。温度・湿度の管理が重要ですが、適切な環境を作れば長く付き合える種です。</p>
       </div>
@@ -2559,15 +2559,15 @@ body.klg-home{--home-reading-font:"Yu Gothic UI","Meiryo","Hiragino Sans","Noto 
       <div class="csim-card">
         <div class="csim-costs">
           <div class="csim-cost-item">
-            <div class="csim-cost-label">初期設備費（確認済み分の小計）</div>
-            <div class="csim-cost-val">乾燥系リクガメ ¥61,289（未計上2点）</div>
+            <div class="csim-cost-label">最初にかかる用品代（価格が分かっているぶん）</div>
+            <div class="csim-cost-val">乾燥系リクガメ ¥61,289（ほか2点は価格未確認）</div>
           </div>
           <div class="csim-cost-item">
-            <div class="csim-cost-label">月の電気代（確認できた機器のみ・31円/kWh）</div>
+            <div class="csim-cost-label">1か月の電気代（分かっている用品のみ・31円/kWh）</div>
             <div class="csim-cost-val">約¥1,406</div>
           </div>
         </div>
-        <p class="csim-cost-note">当サイトが実売を確認できた商品で乾燥系リクガメの設備の小計です。最低額ではありません。電気代は消費電力をメーカー公式で確認できた機器だけを計算した分で、<b>月の総額ではありません</b>（確認できていない機器は入っていません）。水中ヒーターの費用はこの小計に含めていません。必要な場合は<a href="cost-simulator.html#heater-comparison">ヒーターの費用比較</a>で、通電率と交換費も確認できます。生体価格・水道代・診療費は確認できる値がないため入れていません。<a href="cost-simulator.html">自分の条件で計算する</a></p>
+        <p class="csim-cost-note">価格が分かっている用品だけを合計した金額です。ヒーターや、まだ価格を確認できていない用品は入っていないので、実際はこれより上がります。電気代も、消費電力が分かっているライト類だけの金額です。カメ本体の値段・水道代・診療費は含みません。<a href="cost-simulator.html">自分の環境で計算してみる</a></p>
         <p class="csim-examples"><strong>代表種：</strong>ヘルマンリクガメ、ギリシャリクガメ</p>
         <p class="csim-reassure">UVBライト・バスキングライト・保温器具が必要で初期費用は高めです。ただし一式揃えれば数十年の長期飼育ができる、育てがいのあるタイプです。</p>
       </div>

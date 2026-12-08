@@ -298,7 +298,7 @@
       font-size:0.875rem;line-height:1.5;
     }
     .lc-metric-label{
-      font-size:0.875rem;letter-spacing:.06em;color:#7c8579;white-space:nowrap;
+      font-size:0.875rem;letter-spacing:.06em;color:#5c6659;white-space:nowrap;
       text-align:center;
     }
     .lc-metric > .lc-win:first-child,
@@ -307,7 +307,7 @@
     .lc-metric > span:last-child{text-align:left;}
     .lc-win{font-weight:700;color:#2f6b46;}
 .lc-same{color:#4a5e52;font-weight:700;}
-    .lc-lose{color:#8a8579;}
+    .lc-lose{color:#6b685e;}
     .lc-tie{color:#6b7566;}
 
     /* compare-engine（4種の横断比較表） */
@@ -365,6 +365,12 @@
     @media(max-width:520px){
       .lc-metric{font-size:0.875rem;}
       .lc-metric-label{font-size:0.875rem;}
+    }
+    /* 語彙を平易な表現にしたぶんラベルが長くなるため、狭い画面では折り返す */
+    @media(max-width:430px){
+      .lc-metrics{padding:12px 10px;}
+      .lc-metric{gap:6px;}
+      .lc-metric-label{white-space:normal;letter-spacing:0;font-size:0.8rem;}
     }
   </style>
   <link rel="icon" href="/favicon.ico" sizes="48x48">
@@ -495,13 +501,13 @@
               <span class="lc-lose">○ やや難</span>
             </div>
             <div class="lc-metric">
-              <span class="lc-same">乾燥系リクガメ ¥61,289（未計上2点）</span>
-              <span class="lc-metric-label">初期設備費</span>
-              <span class="lc-same">乾燥系リクガメ ¥61,289（未計上2点）</span>
+              <span class="lc-same">乾燥系リクガメ ¥61,289（ほか2点は価格未確認）</span>
+              <span class="lc-metric-label">最初にかかる用品代</span>
+              <span class="lc-same">乾燥系リクガメ ¥61,289（ほか2点は価格未確認）</span>
             </div>
             <div class="lc-metric">
               <span class="lc-win">◎ 少ない</span>
-              <span class="lc-metric-label">においリスク</span>
+              <span class="lc-metric-label">においの気になりやすさ</span>
               <span class="lc-tie">同等</span>
             </div>
           </div>
@@ -528,13 +534,13 @@
               <span class="lc-lose">初中級</span>
             </div>
             <div class="lc-metric">
-              <span class="lc-same">小型水棲ガメ ¥13,274（未計上2点）</span>
-              <span class="lc-metric-label">初期設備費</span>
-              <span class="lc-same">小型水棲ガメ ¥13,274（未計上2点）</span>
+              <span class="lc-same">小型水棲ガメ ¥13,274（ほか2点は価格未確認）</span>
+              <span class="lc-metric-label">最初にかかる用品代</span>
+              <span class="lc-same">小型水棲ガメ ¥13,274（ほか2点は価格未確認）</span>
             </div>
             <div class="lc-metric">
               <span class="lc-tie">同等</span>
-              <span class="lc-metric-label">においリスク</span>
+              <span class="lc-metric-label">においの気になりやすさ</span>
               <span class="lc-tie">同等</span>
             </div>
           </div>
@@ -561,9 +567,9 @@
               <span class="lc-lose">希少</span>
             </div>
             <div class="lc-metric">
-              <span class="lc-same">中型水棲ガメ ¥30,187（未計上3点）</span>
-              <span class="lc-metric-label">初期設備費</span>
-              <span class="lc-same">中型水棲ガメ ¥30,187（未計上3点）</span>
+              <span class="lc-same">中型水棲ガメ ¥30,187（ほか3点は価格未確認）</span>
+              <span class="lc-metric-label">最初にかかる用品代</span>
+              <span class="lc-same">中型水棲ガメ ¥30,187（ほか3点は価格未確認）</span>
             </div>
             <div class="lc-metric">
               <span class="lc-tie">同等</span>
