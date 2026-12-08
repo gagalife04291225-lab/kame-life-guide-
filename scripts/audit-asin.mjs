@@ -30,6 +30,7 @@ import path from 'node:path';
 const ROOT = process.cwd();
 const CSV_PATH = 'docs/asin-audit.csv';
 const TAG = 'kamelife090e-22';
+import { pathToFileURL } from 'node:url';
 const ARGV = process.argv.slice(2);
 const WRITE = ARGV.includes('--write');
 const STALE_DAYS = (() => {
@@ -210,6 +211,34 @@ function findUntagged(files) {
 
 /* ───────────── 実行 ───────────── */
 
+export function collectCatalog() {
+  const files = walk(ROOT);
+  const hits = collect(files);
+  const byId = new Map();
+  for (const h of hits) {
+    if (!byId.has(h.asin)) byId.set(h.asin, new Map());
+    const seen = byId.get(h.asin);
+    const key = h.file + '\u0000' + h.name;
+    if (!seen.has(key)) seen.set(key, {file: h.file, name: h.name});
+  }
+  const searchLinks = new Set();
+  for (const file of files) {
+    const source = readAuditSource(file);
+    for (const m of source.matchAll(/https:\/\/(?:www\.)?amazon\.co\.jp\/s\?[^"'\s<>]+/g)) {
+      // Literal search links do not identify an exact model. Generated links
+      // also need independent browser coverage; do not infer an ASIN.
+      if (!m[0].includes('=')) continue;
+      searchLinks.add(file + '\u0000' + m[0]);
+    }
+  }
+  return {
+    products: [...byId.entries()].sort(([a], [b]) => a.localeCompare(b))
+      .map(([asin, placements]) => ({asin, placements: [...placements.values()]})),
+    literalSearchLinks: searchLinks.size,
+    scannedFiles: files.length
+  };
+}
+
 function main() {
   const files = walk(ROOT);
   const live = aggregate(collect(files));
@@ -325,9 +354,11 @@ function main() {
   process.exit(actionable > 0 ? 1 : 0);
 }
 
-try {
-  main();
-} catch (e) {
-  console.error('ASIN 監査に失敗しました:', e && e.stack || e);
-  process.exit(2);
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  try {
+    main();
+  } catch (e) {
+    console.error('ASIN 監査に失敗しました:', e && e.stack || e);
+    process.exit(2);
+  }
 }
