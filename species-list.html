@@ -1046,7 +1046,16 @@ if (habTilesEl) {
     if (!tile) return;
     var want = (tile.dataset.hab === state.hab) ? 'all' : tile.dataset.hab;
     var btn = document.querySelector('#hab-btns .fbtn[data-hab="' + want + '"]');
-    if (btn) btn.click();
+    if (!btn) return;
+    btn.click();
+    // 絞り込んだ結果は画面のかなり下に出るため、押しても何も起きていないように見える。
+    // スマホでは最初の結果が 436px ほど折り返しの下だった。結果の先頭まで画面を送る。
+    if (!grid) return;
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    // 件数表示も一緒に見えるよう、結果一覧の少し上で止める。固定ナビの高さぶんも空ける。
+    var navH = (document.querySelector('.mini-nav') || {}).offsetHeight || 56;
+    var y = window.scrollY + grid.getBoundingClientRect().top - navH - 56;
+    window.scrollTo({ top: y < 0 ? 0 : y, behavior: reduce ? 'auto' : 'smooth' });
   });
 }
 
