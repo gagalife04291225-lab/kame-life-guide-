@@ -427,7 +427,7 @@ footer a{color:var(--accent);}
 })();
 </script>
 <script src="/data/products.js?v=b3438e3f2c0e"></script>
-<script src="/data/cost-model.js?v=fedbcf29bb68"></script>
+<script src="/data/cost-model.js?v=df173985e5f9"></script>
 <script>
 (function () {
   'use strict';
@@ -444,12 +444,16 @@ footer a{color:var(--accent);}
   }
 
   // 確認済みの実売価格だけを初期値にする。確認できないものは入力欄を空のままにする。
+  var LP = (typeof MAKER_LIST_PRICES !== 'undefined') ? MAKER_LIST_PRICES : {};
   function priceOf(id) {
     var p = id ? P[id] : null;
-    if (!p) return { yen: null, name: null, on: null };
+    if (!p) return { yen: null, name: null, on: null, list: null };
     if (p.rakutenStatus === 'available' && typeof p.rakutenPrice === 'number')
-      return { yen: p.rakutenPrice, name: p.name, on: p.rakutenLastUpdated || null };
-    return { yen: null, name: p.name, on: null };
+      return { yen: p.rakutenPrice, name: p.name, on: p.rakutenLastUpdated || null, list: null };
+    // 実売が確認できない場合、メーカーの標準小売価格が分かっていればそれを示す。
+    // 希望小売価格と実売価格は別物なので、確認済みの小計には混ぜない。
+    var l = (id && LP[id] && typeof LP[id].listPriceExTaxYen === 'number') ? LP[id] : null;
+    return { yen: null, name: p.name, on: null, list: l };
   }
   function val(v) { return (v === undefined || v === null) ? null : v; }
   function num(v) { var n = parseFloat(v); return isFinite(n) ? n : null; }
@@ -500,7 +504,9 @@ footer a{color:var(--accent);}
       var tr = document.createElement('tr');
       var priceCell = (pr.yen !== null)
         ? '<span class="ok">' + yen(pr.yen) + '</span><br><span class="meta">確認 ' + (pr.on || '-') + (qty > 1 ? '・' + qty + '本ぶん' : '') + '</span>'
-        : '<span class="ng">価格未確認</span><br><input type="number" class="sim-p" min="0" step="100" placeholder="入力すると加算" aria-label="' + item.role + 'の価格">';
+        : (pr.list
+            ? '<span class="ng">実売未確認</span><br><span class="meta">メーカー希望小売 ' + yen(pr.list.listPriceExTaxYen) + '＋税' + (qty > 1 ? ' ×' + qty + '本' : '') + '</span><br><input type="number" class="sim-p" min="0" step="100" placeholder="使うなら入力" aria-label="' + item.role + 'の価格">'
+            : '<span class="ng">価格未確認</span><br><input type="number" class="sim-p" min="0" step="100" placeholder="入力すると加算" aria-label="' + item.role + 'の価格">');
       tr.innerHTML =
         '<td>' + item.role + '</td>' +
         '<td class="sim-prod">' + (pr.name || '（商品未選定）') + (qty > 1 ? ' × ' + qty + '本' : '') + (item.note ? '<br><span class="meta">' + item.note + '</span>' : '') + '</td>' +
@@ -556,9 +562,14 @@ footer a{color:var(--accent);}
     var subtotal = verified + entered;
     var complete = unpriced.length === 0 && wattUnknown.length === 0 && dutyUnknown.length === 0;
 
+    var ms = (typeof summarizeModel === 'function') ? summarizeModel(current, P) : null;
+    var listCard = (ms && ms.makerListSubtotalExTaxYen > 0)
+      ? card('参考：メーカー希望小売', yen(ms.makerListSubtotalExTaxYen) + '＋税',
+             '実売未確認の' + ms.makerListItems.length + '点ぶん（' + ms.makerListItems.join('・') + '）。実売価格とは別で、上の小計には入れていません')
+      : '';
     out.innerHTML =
       card(complete ? '初期設備費' : '初期設備費の小計', yen(subtotal),
-           '確認済み ' + verifiedCount + '点' + (enteredCount ? '＋入力 ' + enteredCount + '点' : '') +
+           '実売確認済み ' + verifiedCount + '点' + (enteredCount ? '＋入力/希望小売 ' + enteredCount + '点' : '') +
            ' / 全' + rows.length + '点' + (unpriced.length ? '・未計上' + unpriced.length + '点' : '')) +
       card('月間消費電力量', kwh.toFixed(2) + ' kWh', '計算できた機器のみ') +
       card('月の電気代', yen(elec), kwh.toFixed(2) + ' kWh × ' + unit + ' 円/kWh') +
@@ -566,7 +577,7 @@ footer a{color:var(--accent);}
            '電気代' + (food ? '＋餌代' : '') + (cons ? '＋消耗品代' : '')) +
       card(complete && food !== null && cons !== null ? '年間維持費' : '年間維持費の小計', yen(yearly),
            '月×12＋設備交換費 ' + yen(replaceYear) + '（30日×12か月。365日ではありません）') +
-      card('設備交換費（年）', yen(replaceYear), '交換サイクルを入力した機器のみ');
+      card('設備交換費（年）', yen(replaceYear), '交換サイクルを入力した機器のみ') + listCard;
 
     var miss = [];
     if (unpriced.length) miss.push('価格が未入力で小計に入っていない設備：' + unpriced.join('・'));
@@ -576,6 +587,7 @@ footer a{color:var(--accent);}
     if (food === null) miss.push('餌代は未入力のため合計に入っていません。');
     if (cons === null) miss.push('消耗品代は未入力のため合計に入っていません。');
     if (M[current].enclosureInsufficient) miss.push('容器について：' + M[current].enclosureInsufficient);
+    miss.push('「実売未確認」の設備は、メーカーの希望小売価格が分かっているものだけ参考として表示しています。希望小売価格と実売価格は別物なので、初期値には入れていません。使う場合は自分で入力してください。');
     miss.push('生体購入費・水道代・診療費は当サイトで確認できる固定値がないため、合計に含めていません。');
     document.getElementById('sim-missing').innerHTML =
       '<b>' + (complete ? '合計に入っていないもの' : 'この数字は小計です。合計に入っていないもの') + '</b><br>' + miss.join('<br>');

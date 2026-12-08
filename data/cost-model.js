@@ -120,6 +120,17 @@ const MAKER_SPECS = {
     note: '10W×24時間＝0.24kWh。25円/kWhで6円となり、メーカー表示の「約6円(50Hz)」と一致する。' +
           '当サイトは31円/kWhで統一するため月あたり223.2円として扱う。',
   },
+  fixture_exoterra_light_dome_14: {
+    name: 'GEX エキゾテラ ライトドーム14cm PT2055',
+    watt: 75, wattSourceText: '定格消費電力 75W',
+    socket: 'E26',
+    compatibleLampsText: '爬虫類飼育ランプ(白熱球:110V 75W以下、UV球:100V 26W以下)',
+    incompatibleText: '14㎝は定格電流が足りないため使用不可です（FAQ。ソーラーグローUV 80W/125W、Heat Glo・Sun Glo 100W以上）',
+    listPriceExTaxYen: 5000,
+    sourceUrl: 'https://product.gex-fp.co.jp/exoterra/?m=ProductListDetail&cid=405&id=979',
+    confirmedOn: '2026-12-08',
+    note: '白熱球75W・UV球26Wが上限。100Wバスキングや80Wの水銀灯には使えない。',
+  },
   uvb_mvb_100: {
     name: 'GEX エキゾテラ ソーラーグローUV 80W（PT2334）',
     watt: 80, wattSourceText: '定格消費電力 80W',
@@ -145,6 +156,15 @@ const MAKER_LIST_PRICES = {
     sourceUrl: 'https://product.gex-fp.co.jp/exoterra/?m=ProductListDetail&cid=402&id=1697',
     confirmedOn: '2026-12-08',
     note: 'UVBとバスキングを兼ねる水銀灯。別途バスキングライトを足さない。',
+  },
+  fixture_exoterra_light_dome_14: {
+    productId: 'fixture_exoterra_light_dome_14',
+    name: 'GEX エキゾテラ ライトドーム14cm PT2055',
+    listPriceExTaxYen: 5000,
+    taxIncluded: false,
+    sourceUrl: 'https://product.gex-fp.co.jp/exoterra/?m=ProductListDetail&cid=405&id=979',
+    confirmedOn: '2026-12-08',
+    note: '実売価格は確認できていない。希望小売価格であり実売とは別。白熱球75W・UV球26Wが上限。',
   },
   uvb_compact: {
     productId: 'uvb_compact',
@@ -241,7 +261,7 @@ const COST_MODELS = {
     items: [
       { role: '水槽',           productId: 'tank_90' },
       { role: 'フィルター',     productId: 'filter_canister_xl', watt: 10, hoursPerDay: 24, dutyCycle: 1, note: 'メーカー公式 10W(50Hz)/9W(60Hz)・60〜90cm水槽用。ここでは50Hzの10Wで計算' },
-      { role: 'ろ材（交換分）', productId: 'media_gex_6090_set' },
+      { role: 'ろ材（交換分）', productId: null, unverifiedReason: 'メーカーサイトに「6090用 交換ろ材セット」という商品が見つからない。' + 'メガマット／メガスポンジ／メガカーボン／メガバイオ／メガリングが個別販売で、いずれも標準小売価格はオープン。商品を選び直す必要がある' },
       { role: 'UVBライト',      productId: 'uvb_compact',   watt: 26,    hoursPerDay: 12, dutyCycle: 1, replaceMonths: 12, replaceSource: 'maker' },
       { role: '照明器具（ソケット）', productId: 'fixture_exoterra_light_dome_14' },
       { role: 'バスキングライト', productId: 'basking_75w',  watt: 75,   hoursPerDay: 12, dutyCycle: 1 },
@@ -261,7 +281,7 @@ const COST_MODELS = {
       { role: 'ろ材（交換分）', productId: 'media_eheim_2217_fine' },
       // ソーラーグローUVは水銀灯でUVBと熱を兼ねる。別途バスキングライトを足すと二重計上になる。
       { role: 'UVB兼バスキング', productId: 'uvb_mvb_100', watt: 80, hoursPerDay: 12, dutyCycle: 1, replaceMonths: 12, replaceSource: 'maker', note: 'メーカー公式「これだけでUVB&バスキング!」。別途バスキングライトは足さない' },
-      { role: '照明器具（ソケット）', productId: 'fixture_exoterra_light_dome_14' },
+      { role: '照明器具（ソケット）', productId: null, unverifiedReason: 'ライトドーム14cmは白熱球75W以下・UV球26W以下が上限で、この構成のランプには' + 'メーカーFAQが「定格電流が足りないため使用不可」としている。対応する器具を選び直す必要がある' },
       { role: '水中ヒーター×2', productId: 'heater_gex_heatnavi_160', qty: 2, watt: 160, hoursPerDay: 24, dutyCycle: 1, dutyIsUpperBound: true, note: '1本あたりのメーカー適合水量は約64L以下。合算した128Lはメーカーが保証する適合水量ではない。2本構成は保温能力の選び方のひとつで、1本が故障したときに適温を保てるとは限らない。必要な水深を削ってヒーターの容量に合わせない' },
       { role: '水温計',         productId: 'thermometer_dual_probe' },
       { role: '陸場・水入れ',   productId: 'waterdish_zoomed_ramp_bowl' },
@@ -291,7 +311,7 @@ const COST_MODELS = {
     items: [
       { role: 'ケージ',         productId: 'enclosure_kayuso_90' },
       { role: 'UVBライト',      productId: 'uvb_t5_desert_12', watt: 26, hoursPerDay: 12, dutyCycle: 1, replaceMonths: 12, replaceSource: 'maker' },
-      { role: '照明器具（ソケット）', productId: 'fixture_exoterra_light_dome_14' },
+      { role: '照明器具（ソケット）', productId: null, unverifiedReason: 'ライトドーム14cmは白熱球75W以下・UV球26W以下が上限。' + '100Wのバスキングライトにはメーカーが「定格電流が足りないため使用不可」としている。対応する器具を選び直す必要がある' },
       { role: 'バスキングライト', productId: 'basking_100w', watt: 100,  hoursPerDay: 12, dutyCycle: 1 },
       { role: '保温（暖突）',   productId: 'heater_radiant_panel',       hoursPerDay: 24 },
       { role: 'サーモスタット', productId: 'thermostat_digital' },
@@ -310,7 +330,7 @@ const COST_MODELS = {
     items: [
       { role: 'ケージ',         productId: 'enclosure_tortoise_120' },
       { role: 'UVBライト',      productId: 'uvb_compact',   watt: 26,    hoursPerDay: 12, dutyCycle: 1, replaceMonths: 12, replaceSource: 'maker' },
-      { role: '照明器具（ソケット）', productId: 'fixture_exoterra_light_dome_14' },
+      { role: '照明器具（ソケット）', productId: null, unverifiedReason: 'ライトドーム14cmは白熱球75W以下・UV球26W以下が上限。' + '100Wのバスキングライトにはメーカーが「定格電流が足りないため使用不可」としている。対応する器具を選び直す必要がある' },
       { role: 'バスキングライト', productId: 'basking_100w', watt: 100,  hoursPerDay: 12, dutyCycle: 1 },
       { role: '保温（暖突）',   productId: 'heater_radiant_panel',       hoursPerDay: 24 },
       { role: 'サーモスタット', productId: 'thermostat_digital' },
@@ -365,7 +385,10 @@ function summarizeModel(key, products, unitPrice) {
   const r = {
     key: key, label: model.label,
     verifiedSubtotalYen: 0, verifiedCount: 0,
-    unpricedItems: [],          // 必要だが価格が未確認の設備（一覧から外さない）
+    // 実売を確認できないが、メーカーの標準小売価格が確認できたもの。
+    // 希望小売価格と実売価格は別物なので、小計には混ぜず別建てで持つ。
+    makerListSubtotalExTaxYen: 0, makerListItems: [],
+    unpricedItems: [],          // 実売もメーカー希望小売も確認できない設備（一覧から外さない）
     monthlyKwh: 0, electricityCountedItems: [], electricityUnknownItems: [], upperBoundItems: [],
     yearlyReplacementYen: 0, replacementUnknownItems: [],
     totalItems: model.items.length,
@@ -375,7 +398,14 @@ function summarizeModel(key, products, unitPrice) {
     const p = it.productId && products ? products[it.productId] : null;
     const qty = it.qty || 1;
     const priced = p && p.rakutenStatus === 'available' && typeof p.rakutenPrice === 'number';
+    const listed = !priced && it.productId && MAKER_LIST_PRICES[it.productId]
+      && typeof MAKER_LIST_PRICES[it.productId].listPriceExTaxYen === 'number'
+      ? MAKER_LIST_PRICES[it.productId] : null;
     if (priced) { r.verifiedSubtotalYen += p.rakutenPrice * qty; r.verifiedCount++; }
+    else if (listed) {
+      r.makerListSubtotalExTaxYen += listed.listPriceExTaxYen * qty;
+      r.makerListItems.push(it.role);
+    }
     else r.unpricedItems.push(it.role);
 
     const w = (it.watt === undefined) ? null : it.watt;
@@ -396,7 +426,8 @@ function summarizeModel(key, products, unitPrice) {
   r.monthlyKwh = Math.round(r.monthlyKwh * 100) / 100;
   r.monthlyElectricityYen = Math.round(r.monthlyKwh * u);
   r.yearlyReplacementYen = Math.round(r.yearlyReplacementYen);
-  r.complete = r.unpricedItems.length === 0
+  r.makerListSubtotalExTaxYen = Math.round(r.makerListSubtotalExTaxYen);
+  r.complete = r.unpricedItems.length === 0 && r.makerListItems.length === 0
             && r.electricityUnknownItems.length === 0
             && !r.enclosureInsufficient;
   return r;

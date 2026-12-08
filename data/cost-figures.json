@@ -5,12 +5,12 @@
   "models": {
     "aquatic_small": {
       "label": "小型水棲ガメ",
-      "subtotal": "¥17,054（未計上2点）",
+      "subtotal": "¥17,054（未計上1点）",
       "electricity": "約¥848"
     },
     "aquatic_medium": {
       "label": "中型水棲ガメ",
-      "subtotal": "¥37,747（未計上3点）",
+      "subtotal": "¥37,747（未計上2点）",
       "electricity": "約¥8,493（上限）"
     },
     "aquatic_large": {
@@ -20,7 +20,7 @@
     },
     "semi_aquatic": {
       "label": "半水棲ガメ・ハコガメ",
-      "subtotal": "¥46,166（未計上3点）",
+      "subtotal": "¥46,166（未計上2点）",
       "electricity": "約¥848"
     },
     "tortoise_dry": {
