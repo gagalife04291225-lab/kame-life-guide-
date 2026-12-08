@@ -409,7 +409,7 @@ footer a{color:var(--accent);}
 })();
 </script>
 <script src="/data/products.js?v=b3438e3f2c0e"></script>
-<script src="/data/cost-model.js?v=8f4c9dfe27e8"></script>
+<script src="/data/cost-model.js?v=077dc19bbe3d"></script>
 <script>
 (function () {
   'use strict';
@@ -418,21 +418,24 @@ footer a{color:var(--accent);}
   var B = (typeof ELECTRICITY_BASIS !== 'undefined') ? ELECTRICITY_BASIS : null;
   var M = (typeof COST_MODELS !== 'undefined') ? COST_MODELS : null;
   var U = (typeof UNVERIFIED_COSTS !== 'undefined') ? UNVERIFIED_COSTS : [];
+  var RU = (typeof REPLACEMENT_UNVERIFIED !== 'undefined') ? REPLACEMENT_UNVERIFIED : [];
   var out = document.getElementById('sim-out');
   if (!P || !B || !M) {
     if (out) out.innerHTML = '<p class="sim-err">費用データを読み込めませんでした。時間をおいて再読み込みしてください。</p>';
     return;
   }
 
-  // 確認済みの実売価格だけを使う。確認できない商品は金額を出さない。
+  // 確認済みの実売価格だけを初期値にする。確認できないものは入力欄を空のままにする。
   function priceOf(id) {
-    var p = id && P[id];
-    if (!p) return null;
-    if (p.rakutenStatus === 'available' && typeof p.rakutenPrice === 'number') {
+    var p = id ? P[id] : null;
+    if (!p) return { yen: null, name: null, on: null };
+    if (p.rakutenStatus === 'available' && typeof p.rakutenPrice === 'number')
       return { yen: p.rakutenPrice, name: p.name, on: p.rakutenLastUpdated || null };
-    }
     return { yen: null, name: p.name, on: null };
   }
+  function val(v) { return (v === undefined || v === null) ? null : v; }
+  function num(v) { var n = parseFloat(v); return isFinite(n) ? n : null; }
+  function clamp(n, lo, hi) { return n === null ? null : Math.min(hi, Math.max(lo, n)); }
 
   var keys = Object.keys(M), current = keys[0], rows = [];
 
@@ -440,6 +443,11 @@ footer a{color:var(--accent);}
   U.forEach(function (u) {
     var li = document.createElement('li');
     li.innerHTML = '<b>' + u.label + '</b> — ' + u.reason;
+    ul.appendChild(li);
+  });
+  RU.forEach(function (u) {
+    var li = document.createElement('li');
+    li.innerHTML = '<b>' + u.label + 'の交換頻度</b> — ' + u.reason;
     ul.appendChild(li);
   });
 
@@ -457,82 +465,98 @@ footer a{color:var(--accent);}
     typesBox.appendChild(b);
   });
 
-  function num(v) { var n = parseFloat(v); return isFinite(n) ? n : null; }
-
   function build() {
     var model = M[current];
-    document.getElementById('sim-type-note').textContent = '成体の容器の目安：' + model.enclosureNote;
+    var note = '成体の容器の目安：' + model.enclosureNote;
+    if (model.enclosureInsufficient) note += '／' + model.enclosureInsufficient;
+    document.getElementById('sim-type-note').textContent = note;
     var tb = document.getElementById('sim-items');
     tb.innerHTML = ''; rows = [];
-    model.items.forEach(function (item, i) {
+    model.items.forEach(function (item) {
       var pr = priceOf(item.productId);
+      var w = val(item.watt), h = val(item.hoursPerDay), d = val(item.dutyCycle), rm = val(item.replaceMonths);
       var tr = document.createElement('tr');
-      var nameCell = pr ? pr.name : '（確認済みの商品なし）';
-      var priceCell = (pr && pr.yen !== null)
+      var priceCell = (pr.yen !== null)
         ? '<span class="ok">' + yen(pr.yen) + '</span><br><span class="meta">確認 ' + (pr.on || '-') + '</span>'
-        : '<span class="ng">未確認</span><br><span class="meta">' + (item.unverifiedReason || '実売価格を確認できていない') + '</span>';
+        : '<span class="ng">価格未確認</span><br><input type="number" class="sim-p" min="0" step="100" placeholder="入力すると加算" aria-label="' + item.role + 'の価格">';
       tr.innerHTML =
         '<td>' + item.role + '</td>' +
-        '<td class="sim-prod">' + nameCell + (item.note ? '<br><span class="meta">' + item.note + '</span>' : '') + '</td>' +
+        '<td class="sim-prod">' + (pr.name || '（商品未選定）') + (item.note ? '<br><span class="meta">' + item.note + '</span>' : '') + '</td>' +
         '<td>' + priceCell + '</td>' +
-        '<td><input type="number" class="sim-w" min="0" step="1" value="' + (item.watt === null ? '' : item.watt) + '" placeholder="未確認" aria-label="' + item.role + 'の消費電力"></td>' +
-        '<td><input type="number" class="sim-h" min="0" max="24" step="1" value="' + (item.hoursPerDay === null ? '' : item.hoursPerDay) + '" placeholder="—" aria-label="' + item.role + 'の使用時間"></td>' +
-        '<td><input type="number" class="sim-d" min="0" max="1" step="0.05" value="' + (item.dutyCycle === null ? '' : item.dutyCycle) + '" placeholder="未確認" aria-label="' + item.role + 'の通電率"></td>' +
-        '<td>' + (item.replaceMonths === null ? '<span class="meta">—</span>' : item.replaceMonths) + '</td>';
+        '<td><input type="number" class="sim-w" min="0" max="2000" step="1" value="' + (w === null ? '' : w) + '" placeholder="未確認" aria-label="' + item.role + 'の消費電力"></td>' +
+        '<td><input type="number" class="sim-h" min="0" max="24" step="1" value="' + (h === null ? '' : h) + '" placeholder="—" aria-label="' + item.role + 'の使用時間"></td>' +
+        '<td><input type="number" class="sim-d" min="0" max="1" step="0.05" value="' + (d === null ? '' : d) + '" placeholder="未確認" aria-label="' + item.role + 'の通電率"></td>' +
+        '<td><input type="number" class="sim-r" min="0" max="240" step="1" value="' + (rm === null ? '' : rm) + '" placeholder="未確認" aria-label="' + item.role + 'の交換サイクル"></td>';
       tb.appendChild(tr);
-      rows.push({ item: item, price: (pr && pr.yen !== null) ? pr.yen : null, tr: tr });
+      rows.push({ item: item, price: pr.yen, tr: tr });
     });
     [].forEach.call(document.querySelectorAll('#sim-items input'), function (el) { el.addEventListener('input', calc); });
   }
 
   function calc() {
-    var unit = num(document.getElementById('sim-unit').value);
-    if (unit === null || unit <= 0) unit = B.unitPriceYen;
-    var initial = 0, initialKnown = 0, initialUnknown = [];
-    var kwh = 0, wattUnknown = [], dutyUnknown = [];
-    var replaceYear = 0, replaceUnknown = [];
+    var unit = clamp(num(document.getElementById('sim-unit').value), 1, 200);
+    if (unit === null) unit = B.unitPriceYen;
+    var verified = 0, verifiedCount = 0, entered = 0, enteredCount = 0, unpriced = [];
+    var kwh = 0, wattUnknown = [], dutyUnknown = [], replaceYear = 0, replaceUnknown = [];
 
     rows.forEach(function (r) {
-      if (r.price !== null) { initial += r.price; initialKnown++; }
-      else initialUnknown.push(r.item.role);
+      var own = r.tr.querySelector('.sim-p');
+      var price = r.price;
+      if (price !== null) { verified += price; verifiedCount++; }
+      else {
+        var v = clamp(num(own && own.value), 0, 10000000);
+        if (v !== null) { entered += v; enteredCount++; price = v; }
+        else unpriced.push(r.item.role);
+      }
 
-      var w = num(r.tr.querySelector('.sim-w').value);
-      var h = num(r.tr.querySelector('.sim-h').value);
-      var d = num(r.tr.querySelector('.sim-d').value);
+      var w = clamp(num(r.tr.querySelector('.sim-w').value), 0, 2000);
+      var h = clamp(num(r.tr.querySelector('.sim-h').value), 0, 24);
+      var d = clamp(num(r.tr.querySelector('.sim-d').value), 0, 1);
       if (w !== null && h !== null) {
-        if (d === null) { dutyUnknown.push(r.item.role); }
-        else { kwh += w * h * B.daysPerMonth * d / 1000; }
+        if (d === null) dutyUnknown.push(r.item.role);
+        else kwh += w * h * B.daysPerMonth * d / 1000;
       } else if (w === null && h !== null && h > 0) {
         wattUnknown.push(r.item.role);
       }
 
-      if (r.item.replaceMonths && r.price !== null) replaceYear += r.price * (12 / r.item.replaceMonths);
-      else if (r.item.replaceMonths && r.price === null) replaceUnknown.push(r.item.role);
+      var rm = clamp(num(r.tr.querySelector('.sim-r').value), 0, 240);
+      if (rm && rm > 0) {
+        if (price !== null) replaceYear += price * (12 / rm);
+        else replaceUnknown.push(r.item.role + '（価格未入力）');
+      }
     });
 
     var elec = kwh * unit;
-    var food = num(document.getElementById('sim-food').value);
-    var cons = num(document.getElementById('sim-consumable').value);
+    var food = clamp(num(document.getElementById('sim-food').value), 0, 1000000);
+    var cons = clamp(num(document.getElementById('sim-consumable').value), 0, 1000000);
     var monthly = elec + (food || 0) + (cons || 0);
     var yearly = monthly * 12 + replaceYear;
+    var subtotal = verified + entered;
+    var complete = unpriced.length === 0 && wattUnknown.length === 0 && dutyUnknown.length === 0;
 
     out.innerHTML =
-      card('初期設備費', yen(initial), '確認済み ' + initialKnown + '/' + rows.length + ' 点の合計') +
-      card('月間消費電力量', kwh.toFixed(2) + ' kWh', '計算できた機材のみ') +
-      card('月間電気代', yen(elec), kwh.toFixed(2) + ' kWh × ' + unit + ' 円/kWh') +
-      card('月間維持費', yen(monthly), '電気代' + (food ? '＋餌代' : '') + (cons ? '＋消耗品代' : '')) +
-      card('年間維持費', yen(yearly), '月間×12＋設備交換費' + yen(replaceYear)) +
-      card('設備交換費（年）', yen(replaceYear), '交換サイクルのある機材のみ');
+      card(complete ? '初期設備費' : '初期設備費の小計', yen(subtotal),
+           '確認済み ' + verifiedCount + '点' + (enteredCount ? '＋入力 ' + enteredCount + '点' : '') +
+           ' / 全' + rows.length + '点' + (unpriced.length ? '・未計上' + unpriced.length + '点' : '')) +
+      card('月間消費電力量', kwh.toFixed(2) + ' kWh', '計算できた機器のみ') +
+      card('月の電気代', yen(elec), kwh.toFixed(2) + ' kWh × ' + unit + ' 円/kWh') +
+      card(complete && food !== null && cons !== null ? '月間維持費' : '月間維持費の小計', yen(monthly),
+           '電気代' + (food ? '＋餌代' : '') + (cons ? '＋消耗品代' : '')) +
+      card(complete && food !== null && cons !== null ? '年間維持費' : '年間維持費の小計', yen(yearly),
+           '月×12＋設備交換費 ' + yen(replaceYear) + '（30日×12か月。365日ではありません）') +
+      card('設備交換費（年）', yen(replaceYear), '交換サイクルを入力した機器のみ');
 
     var miss = [];
-    if (initialUnknown.length) miss.push('初期費用に入っていない設備：' + initialUnknown.join('・'));
-    if (wattUnknown.length) miss.push('消費電力が未入力で電気代に入っていない機材：' + wattUnknown.join('・'));
-    if (dutyUnknown.length) miss.push('通電率が未入力で電気代に入っていない機材：' + dutyUnknown.join('・') + '（サーモスタット制御の機材は、定格で24時間通電した場合と実際の消費量が違います）');
-    if (replaceUnknown.length) miss.push('交換費を計算できていない機材：' + replaceUnknown.join('・'));
+    if (unpriced.length) miss.push('価格が未入力で小計に入っていない設備：' + unpriced.join('・'));
+    if (wattUnknown.length) miss.push('消費電力が未入力で電気代に入っていない機器：' + wattUnknown.join('・'));
+    if (dutyUnknown.length) miss.push('通電率が未入力で電気代に入っていない機器：' + dutyUnknown.join('・') + '（サーモスタット制御の機器は、定格で24時間通電した場合と実際の消費量が違います）');
+    if (replaceUnknown.length) miss.push('交換費を計算できていない機器：' + replaceUnknown.join('・'));
     if (food === null) miss.push('餌代は未入力のため合計に入っていません。');
     if (cons === null) miss.push('消耗品代は未入力のため合計に入っていません。');
+    if (M[current].enclosureInsufficient) miss.push('容器について：' + M[current].enclosureInsufficient);
     miss.push('生体購入費・水道代・診療費は当サイトで確認できる固定値がないため、合計に含めていません。');
-    document.getElementById('sim-missing').innerHTML = '<b>合計に入っていないもの</b><br>' + miss.join('<br>');
+    document.getElementById('sim-missing').innerHTML =
+      '<b>' + (complete ? '合計に入っていないもの' : 'この数字は小計です。合計に入っていないもの') + '</b><br>' + miss.join('<br>');
   }
 
   function card(label, value, note) {

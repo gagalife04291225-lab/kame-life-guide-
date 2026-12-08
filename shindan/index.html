@@ -1487,6 +1487,7 @@ window.loadSpecies = function () {
 window.loadResultAssets = function () {
   return Promise.all([
     window.__loadScriptOnce('../data/products.js?v=b3438e3f2c0e', productDataReady),
+    window.__loadScriptOnce('../data/cost-model.js?v=077dc19bbe3d', function () { return typeof COST_MODELS !== 'undefined'; }),
     window.__loadScriptOnce('../js/starter-kit.js?v=3738557f6e30', kitEngineReady)
   ]);
 };
@@ -1736,16 +1737,29 @@ var OWNER_SPECIES = {
 //   月間kWh = W × 時間/日 × 30日 × 通電率 ÷ 1000、単価 31円/kWh（税込・全国家庭電気製品公正取引協議会）
 // UVBとバスキングの分のみ。消費電力を確認できていないフィルター・保温器具は含まない。
 // 餌代・水道代・生体価格は確認できる値がないため入れない（0円として足さない）。
-var MONTHLY_COST_MAP = {
-  tortoise_dry_small:  { yen: 1406, label: '約¥1,406' },
-  tortoise_dry_large:  { yen: 1406, label: '約¥1,406' },
-  tortoise_forest:     { yen: 1406, label: '約¥1,406' },
-  semi_aquatic_small:  { yen:  848, label: '約¥848' },
-  semi_aquatic_medium: { yen: 1127, label: '約¥1,127' },
-  fully_aquatic:       { yen: 1127, label: '約¥1,127' },
-  japanese_pond:       { yen: 1127, label: '約¥1,127' },
-  box_turtle:          { yen:  848, label: '約¥848' },
+// 金額は data/cost-model.js から実行時に算出する。ここでは対応表だけを持ち、数値を二重に持たない。
+var COST_MODEL_BY_EQUIP = {
+  tortoise_dry_small:  'tortoise_dry',
+  tortoise_dry_large:  'tortoise_dry',
+  tortoise_forest:     'tortoise_humid',
+  semi_aquatic_small:  'aquatic_small',
+  semi_aquatic_medium: 'aquatic_medium',
+  fully_aquatic:       'aquatic_medium',
+  japanese_pond:       'aquatic_medium',
+  box_turtle:          'semi_aquatic',
 };
+var COST_MODEL_BY_ROUTE = {
+  land: 'tortoise_dry', aquatic: 'aquatic_medium',
+  forest: 'semi_aquatic', exotic: 'aquatic_large', all: null,
+};
+// 確認済み分の小計と、消費電力を確認できた機器だけの電気代を返す。
+// 読み込めていない場合は金額を作らず null を返す（0円で埋めない）。
+function costSummaryFor(modelKey) {
+  if (!modelKey) return null;
+  if (typeof summarizeModel !== 'function' || typeof PRODUCTS === 'undefined') return null;
+  return summarizeModel(modelKey, PRODUCTS);
+}
+function fmtYen(n) { return '¥' + Number(n).toLocaleString('ja-JP'); }
 
 // ===== Phase 7-C Step 2-A: 購入障壁除去バッジテーブル =====
 // equipmentKey / difficulty / size から最大3つ選ぶ
@@ -2439,7 +2453,7 @@ function renderStarterKitV2(sp) {
     difficulty:   sp.difficulty || '',
     lifespan:     sp.lifespanEvidence ? sp.coreSpecs.lifespan : (LIFESPAN_DATA[sp.name] || ''),
     lifespanLabel: sp.lifespanEvidence ? '寿命の資料' : '寿命目安',
-    // monthlyCost omitted — 表示側が MONTHLY_COST_MAP（data/cost-model.js 由来）を引く
+    // monthlyCost omitted — 表示側が data/cost-model.js の summarizeModel から算出する
   };
 
   // Delegate all rendering + GA4 to V2 engine
@@ -3558,16 +3572,14 @@ function showResult(sp, pct, runners, restored) {
     }
 
     // ── 費用テキスト ─────────────────────────────────────────
-    var monthlyData = (equipKey && MONTHLY_COST_MAP[equipKey]) ? MONTHLY_COST_MAP[equipKey] : null;
-    var monthlyText = monthlyData ? monthlyData.label + '/月' : '確認中';
-    // 初期設備費も data/cost-model.js の確認済み商品で一式そろえた場合の金額に統一する。
-    // 確認済みの商品だけでは一式がそろわないルートは金額を出さず、その旨を表示する。
-    var INIT_FALLBACK = {
-      land:    '¥63,589', aquatic: '¥33,967',
-      forest:  '¥48,466', exotic:  '確認済みの商品だけでは一式そろいません',
-      all:     '飼育タイプで変わります'
-    };
-    var initText = INIT_FALLBACK[routeId] || INIT_FALLBACK['all'];
+    var costSum = costSummaryFor(equipKey && COST_MODEL_BY_EQUIP[equipKey]);
+    var monthlyText = costSum ? '約' + fmtYen(costSum.monthlyElectricityYen) + '/月' : '確認中';
+    // 初期設備費も data/cost-model.js から算出する。確認済み分の小計であることを明示し、
+    // 未計上の設備がある場合は点数を添える。算出できない場合は金額を作らない。
+    var routeSum = costSummaryFor(COST_MODEL_BY_ROUTE[routeId]);
+    var initText = routeSum
+      ? fmtYen(routeSum.verifiedSubtotalYen) + (routeSum.unpricedItems.length ? '（未計上' + routeSum.unpricedItems.length + '点）' : '')
+      : '飼育タイプで変わります';
 
     // ── TOP3 必要品 ──────────────────────────────────────────
     var TOP3 = {
@@ -3589,10 +3601,10 @@ function showResult(sp, pct, runners, restored) {
         '<div class="res-rev-box-title">この子を迎える前に知っておきたいこと</div>' +
         '<div class="res-rev-metrics">' +
           '<div class="res-rev-metric"><div class="res-rev-metric-label">難易度</div><div class="res-rev-metric-value">' + getDiffLabelDisplay() + '</div></div>' +
-          '<div class="res-rev-metric"><div class="res-rev-metric-label">初期設備費</div><div class="res-rev-metric-value">' + initText + '</div></div>' +
-          '<div class="res-rev-metric"><div class="res-rev-metric-label">月の電気代</div><div class="res-rev-metric-value">' + monthlyText + '</div></div>' +
+          '<div class="res-rev-metric"><div class="res-rev-metric-label">初期設備費（小計）</div><div class="res-rev-metric-value">' + initText + '</div></div>' +
+          '<div class="res-rev-metric"><div class="res-rev-metric-label">月の電気代（確認済み機器のみ）</div><div class="res-rev-metric-value">' + monthlyText + '</div></div>' +
         '</div>' +
-        '<p class="res-rev-cost-note">初期設備費は当サイトが実売を確認できた商品で一式そろえた場合、電気代はUVBとバスキングの消費電力を31円/kWhで計算した分です。最低額ではありません。生体価格・餌代・水道代・診療費は確認できる値がないため含めていません。<a href="../cost-simulator.html">自分の条件で計算する</a></p>' +
+        '<p class="res-rev-cost-note">初期設備費はいずれも当サイトが実売を確認できた設備だけを足した小計で、一式の総額ではありません。電気代はUVBとバスキングの消費電力を31円/kWhで計算した分です。最低額ではありません。生体価格・餌代・水道代・診療費は確認できる値がないため含めていません。<a href="../cost-simulator.html">自分の条件で計算する</a></p>' +
         '<div class="res-rev-top3-title">先に確認する用品</div>' +
         '<ul class="res-rev-top3-list">' +
           top3.map(function(item, i) {

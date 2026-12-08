@@ -46,7 +46,7 @@ function harness({url='https://kamelifeguide.com/shindan/', old=false}={}){
   createElement:t=>new Node(t),createDocumentFragment:()=>new Node('frag'),addEventListener(){},
   head:{appendChild(s){
     attempts.push(s.src);
-    const bare=s.src.split('?')[0]; assert.ok(['species.js','../data/products.js','../js/starter-kit.js'].includes(bare),s.src);
+    const bare=s.src.split('?')[0]; assert.ok(['species.js','../data/products.js','../data/cost-model.js','../js/starter-kit.js'].includes(bare),s.src);
     queueMicrotask(()=>{
       vm.runInContext(read(bare==='species.js'?'shindan/species.js':bare.slice(3)),ctx);
       if(bare==='../js/starter-kit.js')ctx.mountStarterKit=(options,id)=>{doc.getElementById(id).innerHTML=ctx.renderStarterKitHtmlV2(options.equipmentKey,options)};

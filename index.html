@@ -1241,6 +1241,18 @@
     display:flex;justify-content:center;gap:8px;
     flex-wrap:wrap;margin-bottom:36px;
   }
+  /* 320px では「Essential — 最低限、安心して始める構成」がピル幅を超え、
+     親の .cost-sim が overflow:hidden のため文字が切れていた。
+     狭い画面では折り返して全文を読めるようにする（広い画面のピル表示は維持）。 */
+  @media(max-width:430px){
+    .csim-tiers{flex-direction:column;align-items:stretch;gap:6px;}
+    .csim-tier{
+      white-space:normal;max-width:100%;
+      border-radius:12px;align-items:flex-start;
+      line-height:1.6;text-align:left;
+    }
+    .csim-tier .csim-tier-dot{margin-top:.45em;flex-shrink:0;}
+  }
   .csim-tier{
     display:inline-flex;align-items:center;gap:6px;
     background:rgba(255,255,255,.038);
@@ -2459,15 +2471,15 @@ body.klg-home{--home-reading-font:"Yu Gothic UI","Meiryo","Hiragino Sans","Noto 
       <div class="csim-card">
         <div class="csim-costs">
           <div class="csim-cost-item">
-            <div class="csim-cost-label">初期設備費（確認済みの商品で一式）</div>
-            <div class="csim-cost-val">¥17,054</div>
+            <div class="csim-cost-label">初期設備費（確認済み分の小計）</div>
+            <div class="csim-cost-val">小型水棲ガメ ¥17,054（未計上2点）</div>
           </div>
           <div class="csim-cost-item">
-            <div class="csim-cost-label">月の電気代（31円/kWh）</div>
-            <div class="csim-cost-val">¥848</div>
+            <div class="csim-cost-label">月の電気代（確認できた機器のみ・31円/kWh）</div>
+            <div class="csim-cost-val">約¥848</div>
           </div>
         </div>
-        <p class="csim-cost-note">当サイトが実売を確認できた商品で小型水棲ガメの一式をそろえた場合です。最低額ではありません。電気代はUVBとバスキングの消費電力から計算した分で、消費電力を確認できていないフィルター・保温器具は含みません。生体価格・水道代・診療費は確認できる値がないため入れていません。<a href="cost-simulator.html">自分の条件で計算する</a></p>
+        <p class="csim-cost-note">当サイトが実売を確認できた商品で小型水棲ガメの一式をそろえた場合です。最低額ではありません。電気代は消費電力をメーカー公式で確認できた機器だけを計算した分で、<b>月の総額ではありません</b>（確認できていない機器は入っていません）。生体価格・水道代・診療費は確認できる値がないため入れていません。<a href="cost-simulator.html">自分の条件で計算する</a></p>
         <p class="csim-examples"><strong>代表種：</strong>ミシシッピニオイガメ、クサガメ</p>
         <p class="csim-reassure">ミシシッピニオイガメは、体格に合うなら子ガメのうちは45cm水槽から始めることもできます。成長に合わせて広さを見直しましょう。当サイトでは、成体1匹なら60cm以上、クサガメの成体メスなら90cm以上を目安にしています。</p>
       </div>
@@ -2476,15 +2488,15 @@ body.klg-home{--home-reading-font:"Yu Gothic UI","Meiryo","Hiragino Sans","Noto 
       <div class="csim-card">
         <div class="csim-costs">
           <div class="csim-cost-item">
-            <div class="csim-cost-label">初期設備費（確認済みの商品で一式）</div>
-            <div class="csim-cost-val">¥48,466</div>
+            <div class="csim-cost-label">初期設備費（確認済み分の小計）</div>
+            <div class="csim-cost-val">半水棲ガメ・ハコガメ ¥46,166（未計上3点）</div>
           </div>
           <div class="csim-cost-item">
-            <div class="csim-cost-label">月の電気代（31円/kWh）</div>
-            <div class="csim-cost-val">¥848</div>
+            <div class="csim-cost-label">月の電気代（確認できた機器のみ・31円/kWh）</div>
+            <div class="csim-cost-val">約¥848</div>
           </div>
         </div>
-        <p class="csim-cost-note">当サイトが実売を確認できた商品で半水棲ガメ・ハコガメの一式をそろえた場合です。最低額ではありません。電気代はUVBとバスキングの消費電力から計算した分で、消費電力を確認できていないフィルター・保温器具は含みません。生体価格・水道代・診療費は確認できる値がないため入れていません。<a href="cost-simulator.html">自分の条件で計算する</a></p>
+        <p class="csim-cost-note">当サイトが実売を確認できた商品で半水棲ガメ・ハコガメの一式をそろえた場合です。最低額ではありません。電気代は消費電力をメーカー公式で確認できた機器だけを計算した分で、<b>月の総額ではありません</b>（確認できていない機器は入っていません）。生体価格・水道代・診療費は確認できる値がないため入れていません。<a href="cost-simulator.html">自分の条件で計算する</a></p>
         <p class="csim-examples"><strong>代表種：</strong>ミツユビハコガメ、トウブハコガメ</p>
         <p class="csim-reassure">半陸棲・半水棲で、水場と陸場の両方が必要です。温度・湿度の管理が重要ですが、適切な環境を作れば長く付き合える種です。</p>
       </div>
@@ -2493,15 +2505,15 @@ body.klg-home{--home-reading-font:"Yu Gothic UI","Meiryo","Hiragino Sans","Noto 
       <div class="csim-card">
         <div class="csim-costs">
           <div class="csim-cost-item">
-            <div class="csim-cost-label">初期設備費（確認済みの商品で一式）</div>
-            <div class="csim-cost-val">¥63,589</div>
+            <div class="csim-cost-label">初期設備費（確認済み分の小計）</div>
+            <div class="csim-cost-val">乾燥系リクガメ ¥61,289（未計上3点）</div>
           </div>
           <div class="csim-cost-item">
-            <div class="csim-cost-label">月の電気代（31円/kWh）</div>
-            <div class="csim-cost-val">¥1,406</div>
+            <div class="csim-cost-label">月の電気代（確認できた機器のみ・31円/kWh）</div>
+            <div class="csim-cost-val">約¥1,406</div>
           </div>
         </div>
-        <p class="csim-cost-note">当サイトが実売を確認できた商品で乾燥系リクガメの一式をそろえた場合です。最低額ではありません。電気代はUVBとバスキングの消費電力から計算した分で、消費電力を確認できていないフィルター・保温器具は含みません。生体価格・水道代・診療費は確認できる値がないため入れていません。<a href="cost-simulator.html">自分の条件で計算する</a></p>
+        <p class="csim-cost-note">当サイトが実売を確認できた商品で乾燥系リクガメの一式をそろえた場合です。最低額ではありません。電気代は消費電力をメーカー公式で確認できた機器だけを計算した分で、<b>月の総額ではありません</b>（確認できていない機器は入っていません）。生体価格・水道代・診療費は確認できる値がないため入れていません。<a href="cost-simulator.html">自分の条件で計算する</a></p>
         <p class="csim-examples"><strong>代表種：</strong>ヘルマンリクガメ、ギリシャリクガメ</p>
         <p class="csim-reassure">UVBライト・バスキングライト・保温器具が必要で初期費用は高めです。ただし一式揃えれば数十年の長期飼育ができる、育てがいのあるタイプです。</p>
       </div>

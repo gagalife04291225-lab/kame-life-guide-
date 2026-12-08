@@ -65,7 +65,54 @@ const PRICE_STATUS = {
 };
 
 // メーカー公式の標準小売価格（実売価格とは別物として持つ）
+const MAKER_SPECS = {
+  // すべて GEX 公式製品ページで 2026-12-08 に確認した値。
+  heater_gex_heatnavi_160: {
+    name: 'GEX NEW セーフカバー ヒートナビ 160',
+    watt: 160, wattSourceText: '160Wヒーターの一体型温度可変式ヒーターです。（本文。表に「定格消費電力」のラベルは無い）',
+    suitableWaterL: 64, suitableSourceText: '適合水槽：水容量約64L以下',
+    controlRange: '15〜32℃', thermostatBuiltIn: true,
+    sourceUrl: 'https://product.gex-fp.co.jp/fish/?m=ProductListDetail&cid=351&id=1330',
+    confirmedOn: '2026-12-08',
+    note: 'サーモスタット一体型のため別売サーモは不要。定格160Wは連続通電時の値で、' +
+          '実際は設定水温に達すると断続する。通電率は未確認なので、24時間連続として計算しない。',
+  },
+  filter_canister_xl: {
+    name: 'GEX メガパワー 6090 外部フィルター',
+    watt: 10, wattSourceText: '消費電力：10W(50Hz)/9W(60Hz)',
+    suitableTank: '60〜90cm水槽用',
+    makerElectricityExample: '1日当たり電気代 約6円(50Hz)、約5.4円(60Hz)',
+    sourceUrl: 'https://product.gex-fp.co.jp/fish/?m=ProductListDetail&cid=342&id=253',
+    confirmedOn: '2026-12-08',
+    note: '10W×24時間＝0.24kWh。25円/kWhで6円となり、メーカー表示の「約6円(50Hz)」と一致する。' +
+          '当サイトは31円/kWhで統一するため月あたり223.2円として扱う。',
+  },
+  uvb_mvb_100: {
+    name: 'GEX エキゾテラ ソーラーグローUV 80W（PT2334）',
+    watt: 80, wattSourceText: '定格消費電力 80W',
+    combinedUvbAndBasking: true,
+    combinedSourceText: 'これだけでUVB&バスキング! / 最適な紫外線(UV)を照射すると同時に、バスキングエリアを作ることができるランプです。',
+    replaceMonths: 12, replaceSourceText: 'ランプの定格寿命は約3000時間です。1年を目安に交換することをおすすめします。（FAQ）',
+    listPriceExTaxYen: 9460,
+    sourceUrl: 'https://product.gex-fp.co.jp/exoterra/?m=ProductListDetail&cid=402&id=1697',
+    confirmedOn: '2026-12-08',
+    note: '水銀灯でUVBと熱を兼ねる。別にバスキングライトを足すと二重計上になる。',
+  },
+};
+
 const MAKER_LIST_PRICES = {
+  uvb_mvb_100: {
+    productId: 'uvb_mvb_100',
+    name: 'GEX エキゾテラ ソーラーグローUV 80W（PT2334）',
+    listPriceExTaxYen: 9460,
+    taxIncluded: false,
+    watt: 80,
+    replaceMonths: 12,
+    replaceSourceText: 'ランプの定格寿命は約3000時間です。1年を目安に交換することをおすすめします。',
+    sourceUrl: 'https://product.gex-fp.co.jp/exoterra/?m=ProductListDetail&cid=402&id=1697',
+    confirmedOn: '2026-12-08',
+    note: 'UVBとバスキングを兼ねる水銀灯。別途バスキングライトを足さない。',
+  },
   uvb_compact: {
     productId: 'uvb_compact',
     name: 'GEX エキゾテラ レプタイルUVB100 26W（PT2187）',
@@ -89,9 +136,10 @@ const MAKER_LIST_PRICES = {
 // 3. 飼育タイプ別の設備モデル
 // ─────────────────────────────────────────────
 // items[].productId は data/products.js の id。価格はそこから引く（二重管理しない）。
-// watt / hoursPerDay / dutyCycle は、確認できたものだけ数値を入れる。
-// 確認できないものは null にし、シミュレーターで読者に入力してもらう。
-// 「費用を安く見せるために必要な設備を外す」ことはしない。必要なら null のまま載せる。
+// 価格が未確認の設備も **一覧から外さない**。外すと必要な設備を省いたように見え、
+// 合計も実態より安く見えるため、`価格未確認` として残し、合計には入れない。
+// watt / hoursPerDay / dutyCycle は確認できたものだけ数値を入れる。null はシミュレーターで入力してもらう。
+// replaceMonths も根拠のあるものだけ。根拠がないものは null にして入力式にする。
 
 const COST_MODELS = {
   aquatic_small: {
@@ -99,13 +147,15 @@ const COST_MODELS = {
     examples: 'ミシシッピニオイガメ・カブトニオイガメ',
     enclosureNote: '成体1匹は60cm以上が当サイトの目安（幼体は体格に合えば45cmから）',
     items: [
-      { role: '水槽',         productId: 'tank_60',                   watt: null, hoursPerDay: null, dutyCycle: null, replaceMonths: null },
-      { role: 'フィルター',   productId: 'filter_small',              watt: null, hoursPerDay: 24,   dutyCycle: 1,    replaceMonths: null },
-      { role: 'UVBライト',    productId: 'uvb_compact',               watt: 26,   hoursPerDay: 12,   dutyCycle: 1,    replaceMonths: 12 },
-      { role: 'バスキング',   productId: 'basking_halogen_50w',       watt: 50,   hoursPerDay: 12,   dutyCycle: 1,    replaceMonths: null },
-      { role: '水中ヒーター', productId: 'heater_gex_heatnavi_160',   watt: null, hoursPerDay: 24,   dutyCycle: null, replaceMonths: null },
-      { role: '温度計',       productId: 'thermometer_dual_probe',    watt: null, hoursPerDay: null, dutyCycle: null, replaceMonths: null },
-      { role: 'シェルター',   productId: 'shelter_small',             watt: null, hoursPerDay: null, dutyCycle: null, replaceMonths: null },
+      { role: '水槽',           productId: 'tank_60' },
+      { role: 'フィルター',     productId: 'filter_small',               hoursPerDay: 24, dutyCycle: 1 },
+      { role: 'UVBライト',      productId: 'uvb_compact',   watt: 26,    hoursPerDay: 12, dutyCycle: 1, replaceMonths: 12, replaceSource: 'maker' },
+      { role: '照明器具（ソケット）', productId: 'fixture_exoterra_light_dome_14' },
+      { role: 'バスキングライト', productId: 'basking_halogen_50w', watt: 50, hoursPerDay: 12, dutyCycle: 1 },
+      { role: '水中ヒーター',   productId: 'heater_gex_heatnavi_160', watt: 160, hoursPerDay: 24, note: 'メーカー適合水量64L以下。60cm水槽（約57L）に適合。サーモ一体型のため別売サーモは不要。通電率は未確認' },
+      { role: '水温計',         productId: 'thermometer_dual_probe' },
+      { role: '陸場・水入れ',   productId: 'waterdish_zoomed_ramp_bowl' },
+      { role: 'シェルター',     productId: 'shelter_small' },
     ],
   },
   aquatic_medium: {
@@ -113,13 +163,16 @@ const COST_MODELS = {
     examples: 'クサガメ・ニホンイシガメ・ヤエヤマイシガメ（成体）',
     enclosureNote: '成体は90cm以上が当サイトの目安',
     items: [
-      { role: '水槽',         productId: 'tank_90',                   watt: null, hoursPerDay: null, dutyCycle: null, replaceMonths: null },
-      { role: 'フィルター',   productId: 'filter_canister_xl',        watt: null, hoursPerDay: 24,   dutyCycle: 1,    replaceMonths: null },
-      { role: 'UVBライト',    productId: 'uvb_compact',               watt: 26,   hoursPerDay: 12,   dutyCycle: 1,    replaceMonths: 12 },
-      { role: 'バスキング',   productId: 'basking_75w',               watt: 75,   hoursPerDay: 12,   dutyCycle: 1,    replaceMonths: null },
-      { role: '水中ヒーター', productId: 'heater_gex_heatnavi_160',   watt: null, hoursPerDay: 24,   dutyCycle: null, replaceMonths: null },
-      { role: '温度計',       productId: 'thermometer_dual_probe',    watt: null, hoursPerDay: null, dutyCycle: null, replaceMonths: null },
-      { role: 'シェルター',   productId: 'shelter_medium',            watt: null, hoursPerDay: null, dutyCycle: null, replaceMonths: null },
+      { role: '水槽',           productId: 'tank_90' },
+      { role: 'フィルター',     productId: 'filter_canister_xl', watt: 10, hoursPerDay: 24, dutyCycle: 1, note: 'メーカー公式 10W(50Hz)/9W(60Hz)・60〜90cm水槽用。ここでは50Hzの10Wで計算' },
+      { role: 'ろ材（交換分）', productId: 'media_gex_6090_set' },
+      { role: 'UVBライト',      productId: 'uvb_compact',   watt: 26,    hoursPerDay: 12, dutyCycle: 1, replaceMonths: 12, replaceSource: 'maker' },
+      { role: '照明器具（ソケット）', productId: 'fixture_exoterra_light_dome_14' },
+      { role: 'バスキングライト', productId: 'basking_75w',  watt: 75,   hoursPerDay: 12, dutyCycle: 1 },
+      { role: '水中ヒーター×2', productId: 'heater_gex_heatnavi_160', qty: 2, watt: 160, hoursPerDay: 24, note: '1本あたりのメーカー適合水量は約64L以下。90cm水槽は1本では足りないため2本で分担する（1本が故障しても水温が落ちきらない利点もある）。合算した適合水量はメーカーが示した値ではない。実際の水深で必要本数は変わるので、足りなければ本数を増やすか上位機種にする' },
+      { role: '水温計',         productId: 'thermometer_dual_probe' },
+      { role: '陸場・水入れ',   productId: 'waterdish_zoomed_ramp_bowl' },
+      { role: 'シェルター',     productId: 'shelter_medium' },
     ],
   },
   aquatic_large: {
@@ -127,12 +180,15 @@ const COST_MODELS = {
     examples: 'ジーベンロックナガクビガメ・スッポン（成体）',
     enclosureNote: '成体は120cm級が当サイトの目安。水量とろ過能力に余裕を持たせる',
     items: [
-      { role: '水槽',         productId: null,                        watt: null, hoursPerDay: null, dutyCycle: null, replaceMonths: null, unverifiedReason: '120cm級水槽の実売価格を確認済み商品に持っていない' },
-      { role: 'フィルター',   productId: 'filter_canister_premium',   watt: null, hoursPerDay: 24,   dutyCycle: 1,    replaceMonths: null },
-      { role: 'UVBライト',    productId: 'uvb_mvb_100',               watt: 80,   hoursPerDay: 12,   dutyCycle: 1,    replaceMonths: 12 },
-      { role: 'バスキング',   productId: 'basking_100w',              watt: 100,  hoursPerDay: 12,   dutyCycle: 1,    replaceMonths: null },
-      { role: '水中ヒーター', productId: 'heater_gex_heatnavi_160',   watt: null, hoursPerDay: 24,   dutyCycle: null, replaceMonths: null },
-      { role: '温度計',       productId: 'thermometer_dual_probe',    watt: null, hoursPerDay: null, dutyCycle: null, replaceMonths: null },
+      { role: '水槽',           productId: 'tank_120_aqua' },
+      { role: 'フィルター',     productId: 'filter_canister_premium',    hoursPerDay: 24, dutyCycle: 1 },
+      { role: 'ろ材（交換分）', productId: 'media_eheim_2217_fine' },
+      // ソーラーグローUVは水銀灯でUVBと熱を兼ねる。別途バスキングライトを足すと二重計上になる。
+      { role: 'UVB兼バスキング', productId: 'uvb_mvb_100', watt: 80, hoursPerDay: 12, dutyCycle: 1, replaceMonths: 12, replaceSource: 'maker', note: 'メーカー公式「これだけでUVB&バスキング!」。別途バスキングライトは足さない' },
+      { role: '照明器具（ソケット）', productId: 'fixture_exoterra_light_dome_14' },
+      { role: '水中ヒーター×2', productId: 'heater_gex_heatnavi_160', qty: 2, watt: 160, hoursPerDay: 24, note: '1本あたりのメーカー適合水量は約64L以下。120cm水槽は満水で約205Lあり、2本でも満水分はまかなえない。カメ飼育では満水にしないため、実際の水深に合わせて本数を増やすか、ヒートナビ220（220W・約110L以下）などの上位機種にする' },
+      { role: '水温計',         productId: 'thermometer_dual_probe' },
+      { role: '陸場・水入れ',   productId: 'waterdish_zoomed_ramp_bowl' },
     ],
   },
   semi_aquatic: {
@@ -140,14 +196,16 @@ const COST_MODELS = {
     examples: 'ミツユビハコガメ・トウブハコガメ',
     enclosureNote: '成体は90cm級〜（床面積優先）が当サイトの目安',
     items: [
-      { role: 'ケージ',       productId: 'enclosure_kayuso_90',       watt: null, hoursPerDay: null, dutyCycle: null, replaceMonths: null },
-      { role: 'UVBライト',    productId: 'uvb_compact',               watt: 26,   hoursPerDay: 12,   dutyCycle: 1,    replaceMonths: 12 },
-      { role: 'バスキング',   productId: 'basking_halogen_50w',       watt: 50,   hoursPerDay: 12,   dutyCycle: 1,    replaceMonths: null },
-      { role: 'パネルヒーター', productId: 'heater_panel_60',         watt: null, hoursPerDay: 24,   dutyCycle: null, replaceMonths: null },
-      { role: 'サーモスタット', productId: 'thermostat_kotobuki_hydra', watt: null, hoursPerDay: null, dutyCycle: null, replaceMonths: null },
-      { role: '床材',         productId: 'substrate_gex_terrarium_soil', watt: null, hoursPerDay: null, dutyCycle: null, replaceMonths: 3 },
-      { role: 'シェルター',   productId: 'shelter_medium',            watt: null, hoursPerDay: null, dutyCycle: null, replaceMonths: null },
-      { role: '温度計',       productId: 'thermometer_dual_probe',    watt: null, hoursPerDay: null, dutyCycle: null, replaceMonths: null },
+      { role: 'ケージ',         productId: 'enclosure_kayuso_90' },
+      { role: 'UVBライト',      productId: 'uvb_compact',   watt: 26,    hoursPerDay: 12, dutyCycle: 1, replaceMonths: 12, replaceSource: 'maker' },
+      { role: '照明器具（ソケット）', productId: 'fixture_exoterra_light_dome_14' },
+      { role: 'バスキングライト', productId: 'basking_halogen_50w', watt: 50, hoursPerDay: 12, dutyCycle: 1 },
+      { role: 'パネルヒーター', productId: 'heater_panel_60',            hoursPerDay: 24 },
+      { role: 'サーモスタット', productId: 'thermostat_kotobuki_hydra' },
+      { role: '床材',           productId: 'substrate_gex_terrarium_soil' },
+      { role: '温湿度計',       productId: 'thermometer_digital' },
+      { role: '水入れ',         productId: 'waterdish_zoomed_ramp_bowl' },
+      { role: 'シェルター',     productId: 'shelter_medium' },
     ],
   },
   tortoise_dry: {
@@ -155,34 +213,54 @@ const COST_MODELS = {
     examples: 'ロシアリクガメ・ヘルマンリクガメ・ギリシャリクガメ',
     enclosureNote: '成体は90〜120cm級が当サイトの目安（種により異なる）',
     items: [
-      { role: 'ケージ',       productId: 'enclosure_kayuso_90',       watt: null, hoursPerDay: null, dutyCycle: null, replaceMonths: null },
-      { role: 'UVBライト',    productId: 'uvb_t5_desert_12',          watt: 26,   hoursPerDay: 12,   dutyCycle: 1,    replaceMonths: 12 },
-      { role: 'バスキング',   productId: 'basking_100w',              watt: 100,  hoursPerDay: 12,   dutyCycle: 1,    replaceMonths: null },
-      { role: '保温',         productId: 'heater_radiant_panel',      watt: null, hoursPerDay: 24,   dutyCycle: null, replaceMonths: null },
-      { role: 'サーモスタット', productId: 'thermostat_digital',      watt: null, hoursPerDay: null, dutyCycle: null, replaceMonths: null },
-      { role: '床材',         productId: 'substrate_grassland_mix',   watt: null, hoursPerDay: null, dutyCycle: null, replaceMonths: 3 },
-      { role: 'シェルター',   productId: 'shelter_medium',            watt: null, hoursPerDay: null, dutyCycle: null, replaceMonths: null },
-      { role: '温度計',       productId: 'thermometer_dual_probe',    watt: null, hoursPerDay: null, dutyCycle: null, replaceMonths: null },
-      { role: 'カルシウム剤', productId: 'supplement_calcium_d3',     watt: null, hoursPerDay: null, dutyCycle: null, replaceMonths: 6 },
+      { role: 'ケージ',         productId: 'enclosure_kayuso_90' },
+      { role: 'UVBライト',      productId: 'uvb_t5_desert_12', watt: 26, hoursPerDay: 12, dutyCycle: 1 },
+      { role: '照明器具（ソケット）', productId: 'fixture_exoterra_light_dome_14' },
+      { role: 'バスキングライト', productId: 'basking_100w', watt: 100,  hoursPerDay: 12, dutyCycle: 1 },
+      { role: '保温（暖突）',   productId: 'heater_radiant_panel',       hoursPerDay: 24 },
+      { role: 'サーモスタット', productId: 'thermostat_digital' },
+      { role: '床材',           productId: 'substrate_grassland_mix' },
+      { role: '温湿度計',       productId: 'thermometer_digital' },
+      { role: '水入れ・餌入れ', productId: 'waterdish_zoomed_ramp_bowl' },
+      { role: 'シェルター',     productId: 'shelter_medium' },
+      { role: 'カルシウム剤',   productId: 'supplement_calcium_d3' },
     ],
   },
   tortoise_humid: {
     label: '多湿系リクガメ',
-    examples: 'アカアシリクガメ・ヒョウモンガメ',
-    enclosureNote: '成体は120cm規格でも手狭になる種がある。特注・部屋飼い・夏季屋外を検討',
+    examples: 'アカアシリクガメ',
+    enclosureNote: '成体は120cm規格でも手狭。特注・部屋飼い・夏季屋外の組み合わせを検討する',
+    enclosureInsufficient: '掲載しているケージは成体には手狭。終生飼育には特注や部屋飼いが要るため、この金額では足りない',
     items: [
-      { role: 'ケージ',       productId: 'enclosure_kayuso_90',       watt: null, hoursPerDay: null, dutyCycle: null, replaceMonths: null, note: '成体にはこれより大きい容器が必要な種がある' },
-      { role: 'UVBライト',    productId: 'uvb_compact',               watt: 26,   hoursPerDay: 12,   dutyCycle: 1,    replaceMonths: 12 },
-      { role: 'バスキング',   productId: 'basking_100w',              watt: 100,  hoursPerDay: 12,   dutyCycle: 1,    replaceMonths: null },
-      { role: '保温',         productId: 'heater_radiant_panel',      watt: null, hoursPerDay: 24,   dutyCycle: null, replaceMonths: null },
-      { role: 'サーモスタット', productId: 'thermostat_digital',      watt: null, hoursPerDay: null, dutyCycle: null, replaceMonths: null },
-      { role: '床材',         productId: 'substrate_gex_terrarium_soil', watt: null, hoursPerDay: null, dutyCycle: null, replaceMonths: 3 },
-      { role: 'シェルター',   productId: 'shelter_medium',            watt: null, hoursPerDay: null, dutyCycle: null, replaceMonths: null },
-      { role: '温度計',       productId: 'thermometer_dual_probe',    watt: null, hoursPerDay: null, dutyCycle: null, replaceMonths: null },
-      { role: 'カルシウム剤', productId: 'supplement_calcium_d3',     watt: null, hoursPerDay: null, dutyCycle: null, replaceMonths: 6 },
+      { role: 'ケージ',         productId: 'enclosure_tortoise_120' },
+      { role: 'UVBライト',      productId: 'uvb_compact',   watt: 26,    hoursPerDay: 12, dutyCycle: 1, replaceMonths: 12, replaceSource: 'maker' },
+      { role: '照明器具（ソケット）', productId: 'fixture_exoterra_light_dome_14' },
+      { role: 'バスキングライト', productId: 'basking_100w', watt: 100,  hoursPerDay: 12, dutyCycle: 1 },
+      { role: '保温（暖突）',   productId: 'heater_radiant_panel',       hoursPerDay: 24 },
+      { role: 'サーモスタット', productId: 'thermostat_digital' },
+      { role: '床材',           productId: 'substrate_gex_terrarium_soil' },
+      { role: '温湿度計',       productId: 'thermometer_digital' },
+      { role: '水入れ・餌入れ', productId: 'waterdish_zoomed_ramp_bowl' },
+      { role: 'シェルター',     productId: 'shelter_medium' },
+      { role: 'カルシウム剤',   productId: 'supplement_calcium_d3' },
     ],
   },
 };
+
+// 屋外飼育場が前提の種。室内設備一式の金額では終生飼育費を表せないため、
+// 金額ではなくこの注記を出す。
+const OUTDOOR_REQUIRED = {
+  'leopard-tortoise':  '成体は甲長40〜65cm。当サイトの目安は「室内規格超・屋外飼育場＋冬の大空間加温」で、室内ケージ一式の金額では表せません。',
+  'sulcata-tortoise':  '成体は甲長60〜86cm・体重30〜100kg。当サイトの目安は「屋外6畳以上が必須」で、室内ケージ一式の金額では表せません。',
+};
+
+// 根拠が取れていない交換頻度・使用量。確定値として扱わず、読者の入力に回す。
+const REPLACEMENT_UNVERIFIED = [
+  { key: 'substrate',  label: '床材',       reason: 'ケージの床面積と敷く深さで必要量が変わる。販売単位あたり何か月持つかの確定値がない' },
+  { key: 'supplement', label: 'カルシウム剤', reason: '給餌回数と個体の大きさで消費量が変わる。1本あたりの持ち期間の確定値がない' },
+  { key: 'media',      label: 'ろ材',       reason: 'メーカーの交換目安は飼育密度と汚れ方で前後する。確定値として扱わない' },
+  { key: 'basking',    label: 'バスキングライト', reason: '寿命がメーカー公式仕様で確認できていない' },
+];
 
 // ─────────────────────────────────────────────
 // 4. 掲載しない費用（0円として合算しない）
@@ -196,9 +274,61 @@ const UNVERIFIED_COSTS = [
   { key: 'consumable', label: '消耗品代',     reason: 'カルキ抜き・ろ材・掃除用品の交換頻度に確定値がない' },
 ];
 
+// ─────────────────────────────────────────────
+// 5. 集計（各ページ・シミュレーター・テストが同じ関数を使う）
+// ─────────────────────────────────────────────
+// 「確認済み分の小計」と「未計上」を必ず分けて返す。
+// 未確認の価格を 0 円として小計に足さない。
+// complete が false のとき、小計を「一式の総額」として表示してはならない。
+
+function summarizeModel(key, products, unitPrice) {
+  const model = COST_MODELS[key];
+  if (!model) return null;
+  const u = (unitPrice === undefined || unitPrice === null)
+    ? ELECTRICITY_BASIS.unitPriceYen : unitPrice;
+  const r = {
+    key: key, label: model.label,
+    verifiedSubtotalYen: 0, verifiedCount: 0,
+    unpricedItems: [],          // 必要だが価格が未確認の設備（一覧から外さない）
+    monthlyKwh: 0, electricityCountedItems: [], electricityUnknownItems: [],
+    yearlyReplacementYen: 0, replacementUnknownItems: [],
+    totalItems: model.items.length,
+    enclosureInsufficient: model.enclosureInsufficient || null,
+  };
+  for (const it of model.items) {
+    const p = it.productId && products ? products[it.productId] : null;
+    const qty = it.qty || 1;
+    const priced = p && p.rakutenStatus === 'available' && typeof p.rakutenPrice === 'number';
+    if (priced) { r.verifiedSubtotalYen += p.rakutenPrice * qty; r.verifiedCount++; }
+    else r.unpricedItems.push(it.role);
+
+    const w = (it.watt === undefined) ? null : it.watt;
+    const h = (it.hoursPerDay === undefined) ? null : it.hoursPerDay;
+    const d = (it.dutyCycle === undefined) ? null : it.dutyCycle;
+    if (w !== null && h !== null && d !== null) {
+      r.monthlyKwh += monthlyKwh(w * qty, h, d);
+      r.electricityCountedItems.push(it.role);
+    } else if (h !== null) {
+      r.electricityUnknownItems.push(it.role);
+    }
+
+    const rm = (it.replaceMonths === undefined) ? null : it.replaceMonths;
+    if (rm && it.replaceSource === 'maker' && priced) r.yearlyReplacementYen += p.rakutenPrice * qty * (12 / rm);
+    else if (rm && it.replaceSource === 'maker') r.replacementUnknownItems.push(it.role + '（価格未確認）');
+  }
+  r.monthlyKwh = Math.round(r.monthlyKwh * 100) / 100;
+  r.monthlyElectricityYen = Math.round(r.monthlyKwh * u);
+  r.yearlyReplacementYen = Math.round(r.yearlyReplacementYen);
+  r.complete = r.unpricedItems.length === 0
+            && r.electricityUnknownItems.length === 0
+            && !r.enclosureInsufficient;
+  return r;
+}
+
 if (typeof module !== 'undefined' && module.exports) {
   module.exports = {
     ELECTRICITY_BASIS, PRICE_STATUS, MAKER_LIST_PRICES,
-    COST_MODELS, UNVERIFIED_COSTS, monthlyKwh, monthlyElectricityYen,
+    COST_MODELS, UNVERIFIED_COSTS, OUTDOOR_REQUIRED, REPLACEMENT_UNVERIFIED, MAKER_SPECS,
+    monthlyKwh, monthlyElectricityYen, summarizeModel,
   };
 }

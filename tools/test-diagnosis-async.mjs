@@ -11,6 +11,8 @@ const main = scripts.find(source => source.includes('function tryRestoreFromUrl(
 const assets = {
   'species.js': 'shindan/species.js',
   '../data/products.js': 'data/products.js',
+  // 費用の金額を二重に持たないため、診断も data/cost-model.js を読む（2026-12-08）
+  '../data/cost-model.js': 'data/cost-model.js',
   '../js/starter-kit.js': 'js/starter-kit.js',
 };
 

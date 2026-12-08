@@ -142,20 +142,16 @@ console.log('\n[8] 公開ページの費用の数値が正本と一致する');
   vm.createContext(ctx);
   vm.runInContext(readFileSync('data/products.js','utf8').replace(/'use strict';/, '') + ';this.__P=PRODUCTS;', ctx);
   const PROD = ctx.__P;
+  // 許容値はページと同じ関数から作る（テストが独自計算を持つと必ずずれる）
   const allowed = new Set();
-  for (const m of Object.values(cm.COST_MODELS)) {
-    let init = 0, kwh = 0;
-    for (const it of m.items) {
+  for (const key of Object.keys(cm.COST_MODELS)) {
+    const s = cm.summarizeModel(key, PROD);
+    allowed.add(s.verifiedSubtotalYen.toLocaleString('ja-JP'));
+    allowed.add(s.monthlyElectricityYen.toLocaleString('ja-JP'));
+    for (const it of cm.COST_MODELS[key].items) {
       const p = it.productId && PROD[it.productId];
-      if (p && p.rakutenStatus === 'available' && typeof p.rakutenPrice === 'number') {
-        init += p.rakutenPrice;
-        allowed.add(p.rakutenPrice.toLocaleString('ja-JP'));
-      }
-      if (it.watt !== null && it.hoursPerDay !== null && it.dutyCycle !== null)
-        kwh += it.watt * it.hoursPerDay * 30 * it.dutyCycle / 1000;
+      if (p && typeof p.rakutenPrice === 'number') allowed.add(p.rakutenPrice.toLocaleString('ja-JP'));
     }
-    allowed.add(init.toLocaleString('ja-JP'));
-    allowed.add(Math.round(kwh * cm.ELECTRICITY_BASIS.unitPriceYen).toLocaleString('ja-JP'));
   }
   for (const v of Object.values(cm.MAKER_LIST_PRICES)) allowed.add(v.listPriceExTaxYen.toLocaleString('ja-JP'));
 
