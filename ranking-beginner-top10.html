@@ -205,6 +205,11 @@ footer a{color:var(--accent);}
   .hero-score-note{font-size:0.875rem;padding:5px 12px;}
   .article{padding-top:20px;}
 }
+
+/* 用品比較の導線ボタン。guides/small-best-turtles.html と同一の指定を転記する。
+   system.css だけでは padding が付かず、スマホでの高さが30pxになり押しにくい。 */
+.related-links{display:flex;flex-wrap:wrap;gap:10px;margin:24px 0;}
+.rel-btn{display:inline-block;background:#fff;border:1.5px solid #d4c9a8;color:var(--forest);font-size:.88rem;font-weight:700;padding:10px 18px;border-radius:24px;transition:border-color .15s;}
 </style>
   <link rel="icon" href="/favicon.ico" sizes="48x48">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -310,6 +315,16 @@ footer a{color:var(--accent);}
   <p>総合1位はロシアリクガメだが、「水棲ガメを飼いたい」という方には2位のミシシッピニオイガメを強く推奨する。どちらもはじめて飼う方が失敗しにくい理由を、各ランキングカードで詳しく説明する。</p>
 
 
+  <section class="equipment-compare" aria-labelledby="equipment-compare-heading">
+    <h2 id="equipment-compare-heading">飼育用品を比べる</h2>
+    <p>必要な用品は種によって違います。水棲ガメは水槽とフィルターが中心、リクガメはケージと床材が中心です。以下は用品の比較記事です。水槽・ケージの記事にはリクガメ向けも含まれるため、飼う種の用途・サイズに合うかを確認してください。</p>
+    <div class="related-links">
+      <a href="cage-best10.html" class="rel-btn">水槽・ケージの比較</a>
+      <a href="water-filter-best10.html" class="rel-btn">フィルターの比較</a>
+      <a href="uvb-light-best10.html" class="rel-btn">UVBライトの比較</a>
+      <a href="shelter-best10.html" class="rel-btn">シェルターの比較</a>
+    </div>
+  </section>
   <h2>このランキングの採点基準</h2>
   <p>5軸・合計100点で採点した。はじめて飼う方が最も躓く「難易度」を最重視し、日常生活への影響が大きい「においリスク」と「費用」を続けた。</p>
   <div class="criteria-grid">

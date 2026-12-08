@@ -84,6 +84,16 @@ class BeginnerCareSync(unittest.TestCase):
         self.assertEqual(meta, og)
         self.assertEqual(meta, article['description'])
         self.assertIn('成体60cm以上', meta)
+        # 検索結果向けの説明文に、本文の根拠に無い数値・断定を入れない。
+        # 2026-12-08: CTR改善のつもりで「甲長10〜13cm」「においも少ない」「寿命20〜30年以上」
+        # と書いてしまい、本文（5〜12cm／臭腺あり／平均寿命は不明で54年以上の記録）と矛盾した。
+        self.assertIn('5〜12cm', meta)
+        for invented in ('10〜13cm', 'においも少ない', 'においが少ない', '臭わない',
+                         '20〜30年', '30年以上', '平均寿命'):
+            self.assertNotIn(invented, meta)
+        # 説明文に出す甲長・水槽サイズは、本文にも同じ表記で存在すること。
+        for claim in ('5〜12cm', '13.7cm', '成体60cm以上'):
+            self.assertIn(claim, text)
 
     def test_rankings_link_fixed_size_evidence(self):
         for path in PAGES[:2]:
