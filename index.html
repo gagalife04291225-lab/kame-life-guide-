@@ -1855,6 +1855,35 @@ section.cost-sim{ padding:34px 0 36px; }
 
 /* ═══ Phase 3: TOP「引き算の再設計」— 新ブロック分のみ追加 ═══════════ */
 
+/* 費用の2本導線（3入口の直下） */
+.cost-entry{margin:22px 0 10px;}
+.cost-entry-label{
+  font-size:.8rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--accent-dark);text-align:center;margin:0 0 12px;
+}
+.cost-entry-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+.cost-entry-card{
+  display:flex;align-items:flex-start;gap:12px;
+  background:#fff;border:1.5px solid #e4ddc9;border-radius:16px;
+  padding:18px 18px 16px;transition:transform .18s,box-shadow .18s,border-color .18s;
+}
+.cost-entry-card:hover{transform:translateY(-3px);box-shadow:0 10px 26px rgba(13,31,26,.10);border-color:var(--accent);}
+.cost-entry-card--primary{border-color:var(--accent);background:linear-gradient(180deg,#fffaf1,#fff);}
+.cost-entry-icon{font-size:1.6rem;line-height:1;flex-shrink:0;}
+.cost-entry-body{display:block;min-width:0;}
+.cost-entry-title{
+  display:block;font-family:"Playfair Display",serif;font-style:italic;font-weight:600;
+  font-size:1.02rem;color:var(--forest);margin-bottom:4px;line-height:1.35;
+}
+.cost-entry-sub{display:block;font-size:.82rem;color:#5a6b60;line-height:1.65;}
+.cost-entry-cta{display:inline-block;margin-top:8px;font-size:.85rem;font-weight:700;color:var(--forest);}
+@media(max-width:700px){ .cost-entry-grid{grid-template-columns:1fr;} }
+@media(max-width:430px){
+  .cost-entry-card{padding:15px 14px 13px;gap:10px;}
+  .cost-entry-title{font-size:.97rem;}
+  .cost-entry-sub{font-size:.8rem;line-height:1.6;}
+}
+
 /* ④ 3目的入口 — 2列時に3枚目が単独で残らないよう全幅にする */
 @media(min-width:761px) and (max-width:980px){
   .entry-cards-grid > :nth-child(3){grid-column:1/-1;}
@@ -2148,6 +2177,31 @@ body.klg-home{--home-reading-font:"Yu Gothic UI","Meiryo","Hiragino Sans","Noto 
         </div>
       </a>
 
+    </div>
+
+    <!-- 費用の2本導線: 3入口の直下。費用は迷いどころなので専用の入口を置く -->
+    <div class="cost-entry">
+      <p class="cost-entry-label">費用から考える</p>
+      <div class="cost-entry-grid">
+        <a href="cost-simulator.html" class="cost-entry-card cost-entry-card--primary"
+           onclick="(typeof gtag==='function')&amp;&amp;gtag('event','homepage_cost_entry_click',{path:'simulator'})">
+          <span class="cost-entry-icon" aria-hidden="true">🧮</span>
+          <span class="cost-entry-body">
+            <span class="cost-entry-title">飼育費用シミュレーター</span>
+            <span class="cost-entry-sub">飼育タイプを選ぶと、確認済みの商品価格と消費電力から初期設備費と電気代を計算します。単価も使用時間も自分の値に変えられます。</span>
+            <span class="cost-entry-cta">自分の条件で計算する <span aria-hidden="true">→</span></span>
+          </span>
+        </a>
+        <a href="ranking-cost-top10.html" class="cost-entry-card"
+           onclick="(typeof gtag==='function')&amp;&amp;gtag('event','homepage_cost_entry_click',{path:'ranking'})">
+          <span class="cost-entry-icon" aria-hidden="true">📊</span>
+          <span class="cost-entry-body">
+            <span class="cost-entry-title">費用の負担を抑えやすい亀ランキング</span>
+            <span class="cost-entry-sub">初期費用40点を最重視した5軸の採点結果。金額の安い順ではありません。成長に伴う容器の買い替えまで種ごとに書いています。</span>
+            <span class="cost-entry-cta">ランキングを見る <span aria-hidden="true">→</span></span>
+          </span>
+        </a>
+      </div>
     </div>
 
     <!-- 案内人（Phase 46-B/C -> 48-C）: 3入口の直下に1本だけ置く -->
@@ -2479,7 +2533,7 @@ body.klg-home{--home-reading-font:"Yu Gothic UI","Meiryo","Hiragino Sans","Noto 
             <div class="csim-cost-val">約¥848</div>
           </div>
         </div>
-        <p class="csim-cost-note">当サイトが実売を確認できた商品で小型水棲ガメの一式をそろえた場合です。最低額ではありません。電気代は消費電力をメーカー公式で確認できた機器だけを計算した分で、<b>月の総額ではありません</b>（確認できていない機器は入っていません）。生体価格・水道代・診療費は確認できる値がないため入れていません。<a href="cost-simulator.html">自分の条件で計算する</a></p>
+        <p class="csim-cost-note">当サイトが実売を確認できた商品で小型水棲ガメの一式をそろえた場合です。最低額ではありません。電気代は消費電力をメーカー公式で確認できた機器だけを計算した分で、<b>月の総額ではありません</b>（確認できていない機器は入っていません）。水中ヒーターは定格で24時間連続通電した場合の上限として計上しています。サーモスタット制御のため実際の消費はこれより下がります（通電率は<a href="cost-simulator.html">シミュレーター</a>で変えられます）。生体価格・水道代・診療費は確認できる値がないため入れていません。<a href="cost-simulator.html">自分の条件で計算する</a></p>
         <p class="csim-examples"><strong>代表種：</strong>ミシシッピニオイガメ、クサガメ</p>
         <p class="csim-reassure">ミシシッピニオイガメは、体格に合うなら子ガメのうちは45cm水槽から始めることもできます。成長に合わせて広さを見直しましょう。当サイトでは、成体1匹なら60cm以上、クサガメの成体メスなら90cm以上を目安にしています。</p>
       </div>
@@ -2496,7 +2550,7 @@ body.klg-home{--home-reading-font:"Yu Gothic UI","Meiryo","Hiragino Sans","Noto 
             <div class="csim-cost-val">約¥848</div>
           </div>
         </div>
-        <p class="csim-cost-note">当サイトが実売を確認できた商品で半水棲ガメ・ハコガメの一式をそろえた場合です。最低額ではありません。電気代は消費電力をメーカー公式で確認できた機器だけを計算した分で、<b>月の総額ではありません</b>（確認できていない機器は入っていません）。生体価格・水道代・診療費は確認できる値がないため入れていません。<a href="cost-simulator.html">自分の条件で計算する</a></p>
+        <p class="csim-cost-note">当サイトが実売を確認できた商品で半水棲ガメ・ハコガメの一式をそろえた場合です。最低額ではありません。電気代は消費電力をメーカー公式で確認できた機器だけを計算した分で、<b>月の総額ではありません</b>（確認できていない機器は入っていません）。水中ヒーターは定格で24時間連続通電した場合の上限として計上しています。サーモスタット制御のため実際の消費はこれより下がります（通電率は<a href="cost-simulator.html">シミュレーター</a>で変えられます）。生体価格・水道代・診療費は確認できる値がないため入れていません。<a href="cost-simulator.html">自分の条件で計算する</a></p>
         <p class="csim-examples"><strong>代表種：</strong>ミツユビハコガメ、トウブハコガメ</p>
         <p class="csim-reassure">半陸棲・半水棲で、水場と陸場の両方が必要です。温度・湿度の管理が重要ですが、適切な環境を作れば長く付き合える種です。</p>
       </div>
@@ -2513,7 +2567,7 @@ body.klg-home{--home-reading-font:"Yu Gothic UI","Meiryo","Hiragino Sans","Noto 
             <div class="csim-cost-val">約¥1,406</div>
           </div>
         </div>
-        <p class="csim-cost-note">当サイトが実売を確認できた商品で乾燥系リクガメの一式をそろえた場合です。最低額ではありません。電気代は消費電力をメーカー公式で確認できた機器だけを計算した分で、<b>月の総額ではありません</b>（確認できていない機器は入っていません）。生体価格・水道代・診療費は確認できる値がないため入れていません。<a href="cost-simulator.html">自分の条件で計算する</a></p>
+        <p class="csim-cost-note">当サイトが実売を確認できた商品で乾燥系リクガメの一式をそろえた場合です。最低額ではありません。電気代は消費電力をメーカー公式で確認できた機器だけを計算した分で、<b>月の総額ではありません</b>（確認できていない機器は入っていません）。水中ヒーターは定格で24時間連続通電した場合の上限として計上しています。サーモスタット制御のため実際の消費はこれより下がります（通電率は<a href="cost-simulator.html">シミュレーター</a>で変えられます）。生体価格・水道代・診療費は確認できる値がないため入れていません。<a href="cost-simulator.html">自分の条件で計算する</a></p>
         <p class="csim-examples"><strong>代表種：</strong>ヘルマンリクガメ、ギリシャリクガメ</p>
         <p class="csim-reassure">UVBライト・バスキングライト・保温器具が必要で初期費用は高めです。ただし一式揃えれば数十年の長期飼育ができる、育てがいのあるタイプです。</p>
       </div>

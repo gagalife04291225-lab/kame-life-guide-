@@ -44,7 +44,9 @@ for (const [key, rec] of Object.entries(ledger.models)) {
   if (!s) { console.error('未知のモデル: ' + key); process.exit(1); }
   // 金額のすぐ横に未計上の点数を出す（小計であることを数字の近くで示す）
   const unp = s.unpricedItems.length ? `（未計上${s.unpricedItems.length}点）` : '';
-  const want = { subtotal: yen(s.verifiedSubtotalYen) + unp, electricity: '約' + yen(s.monthlyElectricityYen) };
+  // サーモ制御機器を定格24時間連続で計上したモデルは、数値そのものに「上限」と付ける
+  const ub = s.upperBoundItems && s.upperBoundItems.length ? '（上限）' : '';
+  const want = { subtotal: yen(s.verifiedSubtotalYen) + unp, electricity: '約' + yen(s.monthlyElectricityYen) + ub };
   for (const field of ['subtotal', 'electricity']) {
     if (rec[field] !== want[field]) {
       drift.push(`${rec.label} ${field}: 台帳 ${rec[field]} → 算出 ${want[field]}`);

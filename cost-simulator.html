@@ -230,6 +230,8 @@ footer a{color:var(--accent);}
 .sim-prod{max-width:190px;}
 .sim-inputs{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:18px 0;}
 .sim-inputs label{display:flex;flex-direction:column;gap:5px;font-size:0.875rem;font-weight:700;color:var(--forest-deep);}
+.sim-inputs select{font-family:inherit;font-size:.95rem;padding:11px 12px;border:1.5px solid #cfc6ae;border-radius:9px;background:#fff;color:var(--forest-deep);min-height:44px;}
+.sim-inputs select:focus-visible{outline:3px solid var(--accent-dark);outline-offset:2px;}
 .sim-inputs input{font-family:inherit;font-size:.95rem;padding:11px 12px;border:1.5px solid #cfc6ae;border-radius:9px;background:#fff;color:var(--forest-deep);min-height:44px;}
 .sim-inputs input:focus-visible,.sim-table input:focus-visible{outline:3px solid var(--accent-dark);outline-offset:2px;}
 .sim-out{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:18px 0;}
@@ -334,6 +336,22 @@ footer a{color:var(--accent);}
   <div class="sim-out" id="sim-out"></div>
   <p class="sim-note" id="sim-missing"></p>
 
+  <h2>水中ヒーターの選び方（水棲ガメ）</h2>
+  <p>ヒーターの適合は<b>水槽の幅ではなく水容量</b>で決まります。カメ飼育では満水にしないので、実際の水深から水量を出して本数を決めてください。</p>
+  <div class="sim-inputs">
+    <label>水槽（外寸）<select id="sim-tank"></select></label>
+    <label>水深（cm）<input type="number" id="sim-depth" value="25" min="1" max="60" step="1"></label>
+  </div>
+  <div class="sim-out" id="sim-heater"></div>
+  <p class="sim-note" id="sim-heater-note"></p>
+
+  <div class="notpop-box">
+    <div class="notpop-title">メーカー表記（そのまま載せます）</div>
+    <ul class="unv-list" id="sim-maker"></ul>
+    <p><b>複数本で使う場合の注意。</b>1本あたりの適合水量を足し合わせた数字は、メーカーが保証する適合水量ではありません。2本構成は保温能力の選び方のひとつで、<b>1本が故障したときに適温を保てるとは限りません</b>。<b>必要な水深を削ってヒーターの容量に合わせる設計はしないでください。</b>水量に合う機種・本数を選び、足りなければ上位機種にします。</p>
+    <p><b>カメで使うときに確認すること。</b>完全に水没した状態で通電する（空焚きは非常に危険）／フィルターなどで水を撹拌する／本体をしっかり固定する／カメが乗る・かじる・押し動かすことを想定してカバーと設置位置を確認する／水温計を併用して実測する。</p>
+  </div>
+
   <h2>この計算で分かること・分からないこと</h2>
   <p><b>分かること：</b>確認済みの商品で揃えた場合の初期設備費と、消費電力から計算した電気代です。電気代は式と単価を出しているので、自分で検算できます。</p>
   <p><b>分からないこと：</b>生体の価格、水道代、動物病院の診療費は、当サイトで確認できる固定値がありません。餌の量も飼い主ごとに違います。これらを0円として合計に入れると、総額が実態より安く見えてしまうため、合計から外してあります。</p>
@@ -409,7 +427,7 @@ footer a{color:var(--accent);}
 })();
 </script>
 <script src="/data/products.js?v=b3438e3f2c0e"></script>
-<script src="/data/cost-model.js?v=077dc19bbe3d"></script>
+<script src="/data/cost-model.js?v=fedbcf29bb68"></script>
 <script>
 (function () {
   'use strict';
@@ -474,14 +492,18 @@ footer a{color:var(--accent);}
     tb.innerHTML = ''; rows = [];
     model.items.forEach(function (item) {
       var pr = priceOf(item.productId);
+      var qty = item.qty || 1;
+      // 本数のある設備は、価格も消費電力も本数ぶんを初期値にする（160W×2本＝320W）
+      if (pr.yen !== null) pr.yen = pr.yen * qty;
       var w = val(item.watt), h = val(item.hoursPerDay), d = val(item.dutyCycle), rm = val(item.replaceMonths);
+      if (w !== null) w = w * qty;
       var tr = document.createElement('tr');
       var priceCell = (pr.yen !== null)
-        ? '<span class="ok">' + yen(pr.yen) + '</span><br><span class="meta">確認 ' + (pr.on || '-') + '</span>'
+        ? '<span class="ok">' + yen(pr.yen) + '</span><br><span class="meta">確認 ' + (pr.on || '-') + (qty > 1 ? '・' + qty + '本ぶん' : '') + '</span>'
         : '<span class="ng">価格未確認</span><br><input type="number" class="sim-p" min="0" step="100" placeholder="入力すると加算" aria-label="' + item.role + 'の価格">';
       tr.innerHTML =
         '<td>' + item.role + '</td>' +
-        '<td class="sim-prod">' + (pr.name || '（商品未選定）') + (item.note ? '<br><span class="meta">' + item.note + '</span>' : '') + '</td>' +
+        '<td class="sim-prod">' + (pr.name || '（商品未選定）') + (qty > 1 ? ' × ' + qty + '本' : '') + (item.note ? '<br><span class="meta">' + item.note + '</span>' : '') + '</td>' +
         '<td>' + priceCell + '</td>' +
         '<td><input type="number" class="sim-w" min="0" max="2000" step="1" value="' + (w === null ? '' : w) + '" placeholder="未確認" aria-label="' + item.role + 'の消費電力"></td>' +
         '<td><input type="number" class="sim-h" min="0" max="24" step="1" value="' + (h === null ? '' : h) + '" placeholder="—" aria-label="' + item.role + 'の使用時間"></td>' +
@@ -563,6 +585,67 @@ footer a{color:var(--accent);}
     return '<div class="sim-card"><div class="sim-card-label">' + label + '</div>' +
            '<div class="sim-card-val">' + value + '</div>' +
            '<div class="sim-card-note">' + note + '</div></div>';
+  }
+
+  // ── 水中ヒーターの選び方 ─────────────────────────────
+  var TS = (typeof TANK_SPECS !== 'undefined') ? TANK_SPECS : null;
+  var MS = (typeof MAKER_SPECS !== 'undefined') ? MAKER_SPECS : null;
+  if (TS && MS) {
+    var sel = document.getElementById('sim-tank');
+    Object.keys(TS).forEach(function (id) {
+      if (!TS[id].outerW) return;
+      var o = document.createElement('option');
+      o.value = id; o.textContent = TS[id].outerW + 'cm（' + TS[id].outerW + '×' + TS[id].outerD + '×' + TS[id].outerH + 'cm）';
+      sel.appendChild(o);
+    });
+    sel.value = 'tank_90';
+
+    var ml = document.getElementById('sim-maker');
+    [['ヒートナビ160', MS.heater_gex_heatnavi_160], ['ヒートナビ220', MS.heater_gex_heatnavi_220]].forEach(function (pair) {
+      var s = pair[1]; if (!s) return;
+      var li = document.createElement('li');
+      var bits = [];
+      if (s.watt) bits.push('定格' + s.watt + 'W');
+      if (s.suitableWaterL) bits.push('適合水槽：水容量約' + s.suitableWaterL + 'L以下');
+      if (s.usageScopeText) bits.push(s.usageScopeText);
+      if (s.usageEnvText) bits.push(s.usageEnvText);
+      if (s.reptileUse) bits.push('爬虫類への使用可否：' + s.reptileUse);
+      if (s.multipleUnitUse) bits.push('同一水槽での複数使用：' + s.multipleUnitUse);
+      li.innerHTML = '<b>' + pair[0] + '</b> — ' + bits.join(' ／ ');
+      ml.appendChild(li);
+    });
+    if (MS.heater_gex_heatnavi_160 && MS.heater_gex_heatnavi_160.safetyTexts) {
+      MS.heater_gex_heatnavi_160.safetyTexts.forEach(function (x) {
+        var li = document.createElement('li'); li.textContent = x; ml.appendChild(li);
+      });
+    }
+
+    function heaterCalc() {
+      var id = sel.value, spec = TS[id];
+      var depth = clamp(num(document.getElementById('sim-depth').value), 1, spec.outerH || 60);
+      var box = document.getElementById('sim-heater');
+      if (depth === null) { box.innerHTML = ''; document.getElementById('sim-heater-note').textContent = '水深を入力してください。'; return; }
+      var vol = waterVolumeL(spec.outerW, spec.outerD, depth);
+      var n160 = heaterCountFor(vol, MS.heater_gex_heatnavi_160.suitableWaterL);
+      var n220 = heaterCountFor(vol, MS.heater_gex_heatnavi_220.suitableWaterL);
+      var p160 = P.heater_gex_heatnavi_160;
+      var cost160 = (p160 && p160.rakutenStatus === 'available') ? yen(p160.rakutenPrice * n160) : '価格未確認';
+      box.innerHTML =
+        card('実水量', vol + ' L', '外寸 ' + spec.outerW + '×' + spec.outerD + 'cm × 水深' + depth + 'cm') +
+        card('ヒートナビ160（64L以下）', n160 + ' 本', '合計 ' + (160 * n160) + 'W ／ ' + cost160) +
+        card('ヒートナビ220（110L以下）', n220 + ' 本', '合計 ' + (220 * n220) + 'W ／ 価格未確認');
+      var notes = [];
+      notes.push('内寸はメーカーが公表していないため、外寸で計算しています。ガラス厚のぶん実水量はこれより少なくなります。');
+      if (!spec.fullL) notes.push(spec.note || 'この水槽の満水容量はメーカー公表値を確認できていません。');
+      else notes.push('メーカー表記の満水容量は約' + spec.fullL + 'Lです。');
+      if (spec.note && spec.fullL) notes.push(spec.note);
+      notes.push('本数は「実水量 ÷ 1本あたりの適合水量」を切り上げたものです。合算値はメーカーが保証する適合水量ではありません。');
+      notes.push('水深を削ってヒーターの容量に合わせないでください。種に必要な水深を先に決め、それに合う機種・本数を選びます。');
+      document.getElementById('sim-heater-note').innerHTML = notes.join('<br>');
+    }
+    sel.addEventListener('change', heaterCalc);
+    document.getElementById('sim-depth').addEventListener('input', heaterCalc);
+    heaterCalc();
   }
 
   ['sim-unit', 'sim-food', 'sim-consumable'].forEach(function (id) {

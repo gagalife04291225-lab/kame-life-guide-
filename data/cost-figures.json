@@ -11,12 +11,12 @@
     "aquatic_medium": {
       "label": "中型水棲ガメ",
       "subtotal": "¥37,747（未計上3点）",
-      "electricity": "約¥1,350"
+      "electricity": "約¥8,493（上限）"
     },
     "aquatic_large": {
       "label": "大型水棲ガメ",
       "subtotal": "¥43,641（未計上4点）",
-      "electricity": "約¥893"
+      "electricity": "約¥8,035（上限）"
     },
     "semi_aquatic": {
       "label": "半水棲ガメ・ハコガメ",
