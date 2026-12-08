@@ -135,6 +135,9 @@ footer a{color:var(--accent);}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;}
 .real-photo{margin:22px 0;}
 .real-photo img{width:100%;height:auto;border-radius:12px;display:block;}
+/* 写真そのものも飼育記録へ飛べるようにする。見た目は変えない。 */
+.real-photo-link{display:block;text-decoration:none;border-radius:12px;}
+.real-photo-link:focus-visible{outline:3px solid var(--accent-dark);outline-offset:3px;}
 .real-photo figcaption{font-size:0.875rem;color:#5a6b60;line-height:1.7;margin-top:8px;}
 .real-photo figcaption a{color:var(--accent-dark);text-decoration:underline;}
 .sp-card{background:#fff;border:1.5px solid #e4ddc9;border-radius:14px;padding:18px 18px 16px;margin:16px 0;}
@@ -393,7 +396,7 @@ footer a{color:var(--accent);}
     <li><strong>機材を入れた後の広さ</strong>…ヒーター、フィルター、水入れ、隠れ家、床材を入れると、亀が動ける床はかなり減ります</li>
   </ul>
   <figure class="real-photo">
-    <img src="../assets/species/spenglers-leaf-turtle/setup-full.jpg" width="1600" height="1201" loading="lazy" decoding="async" alt="運営者が使っているスペングラーヤマガメ用の60cmガラス水槽。深い床材の上にコルク樹皮、岩、浅い水入れ、温湿度計、植物、照明が入っている">
+    <a class="real-photo-link" href="real-setup-spenglers-leaf-turtle.html"><img src="../assets/species/spenglers-leaf-turtle/setup-full.jpg" width="1600" height="1201" loading="lazy" decoding="async" alt="運営者が使っているスペングラーヤマガメ用の60cmガラス水槽。深い床材の上にコルク樹皮、岩、浅い水入れ、温湿度計、植物、照明が入っている"></a>
     <figcaption>運営者のスペングラーヤマガメ用60cmガラス水槽。床材の上にコルク・岩・水入れ・植物を置くと、歩ける床は見た目よりずっと狭くなります。撮影時期と個体の甲長・性別は記録していません。詳しくは<a href="real-setup-spenglers-leaf-turtle.html">飼育記録</a>へ。</figcaption>
   </figure>
   <p>資料の数字は、最低限を示したものもあれば、成体に十分な広さの目安として書かれたものもあります。<strong>どれも、このサイズで一生足りると保証する数字ではありません。</strong>迷ったら、置き場所が許す範囲で一段大きいほうを選んでください。</p>
