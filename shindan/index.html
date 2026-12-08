@@ -825,6 +825,13 @@ body {
   font-family: var(--font-display);
   line-height: 1.3;
 }
+.res-rev-cost-note {
+  font-size: 0.8125rem;
+  color: #cbd8cd;
+  line-height: 1.8;
+  margin: 10px 0 14px;
+}
+.res-rev-cost-note a { color: #e4c088; text-decoration: underline; }
 .res-rev-top3-title {
   font-size: 0.875rem;
   font-weight: 700;
@@ -1723,15 +1730,21 @@ var OWNER_SPECIES = {
 };
 
 // ===== Phase 7-C Step 2-A: 月額維持費テーブル =====
+// 2026-12-08: 旧値は出典が記録されておらず、公開ページ間で最大10倍食い違っていた
+// （棚卸し: docs/qa/cost-consistency-20261208/README.md）。
+// data/cost-model.js の飼育タイプ別モデルから算出した「月の電気代」に置き換える。
+//   月間kWh = W × 時間/日 × 30日 × 通電率 ÷ 1000、単価 31円/kWh（税込・全国家庭電気製品公正取引協議会）
+// UVBとバスキングの分のみ。消費電力を確認できていないフィルター・保温器具は含まない。
+// 餌代・水道代・生体価格は確認できる値がないため入れない（0円として足さない）。
 var MONTHLY_COST_MAP = {
-  tortoise_dry_small:  { low: 1000,  high: 3000,  label: '¥1,000〜3,000' },
-  tortoise_dry_large:  { low: 2000,  high: 5000,  label: '¥2,000〜5,000' },
-  tortoise_forest:     { low: 1500,  high: 4000,  label: '¥1,500〜4,000' },
-  semi_aquatic_small:  { low: 1000,  high: 2500,  label: '¥1,000〜2,500' },
-  semi_aquatic_medium: { low: 1500,  high: 3500,  label: '¥1,500〜3,500' },
-  fully_aquatic:       { low: 2000,  high: 5000,  label: '¥2,000〜5,000' },
-  japanese_pond:       { low: 1000,  high: 2500,  label: '¥1,000〜2,500' },
-  box_turtle:          { low: 1500,  high: 3000,  label: '¥1,500〜3,000' },
+  tortoise_dry_small:  { yen: 1406, label: '約¥1,406' },
+  tortoise_dry_large:  { yen: 1406, label: '約¥1,406' },
+  tortoise_forest:     { yen: 1406, label: '約¥1,406' },
+  semi_aquatic_small:  { yen:  848, label: '約¥848' },
+  semi_aquatic_medium: { yen: 1127, label: '約¥1,127' },
+  fully_aquatic:       { yen: 1127, label: '約¥1,127' },
+  japanese_pond:       { yen: 1127, label: '約¥1,127' },
+  box_turtle:          { yen:  848, label: '約¥848' },
 };
 
 // ===== Phase 7-C Step 2-A: 購入障壁除去バッジテーブル =====
@@ -2426,7 +2439,7 @@ function renderStarterKitV2(sp) {
     difficulty:   sp.difficulty || '',
     lifespan:     sp.lifespanEvidence ? sp.coreSpecs.lifespan : (LIFESPAN_DATA[sp.name] || ''),
     lifespanLabel: sp.lifespanEvidence ? '寿命の資料' : '寿命目安',
-    // monthlyCost omitted — V2 uses its own default (¥1,000〜3,000)
+    // monthlyCost omitted — 表示側が MONTHLY_COST_MAP（data/cost-model.js 由来）を引く
   };
 
   // Delegate all rendering + GA4 to V2 engine
@@ -3546,11 +3559,13 @@ function showResult(sp, pct, runners, restored) {
 
     // ── 費用テキスト ─────────────────────────────────────────
     var monthlyData = (equipKey && MONTHLY_COST_MAP[equipKey]) ? MONTHLY_COST_MAP[equipKey] : null;
-    var monthlyText = monthlyData ? monthlyData.label + '/月' : '¥1,500〜4,000/月';
+    var monthlyText = monthlyData ? monthlyData.label + '/月' : '確認中';
+    // 初期設備費も data/cost-model.js の確認済み商品で一式そろえた場合の金額に統一する。
+    // 確認済みの商品だけでは一式がそろわないルートは金額を出さず、その旨を表示する。
     var INIT_FALLBACK = {
-      land:    '¥25,000〜¥60,000', aquatic: '¥18,000〜¥45,000',
-      forest:  '¥20,000〜¥50,000', exotic:  '¥30,000〜¥80,000',
-      all:     '¥20,000〜¥60,000'
+      land:    '¥63,589', aquatic: '¥33,967',
+      forest:  '¥48,466', exotic:  '確認済みの商品だけでは一式そろいません',
+      all:     '飼育タイプで変わります'
     };
     var initText = INIT_FALLBACK[routeId] || INIT_FALLBACK['all'];
 
@@ -3574,9 +3589,10 @@ function showResult(sp, pct, runners, restored) {
         '<div class="res-rev-box-title">この子を迎える前に知っておきたいこと</div>' +
         '<div class="res-rev-metrics">' +
           '<div class="res-rev-metric"><div class="res-rev-metric-label">難易度</div><div class="res-rev-metric-value">' + getDiffLabelDisplay() + '</div></div>' +
-          '<div class="res-rev-metric"><div class="res-rev-metric-label">初期費用</div><div class="res-rev-metric-value">' + initText + '</div></div>' +
-          '<div class="res-rev-metric"><div class="res-rev-metric-label">維持コスト</div><div class="res-rev-metric-value">' + monthlyText + '</div></div>' +
+          '<div class="res-rev-metric"><div class="res-rev-metric-label">初期設備費</div><div class="res-rev-metric-value">' + initText + '</div></div>' +
+          '<div class="res-rev-metric"><div class="res-rev-metric-label">月の電気代</div><div class="res-rev-metric-value">' + monthlyText + '</div></div>' +
         '</div>' +
+        '<p class="res-rev-cost-note">初期設備費は当サイトが実売を確認できた商品で一式そろえた場合、電気代はUVBとバスキングの消費電力を31円/kWhで計算した分です。最低額ではありません。生体価格・餌代・水道代・診療費は確認できる値がないため含めていません。<a href="../cost-simulator.html">自分の条件で計算する</a></p>' +
         '<div class="res-rev-top3-title">先に確認する用品</div>' +
         '<ul class="res-rev-top3-list">' +
           top3.map(function(item, i) {

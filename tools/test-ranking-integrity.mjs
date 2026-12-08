@@ -6,7 +6,8 @@
  *
  *   node tools/test-ranking-integrity.mjs
  */
-import { readFileSync, existsSync } from 'node:fs';
+import { readFileSync, existsSync, readdirSync } from 'node:fs';
+import vm from 'node:vm';
 
 let pass = 0, fail = 0;
 const t = (name, ok, detail) => {
@@ -119,6 +120,65 @@ console.log('\n[6] 費用ランキングに金額を書かない（根拠のな�
   const body = text(readFileSync('ranking-cost-top10.html', 'utf8'));
   const yen = [...body.matchAll(/[¥￥]\s?[\d,]{3,}|[\d,]{3,}\s?円/g)].map(m => m[0]);
   t('円・¥の金額表記が無い', yen.length === 0, yen.join(', '));
+}
+
+console.log('\n[7] 電気代の計算式が基準値どおり');
+{
+  const cm = await import('../data/cost-model.js');
+  const ref = [[13,12,145.08],[26,12,290.16],[5,24,111.60],[50,12,558],[100,24,2232]];
+  const bad = ref.filter(([w,h,want]) => Math.abs(cm.monthlyElectricityYen(w,h,1) - want) > 0.005)
+                 .map(([w,h,want]) => `${w}W×${h}h → ${cm.monthlyElectricityYen(w,h,1)}（期待${want}）`);
+  t('5件の基準値と一致', bad.length === 0, bad.join('\n        '));
+  t('目安単価は31円/kWh（税込）', cm.ELECTRICITY_BASIS.unitPriceYen === 31 && cm.ELECTRICITY_BASIS.taxIncluded === true);
+  t('出典URLを持つ', /^https:\/\/www\.eftc\.or\.jp\//.test(cm.ELECTRICITY_BASIS.sourceUrl || ''));
+}
+
+console.log('\n[8] 公開ページの費用の数値が正本と一致する');
+{
+  // data/cost-model.js と data/products.js から、掲載してよい金額の集合を作る。
+  // 出典のない金額が公開ページに混ざると、ここで落ちる。
+  const cm = await import('../data/cost-model.js');
+  const ctx = { console };
+  vm.createContext(ctx);
+  vm.runInContext(readFileSync('data/products.js','utf8').replace(/'use strict';/, '') + ';this.__P=PRODUCTS;', ctx);
+  const PROD = ctx.__P;
+  const allowed = new Set();
+  for (const m of Object.values(cm.COST_MODELS)) {
+    let init = 0, kwh = 0;
+    for (const it of m.items) {
+      const p = it.productId && PROD[it.productId];
+      if (p && p.rakutenStatus === 'available' && typeof p.rakutenPrice === 'number') {
+        init += p.rakutenPrice;
+        allowed.add(p.rakutenPrice.toLocaleString('ja-JP'));
+      }
+      if (it.watt !== null && it.hoursPerDay !== null && it.dutyCycle !== null)
+        kwh += it.watt * it.hoursPerDay * 30 * it.dutyCycle / 1000;
+    }
+    allowed.add(init.toLocaleString('ja-JP'));
+    allowed.add(Math.round(kwh * cm.ELECTRICITY_BASIS.unitPriceYen).toLocaleString('ja-JP'));
+  }
+  for (const v of Object.values(cm.MAKER_LIST_PRICES)) allowed.add(v.listPriceExTaxYen.toLocaleString('ja-JP'));
+
+  const files = [];
+  const walk = d => {
+    for (const e of readdirSync(d, { withFileTypes: true })) {
+      if (e.isDirectory()) { if (!/^(\.|node_modules|docs|tools|scripts|tests|images|css|js|data)$/.test(e.name)) walk(d + '/' + e.name); }
+      else if (e.name.endsWith('.html')) files.push((d + '/' + e.name).replace(/^\.\//, ''));
+    }
+  };
+  walk('.');
+  const ctxRe = /(初期費用|初期設備費|月額|月間|月々|ランニング|個体価格|維持費|電気代)[^。<]{0,60}?([¥￥][\d,]{3,}|[\d,]{3,}\s?円|\d+〜\d+万円)/g;
+  const offenders = [];
+  for (const f of files) {
+    const x = text(readFileSync(f, 'utf8'));
+    for (const m of x.matchAll(ctxRe)) {
+      const s = m[0];
+      if ([...allowed].some(a => s.includes(a))) continue;
+      offenders.push(`${f}: ${s.slice(0, 70)}`);
+    }
+  }
+  t(`公開 ${files.length} ページに出典のない費用の金額が無い`, offenders.length === 0,
+    offenders.slice(0, 12).join('\n        '));
 }
 
 console.log(`\n結果: ${pass} PASS / ${fail} FAIL`);
