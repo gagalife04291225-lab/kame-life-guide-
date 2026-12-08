@@ -80,8 +80,9 @@ for (const f of files) {
       t = t.split(pat).join(to); replaced += n;
     }
     // 数字のみの表記（JSON-LD や本文の「17,054円」）
-    const plainFrom = e.from.replace('¥', '').replace('約', '') + '円';
-    const plainTo = e.to.replace('¥', '').replace('約', '') + '円';
+    const plain = s => s.replace(/¥([\d,]+)/, '$1円');
+    const plainFrom = plain(e.from).replace(/^約/, '');
+    const plainTo = plain(e.to).replace(/^約/, '');
     if (t.includes(plainFrom)) { const n = t.split(plainFrom).length - 1; t = t.split(plainFrom).join(plainTo); replaced += n; }
   }
   if (t !== before) { writeFileSync(f, t); touched++; }

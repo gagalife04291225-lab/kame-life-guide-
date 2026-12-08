@@ -75,30 +75,18 @@ const MAKER_SPECS = {
     sourceUrl: 'https://product.gex-fp.co.jp/fish/?m=ProductListDetail&cid=351&id=1330',
     confirmedOn: '2026-12-08',
     usageScopeText: '本商品は「屋内観賞魚飼育用」です。／屋外またはガレージや倉庫にて使用することはできません。',
-    usageEnvText: '使用環境：淡水・海水',
-    reptileUse: '記載なし',
-    multipleUnitUse: '記載なし',
-    safetyTexts: [
-      '空気中で電源を入れると大変危険です。必ず水中にヒーターが設置できていることを確認してから電源を入れてください。',
-      '通電中に気中に出た場合、いわゆる「空焚き」状態となり、非常に危険です。',
-      '「うっかり」対応・・・万が一空気中に出ても温度センサーが働き、安全な表面温度にコントロール。',
-      '難燃性カバー付・・・ヒーター部の熱から人の手や魚を守る。カバーは取り外してお手入れ可能。',
-      'ヒーターはできるだけ水槽の上部に設置せず、深めの位置に設置くださいませ。',
-      '必ず水を攪拌できるフィルター・エアポンプと併用ください。',
-    ],
-    note: 'サーモスタット一体型のため別売サーモは不要。定格160Wは連続通電時の値で、' +
-          '実際は設定水温に達すると断続する。通電率はメーカーが示していないため、' +
-          '当サイトは「定格で24時間連続通電した場合の上限」として計算し、実使用はこれより下がると明記する。' +
-          'メーカーは用途を「屋内観賞魚飼育用」としており、カメ（爬虫類）への使用可否は記載がない。' +
-          '同一水槽での複数使用についても記載がない。',
+    replaceMonths: 12,
   },
   heater_gex_heatnavi_220: {
     name: 'GEX NEW セーフカバー ヒートナビ 220',
-    watt: 220, wattSourceText: 'サーモスタットと220Wヒーターの一体型温度可変式ヒーターです。',
-    suitableWaterL: 110, suitableSourceText: '適合水槽：水容量約110L以下',
-    listPrice: 'オープン',
+    watt: 220, suitableWaterL: 110, replaceMonths: 12,
     sourceUrl: 'https://product.gex-fp.co.jp/fish/?m=ProductListDetail&cid=351&id=1331',
-    confirmedOn: '2026-12-08',
+  },
+  heater_gex_navipack_300: {
+    name: 'GEX セーフカバーナビパック 300',
+    watt: 300, suitableWaterL: 150, replaceMonths: 12,
+    sourceUrl: 'https://product.gex-fp.co.jp/fish/?m=ProductListDetail&cid=351&id=1260',
+    replacementProductId: 'heater_gex_replacement_300',
   },
   uvb_t5_desert_12: {
     name: 'GEX エキゾテラ レプタイルUVB150 26W',
@@ -169,9 +157,7 @@ const MAKER_LIST_PRICES = {
 // 2-2. 水槽の寸法と実水量
 // ─────────────────────────────────────────────
 // ヒーターの適合水量は「水容量」で示されるため、水槽の幅だけでは足りるか判断できない。
-// カメ飼育では満水にしないので、実水量は内寸と実際の水深から計算する。
-// 内寸はメーカーが公表していないことが多い。ガラス厚ぶん外寸より小さくなるので、
-// 外寸から出した値は上振れする。その旨を明示して使う。
+// 外寸・公称容量は識別用。試算に使うのは利用者が測った内寸と水深だけ。
 
 const TANK_SPECS = {
   tank_60: {
@@ -196,16 +182,38 @@ const TANK_SPECS = {
   },
 };
 
-/** 内寸(cm)と水深(cm)から実水量(L)を出す。1L = 1000cm3。 */
-function waterVolumeL(innerW, innerD, depthCm) {
-  if (!innerW || !innerD || !depthCm) return null;
-  return Math.round(innerW * innerD * depthCm / 1000 * 10) / 10;
+/** 水中の底材などの体積を差し引く。判定に表示丸めを使わない。 */
+function waterVolumeL(innerW, innerD, depthCm, displacementL = 0) {
+  if (![innerW, innerD, depthCm].every(v => Number.isFinite(v) && v > 0)
+      || !Number.isFinite(displacementL) || displacementL < 0) return null;
+  const water = innerW * innerD * depthCm / 1000 - displacementL;
+  return water > 0 && Number.isFinite(water) ? water : null;
 }
 
-/** ヒーターの必要本数。1本あたりの適合水量で割り上げる。 */
-function heaterCountFor(waterL, perUnitL) {
-  if (!waterL || !perUnitL) return null;
-  return Math.ceil(waterL / perUnitL);
+const HEATER_SCENARIOS = [
+  { id: 'heater_gex_heatnavi_160', qty: 2, label: 'ヒートナビ160 × 2本' },
+  { id: 'heater_gex_heatnavi_220', qty: 1, label: 'ヒートナビ220 × 1本' },
+  { id: 'heater_gex_navipack_300', qty: 1, label: 'ナビパック300 × 1本' },
+];
+
+function heaterScenarioCost(scenario, products, duty, unit, waterL) {
+  const spec = MAKER_SPECS[scenario.id];
+  const price = id => {
+    const item = products[id];
+    return item && item.rakutenStatus === 'available' &&
+      Number.isFinite(item.rakutenPrice) && item.rakutenPrice > 0 ? item.rakutenPrice : null;
+  };
+  const initial = price(scenario.id);
+  const replacement = price(spec.replacementProductId || scenario.id);
+  const watts = spec.watt * scenario.qty;
+  return {
+    watts,
+    monthlyKwh: monthlyKwh(watts, 24, duty),
+    monthlyYen: monthlyElectricityYen(watts, 24, duty, unit),
+    initialYen: initial === null ? null : initial * scenario.qty,
+    yearlyReplacementYen: replacement === null ? null : replacement * scenario.qty * 12 / spec.replaceMonths,
+    aboveSingleRating: scenario.qty === 1 && waterL !== null && waterL > spec.suitableWaterL,
+  };
 }
 
 // ─────────────────────────────────────────────
@@ -228,7 +236,7 @@ const COST_MODELS = {
       { role: 'UVBライト',      productId: 'uvb_compact',   watt: 26,    hoursPerDay: 12, dutyCycle: 1, replaceMonths: 12, replaceSource: 'maker' },
       { role: '照明器具（ソケット）', productId: 'fixture_exoterra_light_dome_14' },
       { role: 'バスキングライト', productId: 'basking_halogen_50w', watt: 50, hoursPerDay: 12, dutyCycle: 1 },
-      { role: '水中ヒーター',   productId: 'heater_gex_heatnavi_160', watt: 160, hoursPerDay: 24, note: 'メーカー適合水量64L以下。60cm水槽（約57L）に適合。サーモ一体型のため別売サーモは不要。通電率は未確認' },
+      { role: '水中ヒーター', productId: null, hoursPerDay: 24, note: 'カメへの使用と設置条件を確認した機種を入力。下のヒーター比較は参考試算で、この小計には含めません。' },
       { role: '水温計',         productId: 'thermometer_dual_probe' },
       { role: '陸場・水入れ',   productId: 'waterdish_zoomed_ramp_bowl' },
       { role: 'シェルター',     productId: 'shelter_small' },
@@ -245,7 +253,7 @@ const COST_MODELS = {
       { role: 'UVBライト',      productId: 'uvb_compact',   watt: 26,    hoursPerDay: 12, dutyCycle: 1, replaceMonths: 12, replaceSource: 'maker' },
       { role: '照明器具（ソケット）', productId: 'fixture_exoterra_light_dome_14' },
       { role: 'バスキングライト', productId: 'basking_75w',  watt: 75,   hoursPerDay: 12, dutyCycle: 1 },
-      { role: '水中ヒーター×2', productId: 'heater_gex_heatnavi_160', qty: 2, watt: 160, hoursPerDay: 24, dutyCycle: 1, dutyIsUpperBound: true, note: '1本あたりのメーカー適合水量は約64L以下。合算した128Lはメーカーが保証する適合水量ではない。2本構成は保温能力の選び方のひとつで、1本が故障したときに適温を保てるとは限らない。必要な水深を削ってヒーターの容量に合わせない' },
+      { role: '水中ヒーター', productId: null, hoursPerDay: 24, note: 'カメへの使用と設置条件を確認した機種を入力。下のヒーター比較は参考試算で、この小計には含めません。' },
       { role: '水温計',         productId: 'thermometer_dual_probe' },
       { role: '陸場・水入れ',   productId: 'waterdish_zoomed_ramp_bowl' },
       { role: 'シェルター',     productId: 'shelter_medium' },
@@ -262,7 +270,7 @@ const COST_MODELS = {
       // ソーラーグローUVは水銀灯でUVBと熱を兼ねる。別途バスキングライトを足すと二重計上になる。
       { role: 'UVB兼バスキング', productId: 'uvb_mvb_100', watt: 80, hoursPerDay: 12, dutyCycle: 1, replaceMonths: 12, replaceSource: 'maker', note: 'メーカー公式「これだけでUVB&バスキング!」。別途バスキングライトは足さない' },
       { role: '照明器具（ソケット）', productId: 'fixture_exoterra_light_dome_14' },
-      { role: '水中ヒーター×2', productId: 'heater_gex_heatnavi_160', qty: 2, watt: 160, hoursPerDay: 24, dutyCycle: 1, dutyIsUpperBound: true, note: '1本あたりのメーカー適合水量は約64L以下。合算した128Lはメーカーが保証する適合水量ではない。2本構成は保温能力の選び方のひとつで、1本が故障したときに適温を保てるとは限らない。必要な水深を削ってヒーターの容量に合わせない' },
+      { role: '水中ヒーター', productId: null, hoursPerDay: 24, note: 'カメへの使用と設置条件を確認した機種を入力。下のヒーター比較は参考試算で、この小計には含めません。' },
       { role: '水温計',         productId: 'thermometer_dual_probe' },
       { role: '陸場・水入れ',   productId: 'waterdish_zoomed_ramp_bowl' },
     ],
@@ -406,7 +414,7 @@ if (typeof module !== 'undefined' && module.exports) {
   module.exports = {
     ELECTRICITY_BASIS, PRICE_STATUS, MAKER_LIST_PRICES,
     COST_MODELS, UNVERIFIED_COSTS, OUTDOOR_REQUIRED, REPLACEMENT_UNVERIFIED, MAKER_SPECS, TANK_SPECS,
-    waterVolumeL, heaterCountFor,
+    waterVolumeL, HEATER_SCENARIOS, heaterScenarioCost,
     monthlyKwh, monthlyElectricityYen, summarizeModel,
   };
 }
