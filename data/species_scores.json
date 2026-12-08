@@ -419,7 +419,7 @@
     "beginner": 60,
     "smell": 48,
     "cost": 62,
-    "space": 72,
+    "space": 45,
     "maintenance": 62,
     "friendliness": 42,
     "activity": 75,
@@ -431,7 +431,7 @@
     "compare_urls": [],
     "starter_kit_key": "aquatic_medium",
     "market_tier": "B",
-    "notes": "¥18,000〜と安価。独特の首でSEO空白地帯。activity75は動きが見やすい"
+    "notes": "¥18,000〜と安価。独特の首でSEO空白地帯。activity75は動きが見やすい。space は2026-12-08に72→45へ是正。水棲・半水棲の space は種ページの「終生飼育に必要な水槽の目安」で決める（60cm=82〜95／成体90cm=72〜78／成体90〜120cm=52／成体120cm級=45／室内規格超=42以下）。本種は成体120cm級（首の長さ込み）。旧値72は成体90cmのクサガメと同値で、種ページと矛盾していた"
   },
   {
     "slug": "chinese-softshell-turtle",

@@ -27,7 +27,14 @@ for(const file of files){
 }
 const ranking=fs.readFileSync(path.join(root,files[0]),'utf8');
 check((ranking.match(/<strong>寿命の資料(?:（種全体）)?<\/strong>/g)||[]).length===10,'ten ranking cards');
-check(ranking.includes('<a href="https://www.pondturtle.com/lturtle.html">成体から23年5か月の飼育記録</a>'),'Podocnemis unifilis direct Slavens record, no invented species page');
+// 旧版はモンキヨコクビガメ（Podocnemis unifilis）のカードが載っていたため、
+// 種ページを捏造せず Slavens の記録へ直接リンクしていることを確認していた。
+// 2026-12-08 に同カードは採点対象外のため削除した（採点エンジンの結果と一致させる是正）。
+// 検査の意図は「存在しない種ページへリンクしない」ことなので、そちらを一般形で確認する。
+for(const m of ranking.matchAll(/href="(species\/[^"#]+\.html)/g)){
+ check(fs.existsSync(path.join(root,m[1])),`ranking: 存在しない種ページへのリンク ${m[1]}`);
+}
+check(!ranking.includes('species/yellow-spotted-river-turtle.html'),'Podocnemis unifilis: 種ページを捏造しない');
 check(!files.map(f=>fs.readFileSync(path.join(root,f),'utf8')).join('').includes('適切な飼育下では30〜50年以上生きます'),'no all-species promise');
 
 
