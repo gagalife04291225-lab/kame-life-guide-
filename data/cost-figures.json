@@ -5,32 +5,32 @@
   "models": {
     "aquatic_small": {
       "label": "小型水棲ガメ",
-      "subtotal": "¥13,274（未計上2点）",
+      "subtotal": "¥13,274（ほか2点は価格未確認）",
       "electricity": "約¥848"
     },
     "aquatic_medium": {
       "label": "中型水棲ガメ",
-      "subtotal": "¥30,187（未計上3点）",
+      "subtotal": "¥30,187（ほか3点は価格未確認）",
       "electricity": "約¥1,350"
     },
     "aquatic_large": {
       "label": "大型水棲ガメ",
-      "subtotal": "¥36,081（未計上4点）",
+      "subtotal": "¥36,081（ほか4点は価格未確認）",
       "electricity": "約¥893"
     },
     "semi_aquatic": {
       "label": "半水棲ガメ・ハコガメ",
-      "subtotal": "¥46,166（未計上2点）",
+      "subtotal": "¥46,166（ほか2点は価格未確認）",
       "electricity": "約¥848"
     },
     "tortoise_dry": {
       "label": "乾燥系リクガメ",
-      "subtotal": "¥61,289（未計上2点）",
+      "subtotal": "¥61,289（ほか2点は価格未確認）",
       "electricity": "約¥1,406"
     },
     "tortoise_humid": {
       "label": "多湿系リクガメ",
-      "subtotal": "¥31,966（未計上3点）",
+      "subtotal": "¥31,966（ほか3点は価格未確認）",
       "electricity": "約¥1,406"
     }
   }

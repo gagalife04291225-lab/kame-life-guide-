@@ -3574,11 +3574,11 @@ function showResult(sp, pct, runners, restored) {
     // ── 費用テキスト ─────────────────────────────────────────
     var costSum = costSummaryFor(equipKey && COST_MODEL_BY_EQUIP[equipKey]);
     var monthlyText = costSum ? '約' + fmtYen(costSum.monthlyElectricityYen) + '/月' : '確認中';
-    // 初期設備費も data/cost-model.js から算出する。確認済み分の小計であることを明示し、
-    // 未計上の設備がある場合は点数を添える。算出できない場合は金額を作らない。
+    // 最初にかかる用品代も data/cost-model.js から算出する。確認済み分の小計であることを明示し、
+    // 価格が分からない用品がある場合は点数を添える。算出できない場合は金額を作らない。
     var routeSum = costSummaryFor(COST_MODEL_BY_ROUTE[routeId]);
     var initText = routeSum
-      ? fmtYen(routeSum.verifiedSubtotalYen) + (routeSum.unpricedItems.length ? '（未計上' + routeSum.unpricedItems.length + '点）' : '')
+      ? fmtYen(routeSum.verifiedSubtotalYen) + (routeSum.unpricedItems.length ? '（ほか' + routeSum.unpricedItems.length + '点は価格未確認）' : '')
       : '飼育タイプで変わります';
 
     // ── TOP3 必要品 ──────────────────────────────────────────
@@ -3601,10 +3601,10 @@ function showResult(sp, pct, runners, restored) {
         '<div class="res-rev-box-title">この子を迎える前に知っておきたいこと</div>' +
         '<div class="res-rev-metrics">' +
           '<div class="res-rev-metric"><div class="res-rev-metric-label">難易度</div><div class="res-rev-metric-value">' + getDiffLabelDisplay() + '</div></div>' +
-          '<div class="res-rev-metric"><div class="res-rev-metric-label">初期設備費（小計）</div><div class="res-rev-metric-value">' + initText + '</div></div>' +
+          '<div class="res-rev-metric"><div class="res-rev-metric-label">最初にかかる用品代</div><div class="res-rev-metric-value">' + initText + '</div></div>' +
           '<div class="res-rev-metric"><div class="res-rev-metric-label">月の電気代（確認済み機器のみ）</div><div class="res-rev-metric-value">' + monthlyText + '</div></div>' +
         '</div>' +
-        '<p class="res-rev-cost-note">初期設備費はいずれも当サイトが実売を確認できた設備だけを足した小計で、一式の総額ではありません。電気代は消費電力と使用条件を確認できた機器を31円/kWhで計算した小計です。水中ヒーターの費用は含みません。最低額ではありません。生体価格・餌代・水道代・診療費は確認できる値がないため含めていません。<a href="../cost-simulator.html">自分の条件で計算する</a></p>' +
+        '<p class="res-rev-cost-note">用品代は価格が分かっているものだけを足した金額で、一式の総額ではありません。電気代は、消費電力と使い方が分かっている用品だけを31円/kWhで計算したものです。水中ヒーターの費用は入っていません。いちばん安く買えた場合の金額でもありません。カメ本体の値段・餌代・水道代・診療費は、確認できる金額がないため入れていません。<a href="../cost-simulator.html">自分の条件で計算する</a></p>' +
         '<div class="res-rev-top3-title">先に確認する用品</div>' +
         '<ul class="res-rev-top3-list">' +
           top3.map(function(item, i) {

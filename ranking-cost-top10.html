@@ -189,6 +189,17 @@ footer a{color:var(--accent);}
 /* ── 各カードの「なぜこの順位か」 ── */
 .rank-why{background:rgba(212,169,106,.10);border:1px solid rgba(212,169,106,.35);border-radius:8px;padding:10px 13px;margin-bottom:14px;font-size:0.875rem;line-height:1.7;color:#4a5e52;}
 .rank-why b{color:var(--accent-dark);}
+.rank-axes{margin:-6px 0 14px;border:1px solid #e4ddc9;border-radius:8px;background:#fff;}
+.rank-axes>summary{cursor:pointer;padding:8px 13px;font-size:0.82rem;font-weight:600;color:#3d5246;list-style:none;}
+.rank-axes>summary::-webkit-details-marker{display:none;}
+.rank-axes>summary::before{content:"▸ ";color:#8a7a52;}
+.rank-axes[open]>summary::before{content:"▾ ";}
+.rank-axes>summary:hover{text-decoration:underline;}
+.rank-axes-body{display:flex;flex-wrap:wrap;gap:6px;padding:0 13px 4px;}
+.rank-axis{display:inline-flex;align-items:baseline;gap:5px;flex-wrap:wrap;background:#f7f4ea;border:1px solid #e4ddc9;border-radius:6px;padding:4px 9px;font-size:0.8rem;font-weight:600;color:#2b3f33;}
+.rank-axis-n{font-weight:500;color:#5a6b60;}
+.rank-axis-w{font-weight:400;font-size:0.72rem;color:#5a6b60;}
+.rank-axes-note{margin:4px 13px 10px;font-size:0.76rem;line-height:1.65;color:#5a6b60;}
 /* ── 向かない人 ── */
 .rank-not{background:rgba(160,82,82,.06);border-left:3px solid #a05252;padding:10px 14px;border-radius:0 8px 8px 0;font-size:0.875rem;color:#6a4a4a;margin-bottom:16px;line-height:1.65;}
 /* ── 役割分離 ── */
@@ -259,8 +270,8 @@ footer a{color:var(--accent);}
   <div class="wrap">
     <div class="hero-eyebrow">Ranking</div>
     <h1>費用の負担を抑えやすい亀ランキング TOP10</h1>
-    <p class="hero-sub">始めるときの費用を最重視した5軸100点の採点結果です。実際の金額の安い順ではありません。そして「安く始められる」は「安く飼い続けられる」とは別です。</p>
-    <div class="hero-score-note">採点基準：初期費用40・スペース20・飼育難易度20・維持管理10・におい10</div>
+    <p class="hero-sub">迎えるときの費用のかかりにくさを重視して、10種類を比べました。実際の金額が安い順ではありません。それに「安く始められる」ことと「安く飼い続けられる」ことは、別の話です。</p>
+    <div class="hero-score-note">採点基準：初期費用40・スペース20・飼育難易度20・普段のお世話10・におい10</div>
   </div>
 </header>
 
@@ -270,14 +281,14 @@ footer a{color:var(--accent);}
 
   <div class="basis-box">
     <span class="basis-label">このランキングの基準</span>
-    <p>「始めるときの費用の負担が軽いか」を5軸100点で採点した、<b>加重評価の結果</b>です。費用に40点を置き、費用と直結する必要スペースを20点で続けています。点数はすべて下の各カードに表示しています。</p>
-    <p>順位の理由が分かるように、点を押し上げた軸と押し下げた軸を種ごとに明記しました。</p>
+    <p>「迎えるときの費用の負担が軽いか」という見方で、<b>5つのポイントを重視して比べた結果</b>です。用品代をいちばん重く見て、そのまま費用に跳ね返る必要スペースを次に置いています。</p>
+    <p>それぞれの順位になった理由は、カードの説明文に書いています。点数そのものは、カードの「この順位になった点数を見る」を開くと確認できます。</p>
     <ul class="basis-axes">
       <li><b>40点</b> 初期費用</li>
       <li><b>20点</b> 必要スペース</li>
       <li><b>20点</b> 飼育難易度</li>
-      <li><b>10点</b> 維持管理</li>
-      <li><b>10点</b> においリスク</li>
+      <li><b>10点</b> 普段のお世話</li>
+      <li><b>10点</b> においの気になりやすさ</li>
     </ul>
   </div>
 
@@ -302,7 +313,7 @@ footer a{color:var(--accent);}
   </div>
 
   <p>総合1位はミシシッピニオイガメです。初期費用95点・必要スペース95点と、この2軸がどちらも全体最高クラスでした。成体でも甲長5〜12cmにとどまる体格が、容器もろ過も小さく済むことに直結しています。幼体を45cm水槽で始めた場合も、買い替えは成体用の60cm以上へ1回で収まる見込みです。</p>
-  <p>ただし水棲ガメなので、においリスクは38点と低い評価です。においを抑えることが優先なら、4位のロシアリクガメ（においリスク92点）のほうが向いています。</p>
+  <p>ただし水棲ガメなので、においの気になりやすさは38点と低い評価です。においを抑えることが優先なら、4位のロシアリクガメ（においの気になりやすさ92点）のほうが向いています。</p>
 
   <div class="role-box">
     <p><b>用品の費用を先に見たい方へ。</b>必要な機材は水棲ガメとリクガメで中心が違います。水棲ガメは水槽とフィルター、リクガメはケージ・UVB・保温器具が中心です。種を決める前でも、ここから費用感を確認できます。</p>
@@ -321,13 +332,13 @@ footer a{color:var(--accent);}
   </div>
 
   <h2>採点基準</h2>
-  <p>5軸・合計100点で採点した。始めるときの費用を最重視し、容器の大きさがそのまま費用に跳ね返る「必要スペース」を次に置いた。各軸は当サイトが種ページの飼育条件をもとに相対評価した点数で、計測値ではない。</p>
+  <p>5つのポイントを合計100点で採点しています。迎えるときの費用をいちばん重く見て、水槽やケージの大きさがそのまま費用に跳ね返る「必要スペース」を次に置きました。どの点数も、当サイトが各種の飼育ページの条件をもとに相対的に付けたもので、測った値ではありません。</p>
   <div class="criteria-grid">
     <div class="crit-row"><span class="crit-weight">40点</span><div><div class="crit-name">初期費用</div><div class="crit-desc">迎えるときにかかる費用の負担を評価。高得点ほど負担が軽い。成体になってからの買い替え費用は含まない。</div></div></div>
     <div class="crit-row"><span class="crit-weight">20点</span><div><div class="crit-name">必要スペース</div><div class="crit-desc">種ページの「終生飼育に必要な容器の目安」で採点。高得点ほど省スペース。容器が大きいほど本体・ろ過・保温の費用が上がる。</div></div></div>
     <div class="crit-row"><span class="crit-weight">20点</span><div><div class="crit-name">飼育難易度</div><div class="crit-desc">温度・水質管理のしやすさ、脱走リスク、冬眠の必要性を評価。高得点ほど管理しやすい。</div></div></div>
-    <div class="crit-row"><span class="crit-weight">10点</span><div><div class="crit-name">維持管理のしやすさ</div><div class="crit-desc">水換え頻度・餌やり・冬眠管理の手間。高得点ほど日常の手間が少ない。</div></div></div>
-    <div class="crit-row"><span class="crit-weight">10点</span><div><div class="crit-name">においリスク</div><div class="crit-desc">臭腺の有無・水換え頻度を評価。高得点ほど臭いが少ない。</div></div></div>
+    <div class="crit-row"><span class="crit-weight">10点</span><div><div class="crit-name">普段のお世話のしやすさ</div><div class="crit-desc">水換え頻度・餌やり・冬眠管理の手間。高得点ほど日常の手間が少ない。</div></div></div>
+    <div class="crit-row"><span class="crit-weight">10点</span><div><div class="crit-name">においの気になりやすさ</div><div class="crit-desc">臭腺の有無・水換え頻度を評価。高得点ほど臭いが少ない。</div></div></div>
   </div>
   <p>成体サイズは一般的な目安で、成長の上限ではありません。ここで示す容器は成体1匹向けの当サイトの目安で、科学的に確立した最低基準ではありません。幅だけでなく床面積・水量・陸場も確認し、体格や行動に応じて広げてください。</p>
 
@@ -344,7 +355,8 @@ footer a{color:var(--accent);}
         </div>
       </div>
       <div class="rank-score-bar"><span class="score-label">総合</span><div class="score-track"><div class="score-fill" style="width:87%"></div></div><span class="score-num">87.00点</span></div>
-      <div class="rank-why">なぜこの順位か — 押し上げた軸 <b>初期費用95点 / 必要スペース95点</b>／押し下げた軸 <b>維持管理78点 / においリスク38点</b>。成体でも甲長5〜12cmにとどまるため、容器・ろ過・保温のすべてが小さく済みます。初期費用と必要スペースがどちらも95点で、この2軸が全体最高クラスでした。</div>
+      <div class="rank-why">成体でも甲長5〜12cmにとどまるので、水槽もろ過もヒーターも小さいもので足ります。置き場所と用品代を10種のなかでいちばん抑えやすい種類です。ただし水の汚れは早いので、こまめな水換えとにおい対策は必要になります。</div>
+      <details class="rank-axes"><summary>この順位になった点数を見る</summary><div class="rank-axes-body"><span class="rank-axis"><span class="rank-axis-n">初期費用</span>95点<span class="rank-axis-w">配点40</span></span><span class="rank-axis"><span class="rank-axis-n">必要スペース</span>95点<span class="rank-axis-w">配点20</span></span><span class="rank-axis"><span class="rank-axis-n">飼育難易度</span>92点<span class="rank-axis-w">配点20</span></span><span class="rank-axis"><span class="rank-axis-n">普段のお世話</span>78点<span class="rank-axis-w">配点10</span></span><span class="rank-axis"><span class="rank-axis-n">においの気になりやすさ</span>38点<span class="rank-axis-w">配点10</span></span></div><p class="rank-axes-note">100点満点で当サイトが相対評価した点数です。測った値ではありません。「配点」は総合点を出すときの重みです。</p></details>
       <div class="rank-data">
         <div class="rank-data-item"><strong>成体の大きさ</strong>甲長5〜12cm（資料に残る最大直甲長13.7cm）</div>
         <div class="rank-data-item"><strong>容器の目安</strong>幼体は体格に合えば45cm水槽から／成体1匹は60cm以上（当サイト目安）</div>
@@ -356,7 +368,7 @@ footer a{color:var(--accent);}
         <div class="cons"><div class="cons-title">費用以外で見るべき点</div><ul><li>臭腺があり、水換えを怠るとにおう</li><li>幼体の45cmはあくまで開始時の選択肢で、終生サイズではない</li></ul></div>
       </div>
       <div class="rank-for">向いている方：はじめての1頭で、置き場所と費用の両方を抑えたい方。10種のなかで唯一、当サイトが「入門」と判定しながら費用1位でもある種です。</div>
-      <div class="rank-not">向いていない方：水換えの手間を一切かけたくない方。においリスクは38点で、リクガメ各種より低い評価です。</div>
+      <div class="rank-not">向いていない方：水換えの手間を一切かけたくない方。においの気になりやすさは、リクガメのどの種類よりも低い評価です。</div>
       <a class="rank-cta" href="./species/musk-turtle.html">ミシシッピニオイガメの飼い方を読む</a>
     </article>
     <article class="rank-card silver">
@@ -369,7 +381,8 @@ footer a{color:var(--accent);}
         </div>
       </div>
       <div class="rank-score-bar"><span class="score-label">総合</span><div class="score-track"><div class="score-fill" style="width:82%"></div></div><span class="score-num">82.20点</span></div>
-      <div class="rank-why">なぜこの順位か — 押し上げた軸 <b>必要スペース92点 / 初期費用88点</b>／押し下げた軸 <b>維持管理78点 / においリスク38点</b>。ミシシッピニオイガメに次ぐ小型さで、必要スペース92点・初期費用88点。1位との差は4.80点です。</div>
+      <div class="rank-why">ミシシッピニオイガメに次ぐ小ささで、1匹なら60cm水槽で一生飼えます。用品代も置き場所も抑えやすい一方、水換えとにおい対策の手間は同じようにかかります。ペアで飼うなら90cmが目安になり、そのぶん費用も上がります。</div>
+      <details class="rank-axes"><summary>この順位になった点数を見る</summary><div class="rank-axes-body"><span class="rank-axis"><span class="rank-axis-n">初期費用</span>88点<span class="rank-axis-w">配点40</span></span><span class="rank-axis"><span class="rank-axis-n">必要スペース</span>92点<span class="rank-axis-w">配点20</span></span><span class="rank-axis"><span class="rank-axis-n">飼育難易度</span>85点<span class="rank-axis-w">配点20</span></span><span class="rank-axis"><span class="rank-axis-n">普段のお世話</span>78点<span class="rank-axis-w">配点10</span></span><span class="rank-axis"><span class="rank-axis-n">においの気になりやすさ</span>38点<span class="rank-axis-w">配点10</span></span></div><p class="rank-axes-note">100点満点で当サイトが相対評価した点数です。測った値ではありません。「配点」は総合点を出すときの重みです。</p></details>
       <div class="rank-data">
         <div class="rank-data-item"><strong>成体の大きさ</strong>甲長10〜15cm</div>
         <div class="rank-data-item"><strong>容器の目安</strong>単独60cm水槽・ペア90cm（当サイト目安）</div>
@@ -378,7 +391,7 @@ footer a{color:var(--accent);}
       </div>
       <div class="pros-cons">
         <div class="pros"><div class="pros-title">費用面で有利な点</div><ul><li>単独なら60cm水槽が当サイトの目安</li><li>背甲の稜が立つ独特の姿</li><li>配合飼料対応・雑食性</li></ul></div>
-        <div class="cons"><div class="cons-title">費用以外で見るべき点</div><ul><li>臭腺はミシシッピニオイガメと同等の38点評価</li><li>水温25〜30℃を保つ加温が前提</li></ul></div>
+        <div class="cons"><div class="cons-title">費用以外で見るべき点</div><ul><li>においの出やすさはミシシッピニオイガメと同じくらい</li><li>水温25〜30℃を保つ加温が前提</li></ul></div>
       </div>
       <div class="rank-for">向いている方：ミシシッピニオイガメと同じ費用帯で、見た目の個性を取りたい方。両種の違いは比較記事にまとめています。</div>
       <div class="rank-not">向いていない方：CITES附属書IIの書類が必要な輸入個体を避けたい場合は、国内CB個体を選んでください。</div>
@@ -394,7 +407,8 @@ footer a{color:var(--accent);}
         </div>
       </div>
       <div class="rank-score-bar"><span class="score-label">総合</span><div class="score-track"><div class="score-fill" style="width:80%"></div></div><span class="score-num">79.80点</span></div>
-      <div class="rank-why">なぜこの順位か — 押し上げた軸 <b>初期費用92点 / 必要スペース78点</b>／押し下げた軸 <b>においリスク68点 / 維持管理62点</b>。初期費用92点が効いて3位。ただし必要スペース78点・維持管理62点で、上位2種には届きません。</div>
+      <div class="rank-why">最初にそろえる用品代は安いほうです。ただし成体には90cm水槽が必要で、途中で水槽・ろ過・置き台をまとめて買い替えることになります。においは水棲ガメのなかでは出にくいほうですが、水をきれいに保つ手間はかかります。</div>
+      <details class="rank-axes"><summary>この順位になった点数を見る</summary><div class="rank-axes-body"><span class="rank-axis"><span class="rank-axis-n">初期費用</span>92点<span class="rank-axis-w">配点40</span></span><span class="rank-axis"><span class="rank-axis-n">必要スペース</span>78点<span class="rank-axis-w">配点20</span></span><span class="rank-axis"><span class="rank-axis-n">飼育難易度</span>72点<span class="rank-axis-w">配点20</span></span><span class="rank-axis"><span class="rank-axis-n">普段のお世話</span>62点<span class="rank-axis-w">配点10</span></span><span class="rank-axis"><span class="rank-axis-n">においの気になりやすさ</span>68点<span class="rank-axis-w">配点10</span></span></div><p class="rank-axes-note">100点満点で当サイトが相対評価した点数です。測った値ではありません。「配点」は総合点を出すときの重みです。</p></details>
       <div class="rank-data">
         <div class="rank-data-item"><strong>成体の大きさ</strong>甲長13〜20cm</div>
         <div class="rank-data-item"><strong>容器の目安</strong>60cm開始・成体90cm（当サイト目安）</div>
@@ -419,7 +433,8 @@ footer a{color:var(--accent);}
         </div>
       </div>
       <div class="rank-score-bar"><span class="score-label">総合</span><div class="score-track"><div class="score-fill" style="width:79%"></div></div><span class="score-num">78.60点</span></div>
-      <div class="rank-why">なぜこの順位か — 押し上げた軸 <b>においリスク92点 / 飼育難易度84点</b>／押し下げた軸 <b>維持管理70点 / 必要スペース68点</b>。リクガメとしては初期費用80点で最も安く、においリスク92点・飼育難易度84点が上積みされて4位。必要スペース68点が足を引っ張りました。</div>
+      <div class="rank-why">リクガメのなかでは設備がシンプルで、用品代をいちばん抑えやすい種類です。水を使わないのでにおいもほとんど気になりません。ただし床面積を優先するため90cm級のケージが目安で、上位の水棲ガメより置き場所は必要になります。</div>
+      <details class="rank-axes"><summary>この順位になった点数を見る</summary><div class="rank-axes-body"><span class="rank-axis"><span class="rank-axis-n">初期費用</span>80点<span class="rank-axis-w">配点40</span></span><span class="rank-axis"><span class="rank-axis-n">必要スペース</span>68点<span class="rank-axis-w">配点20</span></span><span class="rank-axis"><span class="rank-axis-n">飼育難易度</span>84点<span class="rank-axis-w">配点20</span></span><span class="rank-axis"><span class="rank-axis-n">普段のお世話</span>70点<span class="rank-axis-w">配点10</span></span><span class="rank-axis"><span class="rank-axis-n">においの気になりやすさ</span>92点<span class="rank-axis-w">配点10</span></span></div><p class="rank-axes-note">100点満点で当サイトが相対評価した点数です。測った値ではありません。「配点」は総合点を出すときの重みです。</p></details>
       <div class="rank-data">
         <div class="rank-data-item"><strong>成体の大きさ</strong>甲長15〜20cm</div>
         <div class="rank-data-item"><strong>容器の目安</strong>90cm級ケージ〜（床面積優先）</div>
@@ -427,7 +442,7 @@ footer a{color:var(--accent);}
         <div class="rank-data-item"><strong>法規制・保全</strong>CITES II（CB個体を推奨）</div>
       </div>
       <div class="pros-cons">
-        <div class="pros"><div class="pros-title">費用面で有利な点</div><ul><li>においリスク92点。10種中2番目に臭わない評価</li><li>リクガメのなかでは設備がシンプル</li><li>60年以上にわたる飼育例がある</li></ul></div>
+        <div class="pros"><div class="pros-title">費用面で有利な点</div><ul><li>水を使わないので、においは10種のなかで2番目に気になりにくい</li><li>リクガメのなかでは設備がシンプル</li><li>60年以上にわたる飼育例がある</li></ul></div>
         <div class="cons"><div class="cons-title">費用以外で見るべき点</div><ul><li>90cm級ケージが目安で、水棲の上位種より場所を取る</li><li>バスキング33〜38℃と湿度30〜50%の維持が必要</li></ul></div>
       </div>
       <div class="rank-for">向いている方：リクガメを飼いたい方のなかで、費用とにおいの両方を抑えたい方。費用順ではリクガメ最上位です。</div>
@@ -444,7 +459,8 @@ footer a{color:var(--accent);}
         </div>
       </div>
       <div class="rank-score-bar"><span class="score-label">総合</span><div class="score-track"><div class="score-fill" style="width:77%"></div></div><span class="score-num">76.80点</span></div>
-      <div class="rank-why">なぜこの順位か — 押し上げた軸 <b>初期費用88点 / 必要スペース78点</b>／押し下げた軸 <b>維持管理65点 / においリスク65点</b>。初期費用88点・必要スペース78点で5位。飼育難易度・維持管理・においがそろって65点で、上積みがありません。なお必要スペース78点は成体90cmを前提にした点数で、60cmで終生飼えるという意味ではありません。</div>
+      <div class="rank-why">用品代は安いほうで、始めるときの負担は軽めです。ただし成体には90cm水槽が必要で、60cmのままでは一生飼えません。難易度・お世話・においはどれも中くらいで、上位ほどの強みはありません。</div>
+      <details class="rank-axes"><summary>この順位になった点数を見る</summary><div class="rank-axes-body"><span class="rank-axis"><span class="rank-axis-n">初期費用</span>88点<span class="rank-axis-w">配点40</span></span><span class="rank-axis"><span class="rank-axis-n">必要スペース</span>78点<span class="rank-axis-w">配点20</span></span><span class="rank-axis"><span class="rank-axis-n">飼育難易度</span>65点<span class="rank-axis-w">配点20</span></span><span class="rank-axis"><span class="rank-axis-n">普段のお世話</span>65点<span class="rank-axis-w">配点10</span></span><span class="rank-axis"><span class="rank-axis-n">においの気になりやすさ</span>65点<span class="rank-axis-w">配点10</span></span></div><p class="rank-axes-note">100点満点で当サイトが相対評価した点数です。測った値ではありません。「配点」は総合点を出すときの重みです。</p></details>
       <div class="rank-data">
         <div class="rank-data-item"><strong>成体の大きさ</strong>甲長15〜20cm</div>
         <div class="rank-data-item"><strong>容器の目安</strong>60cm開始・成体90cm（当サイト目安）</div>
@@ -469,7 +485,8 @@ footer a{color:var(--accent);}
         </div>
       </div>
       <div class="rank-score-bar"><span class="score-label">総合</span><div class="score-track"><div class="score-fill" style="width:76%"></div></div><span class="score-num">76.50点</span></div>
-      <div class="rank-why">なぜこの順位か — 押し上げた軸 <b>初期費用95点 / 飼育難易度75点</b>／押し下げた軸 <b>維持管理55点 / においリスク36点</b>。初期費用95点はミシシッピニオイガメと並ぶ同点1位。にもかかわらず6位なのは、においリスク36点が10種中最低、維持管理55点も低いためです。</div>
+      <div class="rank-why">最初にそろえる用品代はミシシッピニオイガメと並んでいちばん安く済みます。それでも6位なのは、成長したあとのにおいと水換えの手間が10種のなかで最も大きいからです。メスは甲長25cm級まで育つので、90cm以上の水槽と強力なろ過が必要になります。</div>
+      <details class="rank-axes"><summary>この順位になった点数を見る</summary><div class="rank-axes-body"><span class="rank-axis"><span class="rank-axis-n">初期費用</span>95点<span class="rank-axis-w">配点40</span></span><span class="rank-axis"><span class="rank-axis-n">必要スペース</span>72点<span class="rank-axis-w">配点20</span></span><span class="rank-axis"><span class="rank-axis-n">飼育難易度</span>75点<span class="rank-axis-w">配点20</span></span><span class="rank-axis"><span class="rank-axis-n">普段のお世話</span>55点<span class="rank-axis-w">配点10</span></span><span class="rank-axis"><span class="rank-axis-n">においの気になりやすさ</span>36点<span class="rank-axis-w">配点10</span></span></div><p class="rank-axes-note">100点満点で当サイトが相対評価した点数です。測った値ではありません。「配点」は総合点を出すときの重みです。</p></details>
       <div class="rank-data">
         <div class="rank-data-item"><strong>成体の大きさ</strong>甲長15〜25cm</div>
         <div class="rank-data-item"><strong>容器の目安</strong>60cm開始・成体（メス25cm級）は90cm以上＋強力ろ過</div>
@@ -477,11 +494,11 @@ footer a{color:var(--accent);}
         <div class="rank-data-item"><strong>法規制・保全</strong>国内CB個体を選ぶ</div>
       </div>
       <div class="pros-cons">
-        <div class="pros"><div class="pros-title">費用面で有利な点</div><ul><li>初期費用95点で、最も安く始められる同点1位</li><li>丈夫で配合飼料に餌付きやすい</li><li>当サイトの判定は入門</li></ul></div>
-        <div class="cons"><div class="cons-title">費用以外で見るべき点</div><ul><li>においリスク36点で10種中最低</li><li>維持管理55点。水換えの頻度が高い</li><li>成体は90cm級が目安</li></ul></div>
+        <div class="pros"><div class="pros-title">費用面で有利な点</div><ul><li>最初にそろえる用品代がいちばん安い（ミシシッピニオイガメと並ぶ）</li><li>丈夫で配合飼料に餌付きやすい</li><li>当サイトの判定は入門</li></ul></div>
+        <div class="cons"><div class="cons-title">費用以外で見るべき点</div><ul><li>においは10種のなかでいちばん気になりやすい</li><li>水換えの回数が多く、普段のお世話の負担は大きめ</li><li>成体は90cm級が目安</li></ul></div>
       </div>
-      <div class="rank-for">向いている方：費用を最優先し、水換えの手間を受け入れられる方。「安く始める」だけを見れば同点1位です。</div>
-      <div class="rank-not">向いていない方：においと手間を抑えたい方。同じ初期費用95点でも、ミシシッピニオイガメのほうが総合では10.50点上です。</div>
+      <div class="rank-for">向いている方：費用をいちばんに考えていて、水換えの手間を受け入れられる方。「安く始める」ことだけで言えば、ミシシッピニオイガメと並んで1位です。</div>
+      <div class="rank-not">向いていない方：においと手間を抑えたい方。迎えるときの用品代は同じでも、総合ではミシシッピニオイガメのほうが上です。</div>
       <a class="rank-cta" href="./species/reeves-turtle.html">クサガメの飼い方を読む</a>
     </article>
     <article class="rank-card">
@@ -494,7 +511,8 @@ footer a{color:var(--accent);}
         </div>
       </div>
       <div class="rank-score-bar"><span class="score-label">総合</span><div class="score-track"><div class="score-fill" style="width:65%"></div></div><span class="score-num">64.90点</span></div>
-      <div class="rank-why">なぜこの順位か — 押し上げた軸 <b>においリスク95点 / 維持管理82点</b>／押し下げた軸 <b>必要スペース65点 / 初期費用48点</b>。においリスク95点・維持管理82点は10種中最高ですが、初期費用48点が重く7位。UVB・保温球・ケージがすべて必要で、機材費が全種中最高クラスです。</div>
+      <div class="rank-why">においがほとんど気にならず、普段のお世話もいちばん楽な種類です。そのぶん用品代は高く、UVBライト・保温球・大きなケージがすべて必要になります。一生飼うには120cm級が目安で、最初からそれを見込んで用意することになります。</div>
+      <details class="rank-axes"><summary>この順位になった点数を見る</summary><div class="rank-axes-body"><span class="rank-axis"><span class="rank-axis-n">初期費用</span>48点<span class="rank-axis-w">配点40</span></span><span class="rank-axis"><span class="rank-axis-n">必要スペース</span>65点<span class="rank-axis-w">配点20</span></span><span class="rank-axis"><span class="rank-axis-n">飼育難易度</span>75点<span class="rank-axis-w">配点20</span></span><span class="rank-axis"><span class="rank-axis-n">普段のお世話</span>82点<span class="rank-axis-w">配点10</span></span><span class="rank-axis"><span class="rank-axis-n">においの気になりやすさ</span>95点<span class="rank-axis-w">配点10</span></span></div><p class="rank-axes-note">100点満点で当サイトが相対評価した点数です。測った値ではありません。「配点」は総合点を出すときの重みです。</p></details>
       <div class="rank-data">
         <div class="rank-data-item"><strong>成体の大きさ</strong>資料に記録された最大甲長：種全体のオス31.4cm・メス35.7cm（直線甲長／TTWG 2025, p.367）。通常の成体サイズではありません</div>
         <div class="rank-data-item"><strong>容器の目安</strong>120cm級（Testudo中でも大型）</div>
@@ -502,8 +520,8 @@ footer a{color:var(--accent);}
         <div class="rank-data-item"><strong>法規制・保全</strong>CITES II</div>
       </div>
       <div class="pros-cons">
-        <div class="pros"><div class="pros-title">費用面で有利な点</div><ul><li>においリスク95点で10種中最高</li><li>維持管理82点。水換えがない</li><li>EU産CBの流通が安定している</li></ul></div>
-        <div class="cons"><div class="cons-title">費用以外で見るべき点</div><ul><li>初期費用48点。上位6種とは別の費用帯</li><li>120cm級ケージが当サイトの目安</li></ul></div>
+        <div class="pros"><div class="pros-title">費用面で有利な点</div><ul><li>においが10種のなかでいちばん気になりにくい</li><li>水換えがないぶん、普段のお世話はいちばん楽</li><li>EU産CBの流通が安定している</li></ul></div>
+        <div class="cons"><div class="cons-title">費用以外で見るべき点</div><ul><li>最初にそろえる用品代は、上位6種より一段高い</li><li>120cm級ケージが当サイトの目安</li></ul></div>
       </div>
       <div class="rank-for">向いている方：においと日常の手間を最優先し、初期費用はかけられる方。費用順では7位ですが、維持の軽さは上位です。</div>
       <div class="rank-not">向いていない方：初期費用を抑えたい方。この種を費用で選ぶ理由はありません。</div>
@@ -519,7 +537,8 @@ footer a{color:var(--accent);}
         </div>
       </div>
       <div class="rank-score-bar"><span class="score-label">総合</span><div class="score-track"><div class="score-fill" style="width:63%"></div></div><span class="score-num">62.70点</span></div>
-      <div class="rank-why">なぜこの順位か — 押し上げた軸 <b>においリスク93点 / 維持管理80点</b>／押し下げた軸 <b>必要スペース65点 / 初期費用45点</b>。においリスク93点・維持管理80点はヘルマンリクガメとほぼ同等ですが、初期費用45点が10種中最低で8位です。</div>
+      <div class="rank-why">においと手間の少なさはヘルマンリクガメとほぼ同じですが、用品代は10種のなかでいちばんかかります。一生飼うには90〜120cm級の床面積が必要で、設備をひととおりそろえる前提になります。</div>
+      <details class="rank-axes"><summary>この順位になった点数を見る</summary><div class="rank-axes-body"><span class="rank-axis"><span class="rank-axis-n">初期費用</span>45点<span class="rank-axis-w">配点40</span></span><span class="rank-axis"><span class="rank-axis-n">必要スペース</span>65点<span class="rank-axis-w">配点20</span></span><span class="rank-axis"><span class="rank-axis-n">飼育難易度</span>72点<span class="rank-axis-w">配点20</span></span><span class="rank-axis"><span class="rank-axis-n">普段のお世話</span>80点<span class="rank-axis-w">配点10</span></span><span class="rank-axis"><span class="rank-axis-n">においの気になりやすさ</span>93点<span class="rank-axis-w">配点10</span></span></div><p class="rank-axes-note">100点満点で当サイトが相対評価した点数です。測った値ではありません。「配点」は総合点を出すときの重みです。</p></details>
       <div class="rank-data">
         <div class="rank-data-item"><strong>成体の大きさ</strong>報告された最大甲長46cm（雄・原記録に疑義あり）</div>
         <div class="rank-data-item"><strong>容器の目安</strong>90〜120cm級（床面積優先）</div>
@@ -527,8 +546,8 @@ footer a{color:var(--accent);}
         <div class="rank-data-item"><strong>法規制・保全</strong>CITES II／IUCN 絶滅危惧（VU）</div>
       </div>
       <div class="pros-cons">
-        <div class="pros"><div class="pros-title">費用面で有利な点</div><ul><li>においリスク93点</li><li>維持管理80点。水換えがない</li></ul></div>
-        <div class="cons"><div class="cons-title">費用以外で見るべき点</div><ul><li>初期費用45点で10種中最低</li><li>亜種が多く、亜種ごとに温湿度条件が違う</li><li>当サイトの判定は中〜上級</li></ul></div>
+        <div class="pros"><div class="pros-title">費用面で有利な点</div><ul><li>においはほとんど気にならない</li><li>水換えがないぶん、普段のお世話は楽なほう</li></ul></div>
+        <div class="cons"><div class="cons-title">費用以外で見るべき点</div><ul><li>最初にそろえる用品代は10種のなかでいちばんかかる</li><li>亜種が多く、亜種ごとに温湿度条件が違う</li><li>当サイトの判定は中〜上級</li></ul></div>
       </div>
       <div class="rank-for">向いている方：地中海系リクガメの経験があり、産地・亜種まで調べて選べる方。</div>
       <div class="rank-not">向いていない方：はじめての方。亜種ごとの環境差に対応する知識が必要です。</div>
@@ -544,7 +563,8 @@ footer a{color:var(--accent);}
         </div>
       </div>
       <div class="rank-score-bar"><span class="score-label">総合</span><div class="score-track"><div class="score-fill" style="width:62%"></div></div><span class="score-num">62.10点</span></div>
-      <div class="rank-why">なぜこの順位か — 押し上げた軸 <b>初期費用75点 / 飼育難易度55点</b>／押し下げた軸 <b>必要スペース52点 / 維持管理52点</b>。初期費用75点ながら必要スペース52点・維持管理52点が低く9位。10位との差は5.30点です。</div>
+      <div class="rank-why">用品代そのものは中くらいです。ただし成体には90〜120cmの水槽と、砂を敷ける底面積が必要になります。砂に潜る習性に合わせた環境づくりと、ろ過の余裕が要るぶん、置き場所とお世話の負担は大きめです。</div>
+      <details class="rank-axes"><summary>この順位になった点数を見る</summary><div class="rank-axes-body"><span class="rank-axis"><span class="rank-axis-n">初期費用</span>75点<span class="rank-axis-w">配点40</span></span><span class="rank-axis"><span class="rank-axis-n">必要スペース</span>52点<span class="rank-axis-w">配点20</span></span><span class="rank-axis"><span class="rank-axis-n">飼育難易度</span>55点<span class="rank-axis-w">配点20</span></span><span class="rank-axis"><span class="rank-axis-n">普段のお世話</span>52点<span class="rank-axis-w">配点10</span></span><span class="rank-axis"><span class="rank-axis-n">においの気になりやすさ</span>55点<span class="rank-axis-w">配点10</span></span></div><p class="rank-axes-note">100点満点で当サイトが相対評価した点数です。測った値ではありません。「配点」は総合点を出すときの重みです。</p></details>
       <div class="rank-data">
         <div class="rank-data-item"><strong>成体の大きさ</strong>TTWG 2025が狭義のPelodiscus sinensisについて掲載する最大直線甲長は23.0cm（通常の成体サイズではありません）</div>
         <div class="rank-data-item"><strong>容器の目安</strong>成体は90〜120cm＋砂を敷ける底面積</div>
@@ -552,7 +572,7 @@ footer a{color:var(--accent);}
         
       </div>
       <div class="pros-cons">
-        <div class="pros"><div class="pros-title">費用面で有利な点</div><ul><li>初期費用75点。迎えるときの費用は抑えられる</li><li>砂に潜る行動と素早い遊泳を観察できる</li></ul></div>
+        <div class="pros"><div class="pros-title">費用面で有利な点</div><ul><li>迎えるときの用品代は抑えやすい</li><li>砂に潜る行動と素早い遊泳を観察できる</li></ul></div>
         <div class="cons"><div class="cons-title">費用以外で見るべき点</div><ul><li>攻撃的で、ハンドリングには向かない</li><li>成体は90〜120cm＋砂を敷ける底面積が目安</li><li>革質の甲羅を傷つけない砂底とろ過の余裕が必要</li><li>販売名だけでは分類を確定できない</li></ul></div>
       </div>
       <div class="rank-for">向いている方：スッポン独自の生態を目的に、砂底と大型水槽を用意できる方。</div>
@@ -569,7 +589,8 @@ footer a{color:var(--accent);}
         </div>
       </div>
       <div class="rank-score-bar"><span class="score-label">総合</span><div class="score-track"><div class="score-fill" style="width:57%"></div></div><span class="score-num">56.80点</span></div>
-      <div class="rank-why">なぜこの順位か — 押し上げた軸 <b>初期費用62点 / 維持管理62点</b>／押し下げた軸 <b>においリスク48点 / 必要スペース45点</b>。初期費用62点で10位。必要スペース45点が重くのしかかります。当サイトの判定は上級で、成体には首の長さを含めて120cm級が必要です。費用の点数と、実際に必要な設備が最も食い違う種です。</div>
+      <div class="rank-why">用品代だけ見れば極端に高いわけではありません。ただし成体は首の長さを含めて120cm級の水槽が必要で、当サイトの判定は上級です。10種のなかでは、費用の点数と実際に必要な設備がもっとも食い違う種類です。</div>
+      <details class="rank-axes"><summary>この順位になった点数を見る</summary><div class="rank-axes-body"><span class="rank-axis"><span class="rank-axis-n">初期費用</span>62点<span class="rank-axis-w">配点40</span></span><span class="rank-axis"><span class="rank-axis-n">必要スペース</span>45点<span class="rank-axis-w">配点20</span></span><span class="rank-axis"><span class="rank-axis-n">飼育難易度</span>60点<span class="rank-axis-w">配点20</span></span><span class="rank-axis"><span class="rank-axis-n">普段のお世話</span>62点<span class="rank-axis-w">配点10</span></span><span class="rank-axis"><span class="rank-axis-n">においの気になりやすさ</span>48点<span class="rank-axis-w">配点10</span></span></div><p class="rank-axes-note">100点満点で当サイトが相対評価した点数です。測った値ではありません。「配点」は総合点を出すときの重みです。</p></details>
       <div class="rank-data">
         <div class="rank-data-item"><strong>成体の大きさ</strong>甲長25〜35cm（成体は35cmに達する）</div>
         <div class="rank-data-item"><strong>容器の目安</strong>成体は120cm級（首の長さ込み）</div>
@@ -577,7 +598,7 @@ footer a{color:var(--accent);}
         
       </div>
       <div class="pros-cons">
-        <div class="pros"><div class="pros-title">費用面で有利な点</div><ul><li>迎えるときの費用は中位。初期費用62点</li></ul></div>
+        <div class="pros"><div class="pros-title">費用面で有利な点</div><ul><li>迎えるときの用品代は10種のなかで中くらい</li></ul></div>
         <div class="cons"><div class="cons-title">費用以外で見るべき点</div><ul><li>当サイトの判定は上級</li><li>成体は首の長さを含めて120cm級が目安</li><li>遊泳力が高く大食漢で、強力な濾過が必要</li><li>種ページに「省スペースで飼育したい方には向かない」と明記</li></ul></div>
       </div>
       <div class="rank-for">向いている方：大型曲頸類の迫力を目的に、成体向けの120cm級を用意できる上級者。</div>
@@ -640,11 +661,11 @@ footer a{color:var(--accent);}
 
   <h2>よくある質問</h2>
   <div class="faq-list">
-    <div class="faq-item"><div class="faq-q">このランキングは実際の金額の安い順ですか？</div><div class="faq-a">いいえ。初期費用40点・必要スペース20点・飼育難易度20点・維持管理10点・においリスク10点を重み付けして合計した、当サイトの評価による順位です。点数は価格そのものではありません。生体の販売価格はこのページでは金額として示していません。店舗・時期・血統で大きく変わり、確認できないためです。</div></div>
+    <div class="faq-item"><div class="faq-q">このランキングは実際の金額の安い順ですか？</div><div class="faq-a">いいえ。初期費用40点・必要スペース20点・飼育難易度20点・普段のお世話10点・においの気になりやすさ10点を重み付けして合計した、当サイトの評価による順位です。点数は価格そのものではありません。生体の販売価格はこのページでは金額として示していません。店舗・時期・血統で大きく変わり、確認できないためです。</div></div>
     <div class="faq-item"><div class="faq-q">安い亀を選べば、ずっと安く飼えますか？</div><div class="faq-a">いいえ。この採点の「初期費用」は迎えるときの費用で、成体になってからの容器・ろ過・保温の買い替えは含みません。たとえばヤエヤマイシガメは開始時60cm水槽ですが、成体は90cmが当サイトの目安で、水槽・ろ過・置き台を買い替えることになります。10位のジーベンロックナガクビガメは成体に首の長さを含めて120cm級が必要です。各カードの「成長に伴う買い替え」を必ず見てください。</div></div>
     <div class="faq-item"><div class="faq-q">費用で選べば、はじめてでも飼いやすい種になりますか？</div><div class="faq-a">なりません。このTOP10のうち、当サイトが「入門」または「入門〜中級」と判定しているのは4種（ミシシッピニオイガメ・クサガメ・カブトニオイガメ・ロシアリクガメ）だけで、残る6種は中級以上です。はじめての1頭を選ぶなら、飼育難易度を30点で最重視した<a href="ranking-beginner-top10.html">飼いやすい亀ランキングTOP10</a>のほうが目的に合います。</div></div>
     <div class="faq-item"><div class="faq-q">費用を抑えるために、設備を減らしてもいいですか？</div><div class="faq-a">減らせません。水槽・ろ過・保温・UVBは種ごとに必要なものが決まっていて、点数が高い種でも必要な設備は変わりません。費用を下げられるのは、同じ役割の機材のなかで選び方を変えたときです。各種の飼育ページの「推奨機材セット」で、その種に必要な一式を確認してください。</div></div>
-    <div class="faq-item"><div class="faq-q">初期費用が同点1位なのに、クサガメは6位なのはなぜ？</div><div class="faq-a">初期費用はミシシッピニオイガメと同じ95点ですが、においリスク36点が10種中最低、維持管理55点も低いためです。この2軸で合計9.1点を失い、総合では10.50点の差になりました。費用だけを見るなら同点1位です。</div></div>
+    <div class="faq-item"><div class="faq-q">初期費用が同点1位なのに、クサガメは6位なのはなぜ？</div><div class="faq-a">初期費用はミシシッピニオイガメと同じ95点ですが、においの気になりやすさ36点が10種中最低、普段のお世話55点も低いためです。この2軸で合計9.1点を失い、総合では10.50点の差になりました。費用だけを見るなら同点1位です。</div></div>
     <div class="faq-item"><div class="faq-q">リクガメで費用を抑えるならどれですか？</div><div class="faq-a">4位のロシアリクガメです。リクガメのなかでは初期費用80点で最も高い評価でした。ヘルマンリクガメ48点・ギリシャリクガメ45点と比べて差が大きいのは、UVB・保温球・ケージの構成がよりシンプルに収まるためです。ただし容器は90cm級ケージ〜が当サイトの目安で、水棲の上位3種より場所を取ります。</div></div>
     <div class="faq-item"><div class="faq-q">難易度やにおいの点数は測定した値ですか？</div><div class="faq-a">いいえ。当サイトが各種の飼育ページの条件をもとに相対評価した点数です。測定器で測った値でも、第三者機関の認定でもありません。採点基準と各軸の配点はこのページに明記しています。</div></div>
     <div class="faq-item"><div class="faq-q">この順位は他のランキングと比べられますか？</div><div class="faq-a">比べられません。当サイトのランキングは記事ごとに採点基準が違います。本ページは初期費用40点を最重視した基準、<a href="ranking-beginner-top10.html">飼いやすい亀ランキングTOP10</a>は飼育難易度30点を最重視した基準で、1位が異なります。同じ採点結果として順位を並べないでください。</div></div>
@@ -736,7 +757,7 @@ footer a{color:var(--accent);}
       "name": "このランキングは実際の金額の安い順ですか？",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "いいえ。初期費用40点・必要スペース20点・飼育難易度20点・維持管理10点・においリスク10点を重み付けして合計した、当サイトの評価による順位です。点数は価格そのものではありません。生体の販売価格はこのページでは金額として示していません。店舗・時期・血統で大きく変わり、確認できないためです。"
+        "text": "いいえ。初期費用40点・必要スペース20点・飼育難易度20点・普段のお世話10点・においの気になりやすさ10点を重み付けして合計した、当サイトの評価による順位です。点数は価格そのものではありません。生体の販売価格はこのページでは金額として示していません。店舗・時期・血統で大きく変わり、確認できないためです。"
       }
     },
     {
@@ -768,7 +789,7 @@ footer a{color:var(--accent);}
       "name": "初期費用が同点1位なのに、クサガメは6位なのはなぜ？",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "初期費用はミシシッピニオイガメと同じ95点ですが、においリスク36点が10種中最低、維持管理55点も低いためです。この2軸で合計9.1点を失い、総合では10.50点の差になりました。費用だけを見るなら同点1位です。"
+        "text": "初期費用はミシシッピニオイガメと同じ95点ですが、においの気になりやすさ36点が10種中最低、普段のお世話55点も低いためです。この2軸で合計9.1点を失い、総合では10.50点の差になりました。費用だけを見るなら同点1位です。"
       }
     },
     {
