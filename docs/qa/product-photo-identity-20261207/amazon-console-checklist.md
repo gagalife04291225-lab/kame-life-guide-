@@ -201,3 +201,56 @@ Amazon の公式レート（[API Rates](https://affiliate.amazon.co.jp/creatorsa
 - 失敗したら**その段階で止める**。次の段階へ進まない。
 - どの段階でも、画像URLの保存期間（アソシエイト規約 (h) の24時間）の扱いは
   既存の実装（Workerが参照を保持し、画像そのものは保存しない）のまま変えない。
+
+---
+
+## 9. 403の原因が確定した（2026-12-08・診断を1回だけ実行）
+
+所有者の承認を得て、許可済みASIN **1件**で `getItems` を**1回だけ**呼び、応答を分類した。
+1トランザクションのみ（公式レートは 1 TPS / 8,640 TPD）。認証情報・トークン・応答本文は出力していない。
+
+```
+DIAG version_matches = true
+DIAG credential_id_present = true / secret_present = true
+DIAG token_http = 200
+DIAG token_issued = true / token_type = bearer / expires_in = 3600 / scope = creatorsapi::default
+DIAG getitems_http = 403 / asins = 1
+DIAG CREATORS_API_ERROR status=403 type=AccessDeniedException reason=AssociateNotEligible category=eligibility
+```
+
+### 確定した結論
+
+**原因は「アカウントの利用資格」ただ1つ。** Amazon が返した `reason` が
+`AssociateNotEligible` だった。公式の定義は
+「直近30日間に適格販売（qualified sales）が10件以上」。
+
+**設定の問題ではないことが、同じ実行で確認できている。**
+
+| 確認項目 | 実測 | 判定 |
+|---|---|---|
+| 認証情報のVersion | 保存値が 3.3 と一致 | **正常** |
+| 認証情報の存在 | ID・Secret とも設定済み | **正常** |
+| OAuthトークンの取得 | `http=200`・bearer・3600秒 | **正常** |
+| 付与スコープ | `creatorsapi::default` | **正常** |
+| APIエンドポイント／リクエスト形式 | `getItems` まで到達（403はAPI側の応答） | **正常** |
+| パートナータグの紐付け | 不一致なら400になる。403だった | **正常** |
+| アプリの承認状態 | 未承認なら `AuthorizationFailed`。`AssociateNotEligible` だった | **正常** |
+| 利用資格 | `AssociateNotEligible` | **これが原因** |
+
+→ **§1〜§4 の管理画面確認は不要になった。** 直すべき設定は無い。
+
+### 所有者に必要な操作（これだけ）
+
+**設定変更では解決しない。** 直近30日の適格販売が10件以上になるのを待つ。
+進捗は https://affiliate.amazon.co.jp/ の **レポート → 直近30日 → 出荷済み商品** で数える
+（発注済みではなく**出荷済み**）。
+
+条件を満たしたら、§8 の段階計画で許可済みASIN 1件から再開する。
+再開の判定は、同じ診断行の `category` が `eligibility` から変わるかどうかで分かる。
+
+### サイト側の扱い
+
+Amazon公式画像は**当面使えない**。写真は楽天の正規画像のみで運用する。
+日次処理（`rakuten-sync` の `amazon-photos` ジョブ）は 403 で停止するが、
+**既存の写真を壊さない**（`refresh` を呼ばずに終了する）。
+403の間はジョブのログに上記の分類行が1行出るだけで、副作用は無い。

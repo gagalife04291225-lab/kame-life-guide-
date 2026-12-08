@@ -195,7 +195,7 @@ export const categoryPhotos = {
     "itemCode": "chanet:10259385"
   },
   "kotobuki_superturbo_triplebox600": {
-    "label": "コトブキ スーパーターボ トリプルボックス600",
+    "label": "コトブキ トリプルボックス600（3BOX600）",
     "image": "https://thumbnail.image.rakuten.co.jp/@0_mall/chanet/cabinet/195/19584-1.jpg?_ex=128x128",
     "link": "https://hb.afl.rakuten.co.jp/hgc/g00pyjhn.nhbnncfa.g00pyjhn.nhbnodd2/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fchanet%2F19584%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fchanet%2Fi%2F10030289%2F&rafcid=wsc_i_is_fa8391ab-300d-4c4c-be83-ca2ddfdc47be",
     "itemCode": "chanet:10030289"
