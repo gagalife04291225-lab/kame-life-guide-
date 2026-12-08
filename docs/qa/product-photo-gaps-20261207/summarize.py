@@ -56,7 +56,11 @@ def summarize(source, out):
     for check in ('写真が1点以上見える','全掲載位置で写真が見える'):
         assert sum(results[check].values()) == len(unique)
     assert sum(gaps.values()) == results.get('販売先・写真の掲載位置',{}).get('FAIL',0)
-    report=dict(width=width, entries=len(pages), destinations=len(unique), aliases=aliases, totals=results, shownTypes=kinds)
+    # 配信対象外テンプレートは商品写真の実装対象ではないので、件数を分けて持つ。
+    excluded = sum(v for k, v in gaps.items() if k[2].startswith('ダミー商品名'))
+    failed = results.get('販売先・写真の掲載位置', {}).get('FAIL', 0)
+    report=dict(width=width, entries=len(pages), destinations=len(unique), aliases=aliases, totals=results,
+                shownTypes=kinds, templateExcluded=excluded, implementationTarget=failed - excluded)
     (out/('summary-'+width+'.json')).write_text(json.dumps(report, ensure_ascii=False, indent=2),encoding='utf8')
     (out/('gaps-'+width+'.jsonl')).write_text(''.join(json.dumps(dict(商品=k[0],掲載名=k[1],対応=k[2],件数=v),ensure_ascii=False)+'\n' for k,v in gaps.most_common()),encoding='utf8')
     print(json.dumps(report,ensure_ascii=False))

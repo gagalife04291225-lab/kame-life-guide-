@@ -833,9 +833,9 @@ export const reviewedPhotos = {
     "itemCode": "chanet:11078585"
   },
   "B09TF6B5P4": {
-    "label": "水槽 60cm規格",
+    "label": "GEX マリーナ60cm水槽 MR600BKST-N",
     "productId": "tank_60",
-    "masterName": "水槽 60cm規格",
+    "masterName": "GEX マリーナ60cm水槽 MR600BKST-N",
     "image": "https://thumbnail.image.rakuten.co.jp/@0_mall/chanet/cabinet/2697/269467-1.jpg?_ex=128x128",
     "link": "https://hb.afl.rakuten.co.jp/hgc/g00pyjhn.nhbnncfa.g00pyjhn.nhbnodd2/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fchanet%2F269467%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fchanet%2Fi%2F11078587%2F&rafcid=wsc_i_is_fa8391ab-300d-4c4c-be83-ca2ddfdc47be",
     "itemCode": "chanet:11078587"

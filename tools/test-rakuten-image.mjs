@@ -81,6 +81,30 @@ t('demotionUpdates に rakutenImageUrl: null',
   Object.prototype.hasOwnProperty.call(demotionUpdates('2026-09-07', null), 'rakutenImageUrl') &&
   demotionUpdates('2026-09-07', null).rakutenImageUrl === null, true);
 
+console.log('\n[5] available な商品が必ず写真を出せること');
+// tank_60 は rakutenStatus: 'available' のまま rakutenImageUrl が空で、
+// 写真レジストリは別オファーを指していた。読者には写真が1枚も出ず、
+// 日次同期も CI も気づけなかった。その状態を構造的に検出する。
+{
+  const { PRODUCTS } = await import('../data/products.js');
+  const { reviewedPhotos } = await import('../js/reviewed-product-photos.js');
+  const byProduct = new Map();
+  for (const entry of Object.values(reviewedPhotos)) {
+    if (entry.productId) byProduct.set(entry.productId, entry);
+  }
+  const blind = [];
+  for (const product of Object.values(PRODUCTS)) {
+    if (product.rakutenStatus !== 'available') continue;
+    if (product.rakutenImageUrl) continue;
+    // 画像が無くても、同じオファーを指すレジストリ写真があれば表示できる。
+    const entry = byProduct.get(product.id);
+    const covered = entry && entry.masterName === product.name &&
+      entry.itemCode === product.rakutenItemCode;
+    if (!covered) blind.push(product.id);
+  }
+  t('available かつ写真を出せない商品が無い (' + (blind.join(', ') || 'なし') + ')', blind.length, 0);
+}
+
 console.log('\n──────────────────────────────');
 console.log('PASS ' + pass + ' / FAIL ' + fail);
 process.exit(fail === 0 ? 0 : 1);

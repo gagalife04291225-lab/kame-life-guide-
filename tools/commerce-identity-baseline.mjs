@@ -129,6 +129,34 @@ export function reviewedRakutenWithdrawalText(source){
  assert.equal(out.split(bankOld).length,2,'expected original Turtle Bank search term');
  return out.replace(bankOld,`    rakutenSearchTerm: '${TURTLE_BANK_SEARCH}',`);
 }
+// The 60cm tank's Rakuten offer (chanet:10092671) was a Suzuki ranchu tank, a
+// different product from its Amazon ASIN, and it is now out of stock. Both routes
+// are pinned to the GEX Marina MR600BKST-N the ASIN already names, and the display
+// name and copy carry the maker's own caution about lamps on a Marina frame.
+const TANK60_ID='tank_60';
+const TANK60_NAME='GEX マリーナ60cm水槽 MR600BKST-N';
+const TANK60_ITEM='chanet:11078587';
+const TANK60_WHY='\u5c0f\u578b\u6c34\u68f2\u30ac\u30e1\u306e\u57fa\u672c\u98fc\u80b2\u5bb9\u5668\u300260\u00d730\u00d736cm\u30fb\u7d0457L\u306e\u6a2a\u9577\u30bf\u30a4\u30d7\u3067\u6c34\u63db\u3048\u3057\u3084\u3059\u3044\u3002\u30e1\u30fc\u30ab\u30fc\u306f\u300c\u30de\u30ea\u30fc\u30ca\u6c34\u69fd\u3067\u722c\u866b\u985e\u3092\u98fc\u80b2\u3059\u308b\u5834\u5408\u3001\u4fdd\u6e29\u7403\u3084\u7d2b\u5916\u7dda\u7403\u3092\u8a2d\u7f6e\u3059\u308b\u3068\u67a0\u306e\u5909\u5f62\u3084\u5909\u8272\u306b\u3064\u306a\u304c\u308b\u5834\u5408\u304c\u3042\u308b\u300d\u3068\u6848\u5185\u3057\u3066\u3044\u308b\u305f\u3081\u3001\u30e9\u30f3\u30d7\u306f\u67a0\u306b\u89e6\u308c\u306a\u3044\u4f4d\u7f6e\u306b\u8a2d\u7f6e\u3059\u308b';
+function applyReviewedTank60Offer(before,after){
+ const old=before[TANK60_ID],now=after[TANK60_ID];
+ if(!old&&!now)return;
+ assert.equal(now.rakutenStatus,'available',TANK60_ID+' offer status');
+ assert.equal(now.rakutenItemCode,TANK60_ITEM,TANK60_ID+' offer item code');
+ assert.ok(now.rakutenImageUrl,TANK60_ID+' offer image');
+ assert.ok(now.rakutenUrl&&now.rakutenUrl.includes('11078587'),TANK60_ID+' offer url');
+ assert.equal(now.name,TANK60_NAME,TANK60_ID+' display name');
+ old.name=now.name;
+ old.why=now.why;
+ for(const key of RAKUTEN_FEED_KEYS)if(Object.hasOwn(now,key))old[key]=now[key];else delete old[key];
+}
+export function reviewedTank60Text(source){
+ const oldName="    name: '\u6c34\u69fd 60cm\u898f\u683c',";
+ const oldWhy="    why: '\u5c0f\u578b\u6c34\u68f2\u30ac\u30e1\u306e\u57fa\u672c\u98fc\u80b2\u5bb9\u5668\u3002\u6c34\u63db\u3048\u3057\u3084\u3059\u3044\u6a2a\u9577\u30bf\u30a4\u30d7',";
+ assert.equal(source.split(oldName).length,2,'expected original tank_60 name');
+ assert.equal(source.split(oldWhy).length,2,'expected original tank_60 why');
+ const newWhy="    why: '"+TANK60_WHY+"',";
+ return source.replace(oldName,"    name: '"+TANK60_NAME+"',").replace(oldWhy,newWhy);
+}
 function applyReviewedThermoProTp49(before,after){
  const old=before[THERMOPRO_ID],now=after[THERMOPRO_ID];
  if(!old&&!now)return;
@@ -241,10 +269,11 @@ export function applyCommittedRakutenSync(before,after,root){
  applyReviewedInkbirdHold(before,after);
  applyReviewedThermoProTp49(before,after);
  applyReviewedRakutenWithdrawal(before,after);
+ applyReviewedTank60Offer(before,after);
  applyReviewedEheim2217(before,after);
  for(const [id,product] of Object.entries(before))for(const key of RAKUTEN_FEED_KEYS){
   // The exact hold was validated above; all other products remain pinned to the trusted feed.
-  if(id===INKBIRD_ID||id===THERMOPRO_ID||NO_RAKUTEN_IDS.includes(id))continue;
+  if(id===INKBIRD_ID||id===THERMOPRO_ID||id===TANK60_ID||NO_RAKUTEN_IDS.includes(id))continue;
   const pinned=committed[id],actual=after[id];
   assert.equal(Object.hasOwn(actual,key),Object.hasOwn(pinned,key),id+' committed feed presence '+key);
   assert.deepEqual(actual[key],pinned[key],id+' committed feed '+key);
