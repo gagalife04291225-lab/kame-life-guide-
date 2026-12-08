@@ -161,7 +161,12 @@ function applyReviewedThermoProTp49(before,after){
  const old=before[THERMOPRO_ID],now=after[THERMOPRO_ID];
  if(!old&&!now)return;
  assert.equal(now.rakutenStatus,'search');
- for(const key of RAKUTEN_FEED_KEYS.filter(key=>key!=='rakutenStatus'))assert.equal(now[key],null,THERMOPRO_ID+' cleared '+key);
+ // 守るべきは「別商品のオファーが再び付かないこと」。日次同期は検索しても採用できなかった
+ // 日付と採点を記録するので、rakutenLastUpdated / rakutenConfidence はその対象から外す。
+ // ここを全フィールド null で縛ると、同期が走るたびに main の検査が落ちる（2026-12-08 に発生）。
+ for(const key of ['rakutenUrl','rakutenItemCode','rakutenPrice','rakutenShop','rakutenImageUrl']){
+  assert.equal(now[key],null,THERMOPRO_ID+' cleared '+key);
+ }
  assert.equal(now.rakutenSearchTerm,THERMOPRO_SEARCH);
  old.rakutenSearchTerm=THERMOPRO_SEARCH;
  for(const key of RAKUTEN_FEED_KEYS)old[key]=now[key];

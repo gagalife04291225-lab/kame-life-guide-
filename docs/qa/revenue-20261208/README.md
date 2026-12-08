@@ -199,3 +199,39 @@ meta / og:description / JSON-LD の3箇所を同じ文面に揃えた。
 
 3幅すべて PASS。絞り込み後23種・カードと件数が画面内・もう一度押すと119種へ戻る・
 横溢れなし・JSエラー0。絞り込みの仕組み自体は変更していない。
+
+---
+
+## 10. 日次同期が毎朝 main の検査を落とす不具合（2026-12-08・修正）
+
+PR #288 のCIが落ちたので調べたところ、**main 単体でも同じ5件が落ちていた**。
+`git worktree` で main の内容だけを検査して確認済み。**PRの変更とは無関係の既存不具合。**
+
+### 原因
+
+今朝の自動同期（`ba84cd5c chore: auto update rakuten prices [2026-12-08]`）が
+`thermometer_digital`（ThermoPro TP-49）に `rakutenConfidence: 7.9` と
+`rakutenLastUpdated: '2026-12-08'` を書き込んだ。
+
+一方、承認済み例外 `applyReviewedThermoProTp49` は
+**`rakutenStatus` 以外のフィード項目をすべて null** であることを要求していた。
+TP-49 は `rakutenIdentityHold` を持たないため同期の対象に残り続ける。
+**つまり同期が走るたびに必ず落ちる構造だった。**
+
+落ちていた検査: `test-audit-analytics` / `test-home-equipment-guidance` /
+`test-measurement-labels` / `test-quick-facts-copy` / `test-shared-products-round3`
+
+### 修正
+
+例外が守るべきなのは「**別商品のオファーが再び付かないこと**」であって、
+同期の作業記録ではない。縛る対象を同一性フィールドだけに絞った。
+
+| フィールド | 変更前 | 変更後 |
+|---|---|---|
+| `rakutenUrl` / `rakutenItemCode` / `rakutenPrice` / `rakutenShop` / `rakutenImageUrl` | null必須 | **null必須（維持）** |
+| `rakutenStatus` | `'search'` | **`'search'`（維持）** |
+| `rakutenSearchTerm` | `ThermoPro TP-49` | **維持** |
+| `rakutenLastUpdated` / `rakutenConfidence` | null必須 | **同期の記録を許可** |
+
+これで「誤ったオファーが付く」ことは今までどおり検出しつつ、
+日次同期が正常に走っても検査が落ちなくなる。
