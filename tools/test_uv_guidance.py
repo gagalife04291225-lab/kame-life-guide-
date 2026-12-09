@@ -26,7 +26,22 @@ class UVGuidance(unittest.TestCase):
  def test_reviewed_product_links_and_safety_sources(self):
   self.assertEqual(re.findall(r'data-asin="([^"]+)"',self.h),self.baseline['asins'])
   sources=['https://zoomed.com/lighting-uvb-education-additional-information/','https://zoomed.com/lighting-uvb-education-what-is-uvb/','https://vcahospitals.com/know-your-pet/turtles-aquatic-housing']
-  links=re.findall(r'href="([^"]+)"',self.h)
+  safety_notes=re.findall(r'<p class="equipment-safety">.*?</p>',self.h,re.S)
+  self.assertEqual(len(safety_notes),14)
+  approved_safety_sources={
+   'https://product.gex-fp.co.jp/faq/index.php?cid=402&amp;id=804&amp;m=ProductListDetail&amp;mf=3',
+   'https://www.viva-rep.com/pdf/book2024.pdf#page=11',
+   'https://www.zensui.co.jp/products/reptiles/mycro-uv-led.html',
+   'https://zoomed.com/lighting-uvb-education-choosing-a-uvb-source/',
+   'https://zoomed.com/wp-content/uploads/ReptiSun_T5HO_5.0-10.0_Instructions.pdf',
+   'https://zoomed.com/powersun-uv/',
+   'https://arcadiareptile.com/lighting/prot5/',
+  }
+  for note in safety_notes:
+   refs=re.findall(r'href="([^"]+)"',note)
+   self.assertEqual(len(refs),1)
+   self.assertIn(refs[0],approved_safety_sources)
+  links=re.findall(r'href="([^"]+)"',re.sub(r'<p class="equipment-safety">.*?</p>','',self.h,flags=re.S))
   self.assertEqual([x for x in links if x not in sources],self.baseline['links'])
   for s in sources:self.assertEqual(links.count(s),1)
  def test_markup_and_anchors(self):
