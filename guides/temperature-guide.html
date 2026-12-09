@@ -198,6 +198,10 @@ footer a:hover{color:rgba(201,169,107,.60);}
 }
 </script>
 <link rel="stylesheet" href="../css/system.css">
+<style>
+.equipment-safety{box-sizing:border-box;margin:8px 0;padding:8px 10px;border-inline-start:3px solid #a67b35;background:#fbf4e4;color:#413628;font-size:.9rem;line-height:1.65;overflow-wrap:anywhere}
+.equipment-safety a{color:#245446;text-decoration:underline}
+</style>
 </head>
 <body class="klg-has-nav">
 <svg class="klg-sprite" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg"><defs>
@@ -294,7 +298,7 @@ footer a:hover{color:rgba(201,169,107,.60);}
         <span class="symptom-icon">💧</span>
         <div>
           <span class="symptom-label">水温（水棲・半水棲ガメ必須）</span>
-          消化・免疫の基盤。水中ヒーターやサーモスタットで25〜28℃に維持するのが基本。30℃超えは病原菌が増殖しやすいため危険。
+          水温の目安は種類や成長段階で変わります。加温が必要ならカメ用と確認できる器具を選び、器具の設定表示だけでなく別の水温計で測ってください。
         </div>
       </li>
       <li>
@@ -324,7 +328,7 @@ footer a:hover{color:rgba(201,169,107,.60);}
   <div class="wrap">
     <span class="section-eyebrow">Equipment</span>
     <h2 id="equipment">温度管理機器の種類と比較</h2>
-    <p>温度管理に使う機器は複数あります。用途が異なるため、組み合わせて使うのが基本です。</p>
+    <p>温度管理に使う機器は複数あります。用途はそれぞれ違います。別の機器と組み合わせるときは、両方の説明書で対応を確認してください。</p>
     <div style="overflow-x:auto;">
       <table class="cmp-table">
         <thead>
@@ -334,30 +338,30 @@ footer a:hover{color:rgba(201,169,107,.60);}
           <tr>
             <td><strong>水中ヒーター</strong></td>
             <td>水温を一定に保つ</td>
-            <td><span class="cmp-badge cmp-badge--rec">水棲必須</span></td>
+            <td><span class="cmp-badge cmp-badge--ok">水温に応じて</span></td>
             <td>¥1,500〜4,000</td>
-            <td>適切なW数を選ぶ（水量×1〜2W目安）</td>
+            <td>カメに使えるか、実水量・最低水位・設置向きを型番ごとに確認</td>
           </tr>
           <tr>
             <td><strong>サーモスタット</strong></td>
             <td>ヒーターの温度を自動制御</td>
             <td><span class="cmp-badge cmp-badge--rec">強く推奨</span></td>
             <td>¥2,500〜8,000</td>
-            <td>ないと過加熱・故障で水温急上昇のリスク</td>
+            <td>対応する機器と接続できるW数を両方の説明書で確認</td>
           </tr>
           <tr>
             <td><strong>バスキングランプ</strong></td>
             <td>バスキングスポットの高温を作る</td>
             <td><span class="cmp-badge cmp-badge--rec">全種必須</span></td>
             <td>¥800〜3,000</td>
-            <td>タイマー制御推奨（12時間点灯）</td>
+            <td>灯具の上限W数と使える球を確認。14cmライトドームは75Wまで</td>
           </tr>
           <tr>
             <td><strong>セラミックヒーター</strong></td>
             <td>光なしで夜間の気温を保温</td>
             <td><span class="cmp-badge cmp-badge--ok">夜間推奨</span></td>
             <td>¥1,500〜4,000</td>
-            <td>サーモスタットとの併用が必須</td>
+            <td>同じ口金でも保温球と同じ灯具で使えるとは限りません。対応灯具・制御器は説明書で確認</td>
           </tr>
           <tr>
             <td><strong>温湿度計</strong></td>
@@ -446,7 +450,7 @@ footer a:hover{color:rgba(201,169,107,.60);}
         <span class="symptom-icon">❄️</span>
         <div>
           <span class="symptom-label">冬の夜間冷却対策</span>
-          日本の冬は夜間に室温が10〜15℃まで下がることがある。夜間専用のセラミックヒーター＋サーモスタットで最低温度を保つ。水中ヒーターは夜間も稼働させ、水温が22℃以下にならないよう管理する。
+          夜間の室温が下がる季節は、飼っている種類の目安に合わせて、朝の水温やケージ内の気温も測ります。夜間に加温するなら、その用途に対応する器具を説明書どおりに使ってください。
         </div>
       </li>
       <li>
@@ -471,69 +475,27 @@ footer a:hover{color:rgba(201,169,107,.60);}
 <section class="section section--alt" id="products" aria-labelledby="products-h">
   <div class="wrap">
     <span class="section-eyebrow">Recommended</span>
-    <h2 id="products-h">おすすめ温度管理機器 3選</h2>
-    <p>予算・水槽サイズ別に3段階でまとめました。Amazon（kamelife090e-22）のリンクは最新価格でご確認ください。</p>
+    <h2 id="products-h">水中ヒーターを買う前に</h2>
+    <p>幅が同じ水槽でも、水深によって水量は変わります。先に、カメに必要な水深と水温を決めてください。</p>
+    <p class="equipment-safety"><strong>買う前に：</strong>水中ヒーターを空気中で通電しないでください。水換えや掃除の前には電源を抜き、引き上げるまでの待ち時間や戻すときの水位は機種の説明書を守ります。 <a href="https://www.gex-fp.co.jp/support/product/information/caution/heater.html">GEXのヒーター安全案内</a></p>
     <div class="prod-grid">
-
       <div class="prod-card">
-        <span class="prod-tier prod-tier--essential">Essential — まず始めるなら</span>
-        <p class="prod-name">GEX セーフカバー オートヒーター<br><small style="font-size:0.875rem;font-weight:400;">（水中ヒーター・サーモ内蔵）</small></p><span class="product-photo-slot" data-category-photo="sh160" data-photo-heading="GEX セーフカバー オートヒーター（水中ヒーター・サーモ内蔵）"></span>
-        <p class="prod-spec">
-          <strong>種類：</strong>水中ヒーター（サーモスタット内蔵）<br>
-          <strong>設定温度：</strong>26℃固定（一部可変モデルあり）<br>
-          <strong>推奨水槽：</strong>30〜45cm・小型水棲ガメ<br>
-          <strong>特徴：</strong>安全カバー付き・設置簡単・国内定番<br>
-          <strong>注意：</strong>固定温度モデルは種を選ぶ
-        </p>
-        <p class="prod-reason">水中ヒーター入門として最も手に入れやすい定番。サーモスタット内蔵なので追加投資なしで水温管理がスタートできる。</p>
-        <a href="https://www.amazon.co.jp/s?k=GEX+セーフカバー+オートヒーター+亀&tag=kamelife090e-22"
-           class="prod-cta" target="_blank" rel="nofollow sponsored noopener"
-           onclick="(typeof gtag==='function')&&gtag('event','affiliate_click',{provider:'amazon',product_id:'gex_autoheater',source_page:'temperature',tier:'essential',guide_category:'commerce'})">
-          Amazonで確認 →
-        </a>
+        <p class="prod-name">GEX カメ元気 オートヒーター55（SH55）</p>
+        <p class="prod-reason">55W・28℃固定。実際に入る水が約18L以下で、そのカメに28℃が合う場合の候補です。</p>
+        <p class="equipment-safety"><strong>買う前に：</strong>同じGEXの「セーフカバー オートヒーター」とは別製品です。セーフカバー オートヒーターは屋内の観賞魚用なので、カメ用としては勧めません。 <a href="https://product.gex-fp.co.jp/fish/?cid=352&amp;id=426&amp;m=ProductListDetail">GEXのSH55仕様</a></p>
       </div>
-
       <div class="prod-card">
-        <span class="prod-tier prod-tier--comfort">Comfort — じっくり長く使えるセット</span>
-        <p class="prod-name">エーハイム ヒーター＋<br>ニッソー プロサーモ セット<br><small style="font-size:0.875rem;font-weight:400;">（分離型ヒーター＋サーモスタット）</small></p>
-        <p class="prod-spec">
-          <strong>種類：</strong>水中ヒーター＋外付けサーモスタット<br>
-          <strong>設定温度：</strong>任意（15〜35℃）<br>
-          <strong>推奨水槽：</strong>45〜60cm・中型水棲ガメ<br>
-          <strong>特徴：</strong>温度を自由に設定・ヒーター故障時に本体交換のみ<br>
-          <strong>注意：</strong>ヒーターとサーモスタットを別々に購入
-        </p>
-        <p class="prod-reason">サーモスタット分離型は温度設定の自由度が高く、ヒーターが壊れても本体だけ交換できる。長期飼育でランニングコストを抑えたい方に。</p>
-        <a href="https://www.amazon.co.jp/s?k=ニッソー+プロサーモ+サーモスタット+爬虫類&tag=kamelife090e-22"
-           class="prod-cta" target="_blank" rel="nofollow sponsored noopener"
-           onclick="(typeof gtag==='function')&&gtag('event','affiliate_click',{provider:'amazon',product_id:'nisso_prothermostat',source_page:'temperature',tier:'comfort',guide_category:'commerce'})">
-          Amazonで確認 →
-        </a>
+        <p class="prod-name">テトラ レプトヒーター50W</p>
+        <p class="prod-reason">50W・26℃設定。メーカーの目安は20L以下の水槽です。</p>
+        <p class="equipment-safety"><strong>買う前に：</strong>26℃がそのカメに合い、説明書で指定された水位や固定位置を守れる場合に限ります。20Lを超える水槽用として選ばないでください。 <a href="https://spectrumbrands.jp/products-aqua/heater/75635/">テトラの製品仕様</a></p>
       </div>
-
       <div class="prod-card">
-        <span class="prod-tier prod-tier--advanced">Advanced — 多頭・大型・リクガメ本格管理</span>
-        <p class="prod-name">ゼンスイ TEGARU2<br>または ニッソー プロサーモ 1000EX<br><small style="font-size:0.875rem;font-weight:400;">（多機能サーモスタット）</small></p>
-        <p class="prod-spec">
-          <strong>種類：</strong>多機能デジタルサーモスタット<br>
-          <strong>設定温度：</strong>1℃単位で精密設定<br>
-          <strong>推奨水槽：</strong>60〜90cm以上・大型リクガメ・多頭飼育<br>
-          <strong>特徴：</strong>タイマー機能・アラーム付き・複数機器を管理<br>
-          <strong>注意：</strong>価格が高めだが機能で元が取れる
-        </p>
-        <p class="prod-reason">タイマー・アラーム・精密温度設定を一台で管理。リクガメの季節ごとの温度プログラム、夜間保温のスケジュール設定に最適。</p>
-        <a href="https://www.amazon.co.jp/s?k=爬虫類+デジタルサーモスタット+タイマー+大型&tag=kamelife090e-22"
-           class="prod-cta" target="_blank" rel="nofollow sponsored noopener"
-           onclick="(typeof gtag==='function')&&gtag('event','affiliate_click',{provider:'amazon',product_id:'digital_thermostat_advanced',source_page:'temperature',tier:'advanced',guide_category:'commerce'})">
-          Amazonで確認 →
-        </a>
+        <p class="prod-name">18〜20Lを超える水槽・固定温度が合わない場合</p>
+        <p class="prod-reason">上の2製品をそのまま大きな水槽に当てはめることはできません。必要な水深を先に取り、そのときの実水量で選びます。</p>
+        <p class="equipment-safety"><strong>買う前に：</strong>カメに使えると書かれた製品か、最低水位・取り付け方・複数使用の可否を確認できるまでは候補にしません。観賞魚用ヒーターや、適合未確認のサーモスタットと組み合わせません。 <a href="../cost-simulator.html#heater-comparison">水量と費用を計算する</a></p>
       </div>
-
     </div>
-    <div class="info-box info-box--info" style="margin-top:24px;">
-      <strong>温湿度計は必ず用意する</strong>
-      温度計がないと「何℃になっているか」がわかりません。バスキングスポット用とケージ内の2箇所に設置するのが理想です。デジタル式（最高・最低温度を記録できるもの）を推奨します。
-    </div>
+    <p>参考：<a href="https://product.gex-fp.co.jp/p_manuals/421/safecoverauto.pdf?1763338312=">GEX セーフカバー オートヒーターの取扱説明書</a>。<a href="https://www.zensui.co.jp/products/cooler/tegaru2.html">テガルⅡ</a>は小型水槽向けの水温調節器で、陸ガメ用の保温器具ではありません。</p>
   </div>
 </section>
 

@@ -1,3 +1,4 @@
+import {reviewedHeaterRecords,allowedTurtleKit,reviewedHeaterCatalog} from './reviewed-turtle-heater-scope.mjs';
 import {applyReviewedAmazonHolds,applyCommittedRakutenSync,applyReviewedShrimpCopy} from './commerce-identity-baseline.mjs';
 import './test-shared-products-round3.mjs';
 import './test-equipment-route-consistency.mjs';
@@ -9,11 +10,12 @@ import {fileURLToPath} from 'node:url';
 const cwd=fileURLToPath(new URL('../',import.meta.url));
 const read=p=>fs.readFileSync(new URL('../'+p,import.meta.url),'utf8').replace(/\r\n/g,'\n');
 const base=p=>execFileSync('git',['-C',cwd,'show','6b1ac588:'+p],{encoding:'utf8'}).replace(/\r\n/g,'\n');
-function context(reader){const c=vm.createContext({console,window:{},document:{}});const h=reader('shindan/index.html');const a=h.indexOf('function resolveEquipmentKey('),b=h.indexOf('\n}',a);vm.runInContext(reader('data/products.js')+'\n'+reader('js/starter-kit.js')+'\n'+reader('shindan/species.js')+'\n'+h.slice(a,b+2)+';this.species=SPECIES;this.products=PRODUCTS;',c);return c;}
+function context(reader){const c=vm.createContext({console,window:{},document:{}});const h=reader('shindan/index.html');const a=h.indexOf('function resolveEquipmentKey('),b=h.indexOf('\n}',a);vm.runInContext((reader===base?reviewedHeaterCatalog(reader('data/products.js')):reader('data/products.js'))+'\n'+reader('js/starter-kit.js')+'\n'+reader('shindan/species.js')+'\n'+h.slice(a,b+2)+';this.species=SPECIES;this.products=PRODUCTS;',c);return c;}
 const old=context(base),now=context(read),plain=x=>JSON.parse(JSON.stringify(x));
 applyReviewedAmazonHolds(old.products,now.products);
 applyReviewedShrimpCopy(old.products,now.products);
 applyCommittedRakutenSync(old.products,now.products,cwd);
+reviewedHeaterRecords(old.products);
 
 const stripped=p=>{const o=plain(p);delete o.why;return o;};
 assert.deepEqual(Object.keys(now.products),Object.keys(old.products));
@@ -23,7 +25,7 @@ let count=0;
 for(const [route,list] of Object.entries(now.species).filter(([r])=>r!=='all'))for(let i=0;i<list.length;i++)for(const r of [route,'all'])for(const tier of ['budget','standard','premium']){
  const sp=list[i],prior=old.species[route][i];assert.equal(sp.name,prior.name);
  const key=now.resolveEquipmentKey(r,sp);assert.equal(key,old.resolveEquipmentKey(route,prior));
- const a=now.generateKitByTier(key,tier,sp.slug),b=old.generateKitByTier(key,tier);
+ const a=now.generateKitByTier(key,tier,sp.slug),b=allowedTurtleKit(old.generateKitByTier(key,tier));
  const clean=arr=>plain(arr).map(x=>({...x,product:stripped(x.product)}));assert.deepEqual(clean(a),clean(b),sp.name+' '+r+' '+tier);
  assert.deepEqual(plain(now.calcBundlePriceRange(a)),plain(old.calcBundlePriceRange(b)));
  const html=now.renderStarterKitHtmlV2(key,{...sp,equipmentKey:key});
@@ -45,6 +47,9 @@ function mountEvents(c,key){const events=[];const root={style:{},innerHTML:'',qu
 for(const key of ['tortoise_dry_small','tortoise_forest'])assert.deepEqual(mountEvents(now,key),mountEvents(old,key));
 console.log('PASS: 119 species x native/all x 3 tiers (714), native selections preserved; all normalized to native; product records unchanged except separately tested why and exact committed Rakuten-feed fields, Home note only, FAQ matched, actual mount GA unchanged, no exclusion.');
 // Quick Facts: retain Home copy; other species differ only by the reviewed cost/CTA wording.
+// Use the reviewed safe shortlist in the old renderer before comparing the copy.
+const priorPick=old.generateKitByTier;
+old.generateKitByTier=(...args)=>allowedTurtleKit(priorPick(...args));
 vm.runInContext(base('js/quick-facts.js'),old);
 vm.runInContext(read('js/quick-facts.js'),now);
 let qfCount=0;

@@ -1,3 +1,4 @@
+import {reviewedAquaticNote} from './reviewed-turtle-heater-scope.mjs';
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { execFileSync } from 'node:child_process';
@@ -47,7 +48,7 @@ for (const [key,tier] of [[kits[0],'premium'],[kits[1],'standard']]) {
 }
 const prev = load(execFileSync('git',['show','743842d643cb463b5acc58881a5ec444f048ea4f:js/starter-kit.js'],{cwd:root,encoding:'utf8'}));
 for (const key of ['semi_aquatic_small','japanese_pond','tortoise_dry_small','tortoise_forest','box_turtle']) {
-  assert.equal(c.renderStarterKitHtmlV2(key,{}),prev.renderStarterKitHtmlV2(key,{}),key);
+  assert.equal(reviewedAquaticNote(c.renderStarterKitHtmlV2(key,{})),prev.renderStarterKitHtmlV2(key,{}),key);
 }
 assert.doesNotMatch(script,/data-sk-direct|dataset\.skDirect/);
 console.log('PASS: 2 kits select exact 50Hz + 60Hz, affiliate links unchanged; mismatched or pending Rakuten stays neutral; 5 unrelated kit renders identical.');

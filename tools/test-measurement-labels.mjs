@@ -1,3 +1,4 @@
+import {reviewedHeaterRecords,allowedTurtleKit,HELD_HEATERS} from './reviewed-turtle-heater-scope.mjs';
 import {applyReviewedAmazonHolds,applyCommittedRakutenSync,applyReviewedShrimpCopy} from './commerce-identity-baseline.mjs';
 import './test-shared-products-round3.mjs';
 import './test-equipment-route-consistency.mjs';
@@ -8,17 +9,19 @@ const old=ctx(base),now=ctx(read),plain=x=>JSON.parse(JSON.stringify(x));
 applyReviewedAmazonHolds(old.products,now.products);
 applyReviewedShrimpCopy(old.products,now.products);
 applyCommittedRakutenSync(old.products,now.products,cwd);
+reviewedHeaterRecords(old.products);
 
 const strip=p=>{let x=plain(p);delete x.why;return x;};
 for(const [id,p] of Object.entries(old.products)){assert.deepEqual(strip(now.products[id]),strip(p));if(!['thermometer_dual_probe','food_tortoise_gel','supplement_multivitamin'].includes(id))assert.equal(now.products[id].why,p.why);}
 let n=0;for(const [r,list] of Object.entries(now.species).filter(([r])=>r!=='all'))for(let i=0;i<list.length;i++)for(const route of [r,'all'])for(const tier of ['budget','standard','premium']){
  const key=now.resolveEquipmentKey(route,list[i]);assert.equal(key,old.resolveEquipmentKey(r,old.species[r][i]));
- const a=now.generateKitByTier(key,tier),b=old.generateKitByTier(key,tier);
+ const a=now.generateKitByTier(key,tier),b=allowedTurtleKit(old.generateKitByTier(key,tier));
  assert.deepEqual(plain(a).map(x=>({...x,product:strip(x.product)})),plain(b).map(x=>({...x,product:strip(x.product)})));assert.deepEqual(plain(now.calcBundlePriceRange(a)),plain(old.calcBundlePriceRange(b)));n++;
 }assert.equal(n,714);
 const labels={thermometer_digital:'温湿度計',thermometer_aqua:'水温計',thermometer_dual_probe:'温度計（本体・外部センサー）',thermometer_infrared:'赤外線温度計（表面温度）',thermometer_wifi:'温湿度計',thermometer_analog:'温度計'};
 for(const [id,p] of Object.entries(now.products)){
  const item={cat:p.category,tier:'standard',product:p},html=now.renderSkCard(item,'test','tortoise_dry_small');
+ if(HELD_HEATERS.has(id)){assert.equal(html,'',id);continue;}
  if(p.category!=='thermometer'){let expected=old.renderSkCard({...item,product:old.products[id]},'test','tortoise_dry_small');if(['food_tortoise_gel','supplement_multivitamin'].includes(id))expected=expected.replace(old.products[id].why,p.why);if(p.category==='lighting_uvb')expected=expected.replace('必須アイテム','照射条件を確認');if(p.category==='lighting_basking')expected=expected.replace('必須アイテム','照射先の温度を確認');if(p.amazonLinkStatus==='identity_review')expected=expected.replace(/(<span class="sk-card-btn sk-card-btn--soon">)[^<]*(<\/span>)/,'$1Amazonの掲載先を確認中$2');assert.equal(html,expected,id);continue;}
  assert.ok(html.includes('<div class="sk-cat-label">'+labels[id]+'</div>'),id);
  for(const [,display] of html.matchAll(/data-display-cat="([^"]*)"/g))assert.equal(display,labels[id]);

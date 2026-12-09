@@ -919,10 +919,11 @@ const PRODUCTS = {
     affiliateUrl: 'https://www.amazon.co.jp/dp/B01FI29HW6?tag=kamelife090e-22',
     asin: 'B01FI29HW6',
     image: '/assets/products/placeholder.webp',
-    why: '15〜32℃可変・160W・水容量約64L以下。安全カバーと温度ヒューズ付き。カメ飼育では完全水没と確実な固定、水流による撹拌、水温計併用が必須',
+    why: '屋内の観賞魚用。カメ用の購入候補には含めません。費用シミュレーターの比較用です。',
     rating: null,
-    badge: 'Safety Pick',
-    recommendedFor: ['semi_aquatic_small'],
+    badge: null,
+    recommendedFor: [],
+    turtleReferenceOnly: true,
     rakutenSearchTerm: 'GEX NEW セーフカバー ヒートナビ 160',
     rakutenUrl: 'https://hb.afl.rakuten.co.jp/hgc/g00pyjhn.nhbnncfa.g00pyjhn.nhbnodd2/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fchanet%2F332453%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fchanet%2Fi%2F10416515%2F&rafcid=wsc_i_is_fa8391ab-300d-4c4c-be83-ca2ddfdc47be',
     rakutenStatus: 'available',
@@ -943,10 +944,11 @@ const PRODUCTS = {
     affiliateUrl: 'https://www.amazon.co.jp/dp/B01FI29ID4?tag=kamelife090e-22',
     asin: 'B01FI29ID4',
     image: '/assets/products/placeholder.webp',
-    why: '15〜32℃可変・220W・水容量約110L以下。中型水棲ガメで水量が増えたときの候補。最低水位・完全水没・固定・撹拌・水温計を必ず確認',
+    why: '屋内の観賞魚用。カメ用の購入候補には含めません。費用シミュレーターの比較用です。',
     rating: null,
-    badge: 'Safety Pick',
-    recommendedFor: ['semi_aquatic_medium', 'japanese_pond'],
+    badge: null,
+    recommendedFor: [],
+    turtleReferenceOnly: true,
     rakutenSearchTerm: 'GEX NEW セーフカバー ヒートナビ 220',
     rakutenUrl: null,
     rakutenStatus: 'search',
@@ -967,10 +969,11 @@ const PRODUCTS = {
     affiliateUrl: 'https://www.amazon.co.jp/dp/B015ZDLRXU?tag=kamelife090e-22',
     asin: 'B015ZDLRXU',
     image: '/assets/products/placeholder.webp',
-    why: '15〜35℃可変・300W・水容量約150L以下。サーモスタット＋交換式ヒーターの大型水槽向け。カメ飼育では最低水位・完全水没・固定・撹拌・水温計を必ず確認',
+    why: '屋内の観賞魚用。カメ用の購入候補には含めません。費用シミュレーターの比較用です。',
     rating: null,
-    badge: 'Large Tank',
-    recommendedFor: ['fully_aquatic', 'semi_aquatic_medium'],
+    badge: null,
+    recommendedFor: [],
+    turtleReferenceOnly: true,
     rakutenSearchTerm: 'GEX セーフカバーナビパック 300',
     rakutenUrl: null,
     rakutenStatus: 'search',
@@ -3498,7 +3501,7 @@ const EQUIPMENT_MAP = {
     enclosure:        { budget: 'tank_60',               standard: 'tank_90',                premium: 'tank_120_aqua' },
     lighting_uvb:     { budget: 'uvb_compact',           standard: 'uvb_t5_forest_std',          premium: 'uvb_t5_tropical_6' },
     lighting_basking: { budget: 'basking_50w',           standard: 'basking_75w',            premium: 'basking_halogen_50w' }, // Phase 39-P7: ASIN重複解消(21a50df)によりbasking_halogen_50wを復帰
-    heating:          { budget: 'heater_gex_heatnavi_160', standard: 'heater_gex_heatnavi_160', premium: 'heater_gex_heatnavi_220' }, // 2026-10-03: カメ向けに安全カバー付き温度可変式へ
+    heating:          { budget: null, standard: null, premium: null }, // 観賞魚専用機種は費用比較だけ。飼育に合う水中ヒーターは型番・実水量・水深で別途確認。
     filter:           { budget: 'filter_suisaku_turtle_pro_l2', standard: 'filter_turtle_clean', premium: 'filter_canister_medium' }, // 2026-10-03: 市場定番の浅水位カメ用フィルターをbudgetへ
     thermometer:      { budget: 'thermometer_aqua',      standard: 'thermometer_dual_probe', premium: 'thermometer_wifi' },
     food:             { budget: 'food_aquatic_staple',         standard: 'food_aquatic_premium',          premium: null },
@@ -3511,7 +3514,7 @@ const EQUIPMENT_MAP = {
     enclosure:        { budget: 'tank_90',               standard: 'tank_90',                premium: 'tank_120_aqua' },
     lighting_uvb:     { budget: 'uvb_compact',           standard: 'uvb_t5_forest_std',          premium: 'uvb_t5_tropical_6' },
     lighting_basking: { budget: 'basking_50w',           standard: 'basking_75w',            premium: 'basking_100w' },
-    heating:          { budget: 'heater_gex_heatnavi_160', standard: 'heater_gex_heatnavi_220', premium: 'heater_gex_navipack_300' },
+    heating:          { budget: null, standard: null, premium: null }, // 観賞魚専用機種は費用比較だけ。飼育に合う水中ヒーターは型番・実水量・水深で別途確認。
     filter:           { budget: 'filter_canister_medium', standard: 'filter_canister_large', premium: 'filter_canister_premium' }, // 2026-10-03: 90cm級で小型専用フィルターを外し、2213→2215→2217へ段階化
     thermometer:      { budget: 'thermometer_aqua',      standard: 'thermometer_dual_probe', premium: 'thermometer_wifi' },
     food:             { budget: 'food_aquatic_staple',         standard: 'food_aquatic_premium',          premium: null },
@@ -3522,7 +3525,7 @@ const EQUIPMENT_MAP = {
   // ── 完全水棲（スッポン・マタマタ・ワニガメ等）
   fully_aquatic: {
     enclosure:        { budget: 'tank_90',               standard: 'tank_120_aqua',          premium: 'tank_120_aqua' },
-    heating:          { budget: 'heater_gex_heatnavi_220', standard: 'heater_gex_navipack_300', premium: 'heater_gex_navipack_300' },
+    heating:          { budget: null, standard: null, premium: null }, // 観賞魚専用機種は費用比較だけ。飼育に合う水中ヒーターは型番・実水量・水深で別途確認。
     filter:           { budget: 'filter_canister_large', standard: 'filter_canister_premium', premium: 'filter_fluval_407' }, // 2026-10-03: 完全水棲は高負荷前提。2215→2217→Fluval 407比較候補
     substrate:        { budget: 'substrate_sand_river',  standard: 'substrate_sand_river',   premium: null },
     thermometer:      { budget: 'thermometer_aqua',      standard: 'thermometer_dual_probe', premium: 'thermometer_wifi' },
@@ -3534,7 +3537,7 @@ const EQUIPMENT_MAP = {
     enclosure:        { budget: 'tank_60',               standard: 'tank_90',                premium: 'tank_120_aqua' },
     lighting_uvb:     { budget: 'uvb_compact',           standard: 'uvb_t5_forest_std',          premium: 'uvb_t5_tropical_6' },
     lighting_basking: { budget: 'basking_50w',           standard: 'basking_75w',            premium: 'basking_100w' },
-    heating:          { budget: 'heater_gex_heatnavi_160', standard: 'heater_gex_heatnavi_220', premium: 'heater_gex_navipack_300' }, // 2026-10-03: 水量に応じた安全カバー付き温度可変式へ
+    heating:          { budget: null, standard: null, premium: null }, // 観賞魚専用機種は費用比較だけ。飼育に合う水中ヒーターは型番・実水量・水深で別途確認。
     filter:           { budget: 'filter_suisaku_turtle_pro_l2', standard: 'filter_turtle_clean', premium: 'filter_canister_medium' }, // 2026-10-03: 市場定番の浅水位カメ用フィルターをbudgetへ
     thermometer:      { budget: 'thermometer_aqua',      standard: 'thermometer_dual_probe', premium: 'thermometer_wifi' },
     food:             { budget: 'food_aquatic_staple',         standard: 'food_aquatic_premium',          premium: null },
@@ -3569,7 +3572,7 @@ const EQUIPMENT_MAP = {
  * @returns {Object[]}
  */
 function getProductsByCategory(category) {
-  return Object.values(PRODUCTS).filter(p => p.category === category);
+  return Object.values(PRODUCTS).filter(p => p.category === category && !p.turtleReferenceOnly);
 }
 
 /**
@@ -3632,7 +3635,7 @@ function getTierProduct(equipmentKey, category, tier) {
 
   for (const t of order) {
     const id = catMap[t];
-    if (id && PRODUCTS[id]) return PRODUCTS[id];
+    if (id && PRODUCTS[id] && !PRODUCTS[id].turtleReferenceOnly) return PRODUCTS[id];
   }
   return null;
 }

@@ -54,7 +54,8 @@
   function resolveProduct(equipmentKey, cat, tier) {
     try {
       var id = EQUIPMENT_MAP[equipmentKey] && EQUIPMENT_MAP[equipmentKey][cat] && EQUIPMENT_MAP[equipmentKey][cat][tier];
-      return id ? PRODUCTS[id] || null : null;
+      var p = id ? PRODUCTS[id] : null;
+      return p && !p.turtleReferenceOnly ? p : null;
     } catch (e) { return null; }
   }
 
@@ -112,13 +113,20 @@
     spec.categories.forEach(function (c) {
       var p = noLinks ? null : resolveProduct(spec.equipmentKey, c.cat, c.tier);
       var alt = (noLinks || !c.altTier) ? null : resolveProduct(spec.equipmentKey, c.cat, c.altTier);
-      h += row(CAT_LABEL[c.cat] || c.cat, c.need, c.note, p, alt, c.avoid);
+      var note = c.note || '';
+      if (c.cat === 'heating' && !p && !alt &&
+          (/aquatic/.test(spec.equipmentKey) || spec.equipmentKey === 'japanese_pond')) {
+        note = 'カメ用と確認できる機種を、必要な水深・実水量・水温に合わせて選びます。観賞魚専用のヒーターは候補にしていません。';
+      } else if (c.cat === 'lighting_uvb' || c.cat === 'lighting_basking') {
+        note += ' 買う前に、球の種類・W数と灯具の対応を説明書で確認してください。';
+      }
+      h += row(CAT_LABEL[c.cat] || c.cat, c.need, note, p, alt, c.avoid);
     });
     (spec.extras || []).forEach(function (x) {
       var p = PRODUCTS[x.productId];
       if (noLinks) h += row(x.label || (p && CAT_LABEL[p.category]) || '関連用品', x.need, x.note, null, null, null);
       else if (p && p.requirement) h += row(x.label || p.name, x.need, x.note + '（購入商品ではなく設備要件です。個体の甲長に合う容器を用意してください）', null, null, null);
-      else if (p) h += row(x.label || CAT_LABEL[p.category] || '関連用品', x.need, x.note, p, null, null);
+      else if (p && !p.turtleReferenceOnly) h += row(x.label || CAT_LABEL[p.category] || '関連用品', x.need, x.note, p, null, null);
     });
     (spec.missing || []).forEach(function (m) {
       h += row(m.label, 'must', m.spec + '（適切な候補を選定中のため、条件のみ記載しています）', null, null, null);
