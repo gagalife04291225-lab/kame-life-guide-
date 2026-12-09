@@ -1,3 +1,4 @@
+import {allowedTurtleKit} from './reviewed-turtle-heater-scope.mjs';
 import fs from 'node:fs';
 import vm from 'node:vm';
 import assert from 'node:assert/strict';
@@ -18,7 +19,7 @@ for(const[route,list]of Object.entries(now.species).filter(([r])=>r!=='all'))for
  const oldAll=old.resolveEquipmentKey('all',original);
  if(oldAll!==all)changes.push({route,slug:sp.slug,from:oldAll,to:all});
  for(const tier of['budget','standard','premium']){
-  const a=now.generateKitByTier(normal,tier),b=now.generateKitByTier(all,tier),before=old.generateKitByTier(normal,tier);
+  const a=now.generateKitByTier(normal,tier),b=now.generateKitByTier(all,tier),before=allowedTurtleKit(old.generateKitByTier(normal,tier));
   assert.deepEqual(plain(a),plain(b),'all candidate order/content '+sp.slug);
   assert.deepEqual(signature(a),signature(before),'native candidate order/price '+sp.slug);
   assert.equal(a.length,b.length);
@@ -37,5 +38,5 @@ assert.deepEqual(baseGuards(diagnosis),baseGuards(base('shindan/index.html')));
 assert.match(diagnosis, /var canShowCommerce = !refOnly && !resultGuard\.blocksCommerce;/);
 assert.match(diagnosis, /if \(canShowCommerce\) mountResultKit\(sp\);/);
 assert.throws(()=>{for(const[r,arr]of Object.entries(old.species).filter(([r])=>r!=='all'))for(const sp of arr)assert.equal(old.resolveEquipmentKey('all',sp),old.resolveEquipmentKey(r,sp));},{name:'AssertionError'});
-console.log('PASS:119 native keys unchanged;357 native tier selections/order/prices unchanged;all matches native;46 all-route corrections;reference-only suppression unchanged;old code fails.');
+console.log('PASS:119 native keys unchanged;357 native tier selections preserve unrelated items and omit fish-only heaters;all matches native;46 all-route corrections;reference-only suppression unchanged;old code fails.');
 console.log(JSON.stringify(changes));

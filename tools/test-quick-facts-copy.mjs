@@ -1,3 +1,4 @@
+import {reviewedHeaterCatalog,reviewedHeaterRenderer} from './reviewed-turtle-heater-scope.mjs';
 import {applyReviewedWaterSpaceText} from './shared-water-space-baseline.mjs';
 import { reviewedMarshTurtleOrigin } from './reviewed-marsh-turtle-origin.mjs';
 import { applyCommittedRakutenSync, RAKUTEN_FEED_KEYS, reviewedEheim2217Text, reviewedInkbirdText, reviewedShrimpText, reviewedThermoProText, reviewedRakutenWithdrawalText, reviewedTank60Text } from './commerce-identity-baseline.mjs';
@@ -13,7 +14,7 @@ function context(qf){let c=vm.createContext({console,window:{},document:{}});vm.
 const before=context(old('js/quick-facts.js')),after=context(read('js/quick-facts.js'));
 const opts={equipmentKey:'semi_aquatic_small',name:'ミシシッピニオイガメ',difficulty:'入門'};
 const html=after.renderQuickFacts({...opts,monthlyCostReference:true});
-assert.match(html,/低価格帯の候補合計/); assert.match(html,/¥10,300〜¥24,000/);
+assert.match(html,/低価格帯の候補合計/); assert.match(html,/¥7,300〜¥19,000/);
 assert.match(html,/価格未掲載の商品・別売器具などは含みません/);
 assert.match(html,/<a href="#starter-kit-root">下の飼育セットガイドで確認<\/a>/);
 assert.ok(!html.includes('¥1,000〜2,500'));
@@ -33,7 +34,7 @@ const withoutFeed = source => source.replace(
  new RegExp('^    (?:' + RAKUTEN_FEED_KEYS.join('|') + '): [^\\r\\n]+,\\r?\\n', 'gm'), '');
 const productObjects = source => JSON.parse(JSON.stringify(vm.runInNewContext(source+'\nPRODUCTS;')));
 const historicalProducts = old('data/products.js'), currentProducts = read('data/products.js');
-assert.equal(withoutFeed(currentProducts), withoutFeed(reviewedTank60Text(reviewedRakutenWithdrawalText(reviewedThermoProText(reviewedEheim2217Text(reviewedInkbirdText(reviewedShrimpText(historicalProducts))))))).replaceAll('B00167XQLG','B00BUFVR56'), 'product data outside Rakuten feed fields unchanged');
+assert.equal(withoutFeed(currentProducts), withoutFeed(reviewedHeaterCatalog(reviewedTank60Text(reviewedRakutenWithdrawalText(reviewedThermoProText(reviewedEheim2217Text(reviewedInkbirdText(reviewedShrimpText(historicalProducts)))))))).replaceAll('B00167XQLG','B00BUFVR56'), 'product data outside Rakuten feed fields unchanged');
 applyCommittedRakutenSync(productObjects(historicalProducts), productObjects(currentProducts), fileURLToPath(root));
 const reviewed2217Kit = [
   ["function renderSkCardMedia(p) {", "function renderSkCardMedia(p, disableLink) {"],
@@ -52,7 +53,7 @@ for (const [was, now] of reviewed2217Kit) {
 }
 const photoMount = "  // Add reviewed photos after the actual kit has been mounted (including diagnosis rerenders).\n  if (root.ownerDocument && root.querySelector('.sk-card[data-sk-product]')) {\n    import('./catalog-photos.js').then(function (module) {\n      module.renderCatalogPhotos(root, PRODUCTS);\n    }).catch(function () { /* The existing text and purchase controls stay usable offline. */ });\n  }\n";
 expectedKit = expectedKit.replace('  var _tabCtrl = initSkTabs(root, species, _ctx);', photoMount + '  var _tabCtrl = initSkTabs(root, species, _ctx);');
-assert.equal(read('js/starter-kit.js'), expectedKit, 'reviewed controls and photo mount');
+assert.equal(read('js/starter-kit.js'), reviewedHeaterRenderer(expectedKit), 'reviewed controls and photo mount');
 const sourcedSpecies = reviewedMarshTurtleOrigin(old('shindan/species.js'));
 const priorSpecies = sourcedSpecies.replace(/\{ name: 'オリノコマタマタ'[\s\S]*?\n  \},/, record => record
  .replaceAll("'26〜30℃'", "'通年約26℃（飼育資料の目安）'")
@@ -73,7 +74,7 @@ const reviewedRoutes = old('shindan/routes.js')
  .replace('週1〜2回は水替えできる','こまめに水換えや手入れの時間を取れる')
  .replace('外部フィルターで月1回程度','定期的に時間は取れるが、こまめな手入れは難しい');
 assert.equal(read('shindan/routes.js'),reviewedRoutes,'only reviewed aquatic maintenance wording changed');
-console.log('PASS: budget total unchanged, exclusions visible, musk monthly reference only, 8 fallback tables unchanged, Home exact output, product, kit and species scoring unchanged; only reviewed diagnosis wording changed.');
+console.log('PASS: budget total excludes fish-only heater, exclusions visible, musk monthly reference only, 8 fallback tables unchanged, Home exact output, product, kit and species scoring unchanged; only reviewed diagnosis wording changed.');
 
 vm.runInContext(read('shindan/species.js')+';this.species=SPECIES;',after);
 let checked=0;

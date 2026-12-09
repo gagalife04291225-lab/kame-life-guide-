@@ -1486,9 +1486,9 @@ window.loadSpecies = function () {
 };
 window.loadResultAssets = function () {
   return Promise.all([
-    window.__loadScriptOnce('../data/products.js?v=b3438e3f2c0e', productDataReady),
+    window.__loadScriptOnce('../data/products.js?v=b858772872fa', productDataReady),
     window.__loadScriptOnce('../data/cost-model.js?v=f3480b496e6d', function () { return typeof COST_MODELS !== 'undefined'; }),
-    window.__loadScriptOnce('../js/starter-kit.js?v=3738557f6e30', kitEngineReady)
+    window.__loadScriptOnce('../js/starter-kit.js?v=6171abb1223c', kitEngineReady)
   ]);
 };
 </script>

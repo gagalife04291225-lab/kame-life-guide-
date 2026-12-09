@@ -482,6 +482,7 @@ function renderSkCardMedia(p, disableLink) {
  */
 function renderSkCard(item, speciesName, equipmentKey) {
   var p = item.product;
+  if (p.turtleReferenceOnly) return '';
   var catLabel  = item.cat === 'thermometer' ? getMeasurementLabel(p) : (SK_CAT_LABELS_PAGE[item.cat] || item.cat);
   var tierLabel = SK_TIER_LABEL_PAGE[item.tier] || '比較候補';
   var tierCls   = item.tier === 'budget'  ? 'sk-badge-budget'
@@ -854,6 +855,7 @@ function renderStarterKitHtmlV2(equipmentKey, opts) {
     '<div class="sk-inner">' +
       '<h2 class="sk-heading-main">' + heading + '</h2>' +
       waterCareHtml +
+      (_isAquaticKit ? '<p class="sk-hint sk-water-heater-safety"><strong>水中ヒーターを買う前に：</strong>観賞魚専用の製品はこのセットに含みません。加温が必要なら、カメに使えるか、水槽の実水量と最低水位に合うかを確認してください。<a href="/guides/temperature-guide.html#products">水中ヒーターの選び方</a></p>' : '') +
       costBoxHtml +
       '<p class="sk-hint sk-cost-scope">合計は掲載した商品単位の価格です。床材の必要袋数や、別売の照明器具・取り付け用品は含まれていない場合があります。ランプは対応する器具、床材は実際に敷く面積と厚さを確認してください。</p>' +
       '<p class="sk-hint">容器は、価格より先に今の甲長と成体に必要な広さを確認しましょう。小さく始める場合は成長に合わせて広げます。下の用品は比較候補で、そのまま一式そろえれば飼えるという意味ではありません。</p>' +
