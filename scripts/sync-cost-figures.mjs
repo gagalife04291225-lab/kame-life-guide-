@@ -42,10 +42,11 @@ const edits = [];
 for (const [key, rec] of Object.entries(ledger.models)) {
   const s = CM.summarizeModel(key, PRODUCTS, ledger.unitPriceYen);
   if (!s) { console.error('未知のモデル: ' + key); process.exit(1); }
-  // 金額のすぐ横に未計上の点数を出す（小計であることを数字の近くで示す）
-  const unp = s.unpricedItems.length ? `（未計上${s.unpricedItems.length}点）` : '';
-  // サーモ制御機器を定格24時間連続で計上したモデルは、数値そのものに「上限」と付ける
-  const ub = s.upperBoundItems && s.upperBoundItems.length ? '（上限）' : '';
+  // 金額のすぐ横に、価格が分からず合計に入れていない用品の数を出す
+  // （読者が「これで全部そろう金額」と読み違えないように、数字のすぐ隣に置く）
+  const unp = s.unpricedItems.length ? `（ほか${s.unpricedItems.length}点は価格未確認）` : '';
+  // サーモ制御機器を定格24時間連続で計上したモデルは、多めに見た金額であることを数値に添える
+  const ub = s.upperBoundItems && s.upperBoundItems.length ? '（多めに見た金額）' : '';
   const want = { subtotal: yen(s.verifiedSubtotalYen) + unp, electricity: '約' + yen(s.monthlyElectricityYen) + ub };
   for (const field of ['subtotal', 'electricity']) {
     if (rec[field] !== want[field]) {

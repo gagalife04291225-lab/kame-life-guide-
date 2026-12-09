@@ -3,11 +3,11 @@
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
 <title>カメの飼育費用シミュレーター｜電気代・初期費用を31円/kWhで計算｜カメライフガイド</title>
-<meta name="description" content="飼育タイプを選ぶと、確認済みの商品価格と消費電力から初期設備費・月間電気代・年間維持費を計算します。電力料金の目安単価31円/kWh（税込）を既定値に、計算式と単価を明示。生体価格・水道代・診療費は確認できないため合計に含めません。">
+<meta name="description" content="飼いたいカメのタイプを選ぶと、水槽やライトの用品代と、毎月の電気代が分かります。価格や使用時間は自分の環境に合わせて変えられます。電気料金は31円/kWh（税込）を目安にしています。カメ本体の値段・水道代・診療費は、確認できる金額がないため合計に入れていません。">
 <link rel="canonical" href="https://kamelifeguide.com/cost-simulator.html">
 <meta property="og:type" content="article">
 <meta property="og:title" content="カメの飼育費用シミュレーター｜電気代・初期費用を31円/kWhで計算｜カメライフガイド">
-<meta property="og:description" content="飼育タイプを選ぶと、確認済みの商品価格と消費電力から初期設備費・月間電気代・年間維持費を計算します。電力料金の目安単価31円/kWh（税込）を既定値に、計算式と単価を明示。生体価格・水道代・診療費は確認できないため合計に含めません。">
+<meta property="og:description" content="飼いたいカメのタイプを選ぶと、水槽やライトの用品代と、毎月の電気代が分かります。価格や使用時間は自分の環境に合わせて変えられます。電気料金は31円/kWh（税込）を目安にしています。カメ本体の値段・水道代・診療費は、確認できる金額がないため合計に入れていません。">
 <meta property="og:image" content="https://kamelifeguide.com/images/hero/eastern-box-turtle-hero.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -178,6 +178,15 @@ footer a{color:var(--accent);}
 .basis-label{display:inline-block;background:var(--forest);color:var(--parchment);font-size:0.875rem;font-weight:700;letter-spacing:.12em;padding:3px 10px;border-radius:6px;margin-bottom:10px;}
 .basis-box p{font-size:.95rem;line-height:1.8;margin-bottom:10px;}
 .basis-box p:last-child{margin-bottom:0;}
+.sim-lead{font-size:.95rem;line-height:1.85;margin:0 0 20px;color:#3d5246;}
+.sim-detail{margin:0 0 22px;padding:0;}
+.sim-detail>summary{cursor:pointer;padding:14px 16px;font-weight:700;font-size:.95rem;color:var(--forest);list-style:none;}
+.sim-detail>summary::-webkit-details-marker{display:none;}
+.sim-detail>summary::before{content:"▸ ";}
+.sim-detail[open]>summary::before{content:"▾ ";}
+.sim-detail>summary:hover{text-decoration:underline;}
+.sim-detail>p{padding:0 16px;}
+.sim-detail>p:last-child{padding-bottom:14px;}
 .basis-axes{list-style:none;display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 0;padding-top:12px;border-top:1px solid #e4ddc9;}
 .basis-axes li{font-size:0.875rem;background:var(--parchment);border:1px solid #e0d6bd;border-radius:20px;padding:4px 11px;white-space:nowrap;}
 .basis-axes li b{color:var(--accent-dark);}
@@ -240,6 +249,20 @@ footer a{color:var(--accent);}
 .sim-card-val{font-family:"Playfair Display",serif;font-weight:700;font-size:1.3rem;color:var(--forest);line-height:1.25;}
 .sim-card-note{font-size:0.875rem;color:#6a7a6d;line-height:1.55;margin-top:4px;}
 .sim-err{color:#8a4a3a;font-weight:700;}
+
+.sim-field-label{display:none;}
+@media(max-width:640px){
+  .sim-equipment-wrap{border:0;overflow:visible;}
+  .sim-table{display:block;min-width:0;width:100%;}
+  .sim-table thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;}
+  .sim-table tbody{display:block;}
+  .sim-table tr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:10px;margin:0 0 10px;padding:8px;border:1px solid #dfd4b9;border-radius:10px;}
+  .sim-table td{display:block;min-width:0;padding:4px;border:0;overflow-wrap:anywhere;}
+  .sim-table td:nth-child(-n+3){grid-column:1/-1;}
+  .sim-table td:first-child{font-weight:700;}
+  .sim-field-label{display:block;margin-bottom:3px;font-weight:600;}
+  .sim-table input{display:block;box-sizing:border-box;width:100%;max-width:10rem;min-height:44px;font-size:1rem;}
+}
 </style>
   <link rel="icon" href="/favicon.ico" sizes="48x48">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -289,8 +312,8 @@ footer a{color:var(--accent);}
   <div class="wrap">
     <div class="hero-eyebrow">Calculator</div>
     <h1>カメの飼育費用シミュレーター</h1>
-    <p class="hero-sub">飼育タイプを選ぶと、確認済みの商品価格と消費電力から初期設備費・電気代・年間維持費を計算します。条件はすべて自分の値に変えられます。</p>
-    <div class="hero-score-note">電力料金の目安単価 31円/kWh（税込・2022年7月22日改定）</div>
+    <p class="hero-sub">飼いたいカメのタイプを選ぶと、最初にそろえる用品代と、毎月の電気代が分かります。価格も使用時間も、自分の環境に合わせて変えられます。</p>
+    <div class="hero-score-note">電気料金は 31円/kWh（税込）で計算しています</div>
   </div>
 </header>
 
@@ -298,60 +321,64 @@ footer a{color:var(--accent);}
 
 <div class="wrap"><div class="article">
 
-  <div class="basis-box">
-    <span class="basis-label">この計算の前提</span>
-    <p>電気代は次の式で出しています。メーカーの表示と比べられるよう、式と単価を明示します。</p>
-    <p class="formula">月間消費電力量(kWh) ＝ 消費電力(W) × 1日の使用時間 × 30日 × 通電率 ÷ 1000<br>
-       月間電気代(円) ＝ 月間消費電力量 × 電力料金単価(円/kWh)</p>
-    <p>単価は <a href="https://www.eftc.or.jp/qa/?post=1126" rel="noopener" target="_blank">公益社団法人 全国家庭電気製品公正取引協議会</a> が公表する目安単価 <b>31円/kWh（税込・2022年7月22日改定）</b>を既定値にしました。<a href="https://www.gov-online.go.jp/article/202208/entry-9897.html" rel="noopener" target="_blank">政府広報オンライン</a>も同じ単価で計算方法を案内しています。実際の単価は契約・地域・時間帯で変わるので、<b>検針票の単価に入れ替えて使ってください。</b></p>
-    <p>機材メーカーの電気代表示は25円/kWhを使っていることがあります。たとえばGEXのレプタイルUVB100 26Wは<b>「約8円(1kWh=25円) ※1日12時間使用した場合」</b>＝1日あたりの金額です。同じ条件を当サイトの31円/kWhで30日分にすると9.36kWh・月290.16円になります。数字が合わないときは、単価と期間（1日か1か月か）を確かめてください。</p>
-  </div>
+  <p class="sim-lead">水槽やライトなどの用品代と、毎月の電気代を計算します。価格は当サイトが販売価格を確認できた商品のもので、使用時間や電気料金の単価は自分の環境に合わせて変えられます。計算式は結果のあとの<a href="#sim-how">「詳しい計算方法」</a>に出しています。</p>
 
   <div class="notpop-box">
-    <div class="notpop-title">計算に入っていない費用（0円として足していません）</div>
+    <div class="notpop-title">この計算に入っていない費用</div>
     <ul id="sim-unverified" class="unv-list"></ul>
-    <p>これらは店舗・地域・個体で変わり、当サイトで確認できる固定値がありません。推測の金額を合計に混ぜると総額が信用できなくなるため、入力欄のあるものは自分の値を入れてください。入力しなければ合計に入りません。</p>
+    <p>お店や飼い方によって変わる費用です。金額が分かるものは入力してください。空欄の費用は合計に入りません。</p>
   </div>
 
-  <h2>1. 飼育タイプを選ぶ</h2>
+  <h2>1. 飼いたいカメのタイプを選ぶ</h2>
   <div class="sim-types" id="sim-types" role="group" aria-label="飼育タイプ"></div>
   <p class="sim-note" id="sim-type-note"></p>
 
-  <h2>2. 条件を確かめる・変える</h2>
-  <p>価格は当サイトの日次同期で実売を確認できた商品のものです。<b>確認済み</b>と<b>未確認</b>を分けて表示しています。未確認の欄は、お使いの機材の値を入れてください。</p>
-  <div class="compare-wrap">
-    <table class="compare-table sim-table">
-      <thead><tr><th>設備</th><th>商品</th><th>価格</th><th>消費電力(W)</th><th>時間/日</th><th>通電率</th><th>交換(月)</th></tr></thead>
-      <tbody id="sim-items"></tbody>
+  <h2>2. 自分の環境に合わせる</h2>
+  <p>表示した価格は、当サイトが確認した時点の販売価格です。空欄には、お使いの用品の価格や消費電力を入れられます。</p>
+  <p class="sim-note">「動いている割合」は、使用時間のうち実際に電気を使う割合です。たとえば、電源を入れている時間の半分だけヒーターが動くなら50%です。</p>
+  <div class="compare-wrap sim-equipment-wrap">
+    <table class="compare-table sim-table" role="table" aria-label="用品ごとの費用と使い方">
+      <thead role="rowgroup"><tr role="row"><th role="columnheader">用品</th><th role="columnheader">商品</th><th role="columnheader">価格</th><th role="columnheader">消費電力 (W)</th><th role="columnheader">使用時間 (時間/日)</th><th role="columnheader">動いている割合 (%)</th><th role="columnheader">交換の目安 (か月)</th></tr></thead>
+      <tbody id="sim-items" role="rowgroup"></tbody>
     </table>
   </div>
 
   <div class="sim-inputs">
-    <label>電力料金単価（円/kWh）<input type="number" id="sim-unit" value="31" min="1" max="100" step="0.1"></label>
+    <label>電気料金の目安（円/kWh）<input type="number" id="sim-unit" value="31" min="1" max="100" step="0.1"></label>
     <label>餌代（円/月）<input type="number" id="sim-food" value="" min="0" step="100" placeholder="未入力＝合計に入れない"></label>
     <label>消耗品代（円/月）<input type="number" id="sim-consumable" value="" min="0" step="100" placeholder="未入力＝合計に入れない"></label>
   </div>
 
-  <h2>3. 計算結果</h2>
+  <h2>3. 結果を見る</h2>
   <div class="sim-out" id="sim-out"></div>
   <p class="sim-note" id="sim-missing"></p>
 
-  <h2 id="heater-comparison">水中ヒーターの費用を比べる（水棲ガメ）</h2>
-  <p><b>カメに必要な水深を先に決めます。</b>ヒーターに合わせて水深を削らず、水槽の内側を測ってください。幅や公称容量だけでは適合は分かりません。</p>
+  <details class="basis-box sim-detail" id="sim-how">
+    <summary>詳しい計算方法と、電気料金の目安</summary>
+    <p>電気代は次の式で出しています。メーカーの表示と比べられるよう、式と単価を明示します。</p>
+    <p class="formula">1か月に使う電気の量(kWh) ＝ 消費電力(W) × 1日の使用時間 × 30日 × ヒーターなどが動いている時間の割合 ÷ 1000<br>
+       1か月の電気代(円) ＝ 1か月に使う電気の量 × 電気料金の単価(円/kWh)</p>
+    <p>単価は <a href="https://www.eftc.or.jp/qa/?post=1126" rel="noopener" target="_blank">公益社団法人 全国家庭電気製品公正取引協議会</a> が公表する目安単価 <b>31円/kWh（税込・2022年7月22日改定）</b>を既定値にしました。<a href="https://www.gov-online.go.jp/article/202208/entry-9897.html" rel="noopener" target="_blank">政府広報オンライン</a>も同じ単価で計算方法を案内しています。実際の単価は契約・地域・時間帯で変わるので、<b>検針票の単価に入れ替えて使ってください。</b></p>
+    <p>機材メーカーの電気代表示は25円/kWhを使っていることがあります。たとえばGEXのレプタイルUVB100 26Wは<b>「約8円(1kWh=25円) ※1日12時間使用した場合」</b>＝1日あたりの金額です。同じ条件を当サイトの31円/kWhで30日分にすると9.36kWh・月290.16円になります。数字が合わないときは、単価と期間（1日か1か月か）を確かめてください。</p>
+  </details>
+
+  <h2 id="heater-comparison">4. 水中ヒーターの電気代と交換費を比べる</h2>
+  <p class="sim-note"><b>比較する3構成は屋内の観賞魚用です。カメ用の購入候補としては案内していません。</b></p>
+  <p><b>先に、そのカメに必要な水深を決めてください。</b>ヒーターに合わせて水深を浅くしないでください。次に、水槽の内側を測って入力します。水槽の幅や「60cm・57L」といった表示だけでは、ヒーターが合うかどうかは分かりません。</p>
   <div class="sim-inputs">
     <label>水槽の内幅（cm）<input type="number" id="sim-inner-w" step="0.1" min="0.1" inputmode="decimal"></label>
     <label>水槽の内奥行（cm）<input type="number" id="sim-inner-d" step="0.1" min="0.1" inputmode="decimal"></label>
     <label>実際の水深（cm）<input type="number" id="sim-depth" step="0.1" min="0.1" inputmode="decimal"></label>
     <label>底材・器具などが押しのける水量（L・任意）<input type="number" id="sim-displacement" step="0.1" min="0" inputmode="decimal"></label>
-    <label>比較用の通電率（%）<input type="number" id="sim-heater-duty" value="50" step="1" min="0" max="100" inputmode="numeric"></label>
+    <label>ヒーターが動いている割合（%）<input type="number" id="sim-heater-duty" value="50" step="1" min="0" max="100" inputmode="numeric"></label>
   </div>
-  <p class="sim-note">50%は比較用の仮定です。実際の通電率は室温・水温・放熱などで変わります。電力単価は上の入力欄と共通。交換費はメーカーの使用期間1年目安で、初期費用とは別に表示します。</p>
+  <p class="sim-note">50%は比べるための仮の値です。実際にヒーターが動いている時間は、室温・水温・水槽からの熱の逃げ方で変わります。電気料金は上の入力欄と同じ値を使います。交換費はメーカーが目安とする1年での交換を前提にした金額で、最初にかかる用品代とは分けて出しています。</p>
   <p class="sim-note" id="sim-volume" role="status"></p>
   <div class="sim-out" id="sim-heater"></div>
 
   <div class="notpop-box">
     <div class="notpop-title">購入・設置前に確認すること</div>
-    <p><b>上の3構成は、屋内観賞魚用製品の費用比較で、カメへの使用を勧めるものではありません。</b><a href="https://product.gex-fp.co.jp/p_manuals/1330/2025_HEAT%20NAVI_manual.pdf">ヒートナビの取扱説明書</a>では屋内観賞魚飼育水槽以外での使用を禁止しています。屋外・バケツ・プラケースなども使用不可です。GEXの<a href="https://www.gex-fp.co.jp/fish/blog/solution/heater_faq3/">一般FAQ</a>は、観賞魚水槽の条件付きの複数使用例を案内しています。その例をヒートナビ160のカメ水槽での使用には当てはめられません。64L×2本＝128Lは単なる足し算で、メーカー保証の適合水量ではありません。1本が故障しても残り1本で適温を維持できるとは限りません。</p>
+    <p><a href="https://product.gex-fp.co.jp/p_manuals/1330/2025_HEAT%20NAVI_manual.pdf">ヒートナビの取扱説明書</a>では屋内観賞魚飼育水槽以外での使用を禁止しています。屋外・バケツ・プラケースなども使用不可です。GEXの<a href="https://www.gex-fp.co.jp/fish/blog/solution/heater_faq3/">一般FAQ</a>は、観賞魚水槽の条件付きの複数使用例を案内しています。その例をヒートナビ160のカメ水槽での使用には当てはめられません。64L×2本＝128Lは単なる足し算で、メーカー保証の適合水量ではありません。1本が故障しても残り1本で適温を維持できるとは限りません。</p>
     <ul>
       <li>カメ・水槽材質への使用可否、必要な水量、水位・向き、複数使用とサーモスタットの定格を製品ごとに確認します。条件が合わなければ候補から外します。</li>
       <li>対応製品を使う場合は、蒸発後の最低水位でも本体と水中センサーが水没する位置に、説明書指定の吸盤などで固定します。水が循環する場所を選び、底材やレイアウトで覆わず、別の水温計で確認します。</li>
@@ -361,12 +388,12 @@ footer a{color:var(--accent);}
   </div>
 
   <h2>この計算で分かること・分からないこと</h2>
-  <p><b>分かること：</b>確認済みの商品で揃えた場合の初期設備費と、消費電力から計算した電気代です。電気代は式と単価を出しているので、自分で検算できます。</p>
-  <p><b>分からないこと：</b>生体の価格、水道代、動物病院の診療費は、当サイトで確認できる固定値がありません。餌の量も飼い主ごとに違います。これらを0円として合計に入れると、総額が実態より安く見えてしまうため、合計から外してあります。</p>
-  <p>また、ここで計算されるのは<b>いま揃える費用</b>です。カメは数十年生きます。幼体の容器から成体の容器へ買い替えるときの費用は、選んだタイプの「成体の容器の目安」を見て別に見積もってください。</p>
+  <p><b>分かること：</b>価格を確認できている商品でそろえた場合の用品代と、消費電力から計算した電気代です。計算式と単価は、<a href="#sim-how">「詳しい計算方法」</a>で確かめられます。</p>
+  <p><b>分からないこと：</b>カメ本体の値段、水道代、動物病院の診療費は、当サイトで「この金額です」と言える数字がありません。餌の量も飼う方によって違います。これらを0円として足すと、総額が実際より安く見えてしまうので、合計から外してあります。</p>
+  <p>それと、ここで出るのは<b>いまそろえる費用</b>です。カメは数十年生きます。小さいうちの水槽から、大きくなったときの水槽へ買い替える費用は、選んだタイプの「大きくなったときの水槽の目安」を見て、別に見積もってください。</p>
 
   <h2>機材を選ぶ</h2>
-  <p>同じ役割でも商品によって価格と消費電力が変わります。比較記事で選んでから、上の表の値を入れ替えてください。</p>
+  <p>同じ役割の用品でも、商品によって価格と消費電力は変わります。比較記事で選んでから、上の表の値を入れ替えてみてください。</p>
   <div class="related-links">
     <a href="cage-best10.html" class="rel-btn">水槽・ケージの比較</a>
     <a href="water-filter-best10.html" class="rel-btn">フィルターの比較</a>
@@ -510,19 +537,20 @@ footer a{color:var(--accent);}
       var w = val(item.watt), h = val(item.hoursPerDay), d = val(item.dutyCycle), rm = val(item.replaceMonths);
       if (w !== null) w = w * qty;
       var tr = document.createElement('tr');
+      tr.setAttribute('role', 'row');
       var priceCell = (pr.yen !== null)
         ? '<span class="ok">' + yen(pr.yen) + '</span><br><span class="meta">確認 ' + (pr.on || '-') + (qty > 1 ? '・' + qty + '本ぶん' : '') + '</span>'
         : (pr.list
             ? '<span class="ng">実売未確認</span><br><span class="meta">メーカー希望小売 ' + yen(pr.list.listPriceExTaxYen) + '＋税' + (qty > 1 ? ' ×' + qty + '本' : '') + '</span><br><input type="number" class="sim-p" min="0" step="100" placeholder="使うなら入力" aria-label="' + item.role + 'の価格">'
             : '<span class="ng">価格未確認</span><br><input type="number" class="sim-p" min="0" step="100" placeholder="入力すると加算" aria-label="' + item.role + 'の価格">');
       tr.innerHTML =
-        '<td>' + item.role + '</td>' +
-        '<td class="sim-prod">' + (pr.name || '（商品未選定）') + (qty > 1 ? ' × ' + qty + '本' : '') + (item.note ? '<br><span class="meta">' + item.note + '</span>' : '') + '</td>' +
-        '<td>' + priceCell + '</td>' +
-        '<td><input type="number" class="sim-w" min="0" max="2000" step="1" value="' + (w === null ? '' : w) + '" placeholder="未確認" aria-label="' + item.role + 'の消費電力"></td>' +
-        '<td><input type="number" class="sim-h" min="0" max="24" step="1" value="' + (h === null ? '' : h) + '" placeholder="—" aria-label="' + item.role + 'の使用時間"></td>' +
-        '<td><input type="number" class="sim-d" min="0" max="1" step="0.05" value="' + (d === null ? '' : d) + '" placeholder="未確認" aria-label="' + item.role + 'の通電率"></td>' +
-        '<td><input type="number" class="sim-r" min="0" max="240" step="1" value="' + (rm === null ? '' : rm) + '" placeholder="未確認" aria-label="' + item.role + 'の交換サイクル"></td>';
+        '<td role="cell">' + item.role + '</td>' +
+        '<td role="cell" class="sim-prod">' + (pr.name || '（商品未選定）') + (qty > 1 ? ' × ' + qty + '本' : '') + (item.note ? '<br><span class="meta">' + item.note + '</span>' : '') + '</td>' +
+        '<td role="cell"><span class="sim-field-label" aria-hidden="true">価格</span>' + priceCell + '</td>' +
+        '<td role="cell"><span class="sim-field-label" aria-hidden="true">消費電力 (W)</span><input type="number" class="sim-w" min="0" max="2000" step="1" value="' + (w === null ? '' : w) + '" placeholder="未確認" aria-label="' + item.role + 'の消費電力"></td>' +
+        '<td role="cell"><span class="sim-field-label" aria-hidden="true">使用時間 (時間/日)</span><input type="number" class="sim-h" min="0" max="24" step="1" value="' + (h === null ? '' : h) + '" placeholder="—" aria-label="' + item.role + 'の使用時間"></td>' +
+        '<td role="cell"><span class="sim-field-label" aria-hidden="true">動いている割合 (%)</span><input type="number" class="sim-d" min="0" max="100" step="any" inputmode="decimal" value="' + (d === null ? '' : Math.round(d * 10000) / 100) + '" placeholder="未確認" aria-label="'  + item.role + 'が動いている割合（%）"></td>' +
+        '<td role="cell"><span class="sim-field-label" aria-hidden="true">交換の目安 (か月)</span><input type="number" class="sim-r" min="0" max="240" step="1" value="' + (rm === null ? '' : rm) + '" placeholder="未確認" aria-label="' + item.role + 'の交換サイクル"></td>';
       tb.appendChild(tr);
       rows.push({ item: item, price: pr.yen, tr: tr });
     });
@@ -547,7 +575,8 @@ footer a{color:var(--accent);}
 
       var w = clamp(num(r.tr.querySelector('.sim-w').value), 0, 2000);
       var h = clamp(num(r.tr.querySelector('.sim-h').value), 0, 24);
-      var d = clamp(num(r.tr.querySelector('.sim-d').value), 0, 1);
+      var dPercent = num(r.tr.querySelector('.sim-d').value);
+      var d = dPercent !== null && dPercent >= 0 && dPercent <= 100 ? dPercent / 100 : null;
       if (w !== null && h !== null) {
         if (d === null) dutyUnknown.push(r.item.role);
         else kwh += monthlyKwh(w, h, d);
@@ -573,37 +602,37 @@ footer a{color:var(--accent);}
     var complete = unpriced.length === 0 && wattUnknown.length === 0 && dutyUnknown.length === 0 && replaceUnknown.length === 0 && !M[current].enclosureInsufficient;
 
     out.innerHTML =
-      card(complete ? '初期設備費' : '初期設備費の小計', yen(subtotal),
-           '確認済み ' + verifiedCount + '点' + (enteredCount ? '＋入力 ' + enteredCount + '点' : '') +
-           ' / 全' + rows.length + '点' + (unpriced.length ? '・未計上' + unpriced.length + '点' : '')) +
-      card('月間消費電力量', kwh.toFixed(2) + ' kWh', '計算できた機器のみ') +
-      card('月の電気代', yen(elec), kwh.toFixed(2) + ' kWh × ' + unit + ' 円/kWh') +
-      card(complete && food !== null && cons !== null ? '月間維持費' : '月間維持費の小計', yen(monthly),
+      card(complete ? '最初にかかる用品代' : '最初にかかる用品代（分かっているぶん）', yen(subtotal),
+           '価格が分かっている用品 ' + verifiedCount + '点' + (enteredCount ? '＋入力した ' + enteredCount + '点' : '') +
+           ' / 全 ' + rows.length + '点' + (unpriced.length ? '・価格未確認 ' + unpriced.length + '点' : '')) +
+      card('1か月に使う電気の量', kwh.toFixed(2) + ' kWh', '消費電力が分かっている用品だけ') +
+      card('1か月の電気代', yen(elec), kwh.toFixed(2) + ' kWh × ' + unit + ' 円/kWh') +
+      card(complete && food !== null && cons !== null ? '1か月のお世話にかかる費用' : '1か月のお世話にかかる費用（分かっているぶん）', yen(monthly),
            '電気代' + (food ? '＋餌代' : '') + (cons ? '＋消耗品代' : '')) +
-      card(complete && food !== null && cons !== null ? '年間維持費' : '年間維持費の小計', yen(yearly),
-           '月×12＋設備交換費 ' + yen(replaceYear) + '（30日×12か月。365日ではありません）') +
-      card(replaceUnknown.length ? '設備交換費（年）の小計' : '設備交換費（年）', yen(replaceYear), '価格と交換周期が入っている機器のみ') +
+      card(complete && food !== null && cons !== null ? '1年間のお世話にかかる費用' : '1年間のお世話にかかる費用（分かっているぶん）', yen(yearly),
+           '1か月分×12＋用品の交換費 ' + yen(replaceYear) + '（30日×12か月で計算。365日ではありません）') +
+      card(replaceUnknown.length ? '1年間の用品交換費（分かっているぶん）' : '1年間の用品交換費', yen(replaceYear), '価格と交換の目安が分かっている用品だけ') +
       (function () {
         // 実売が確認できない設備のうち、メーカーの標準小売価格が分かっているぶん。
         // 希望小売価格と実売価格は別物なので、上の小計には入れずに別建てで示す。
         var ms = (typeof summarizeModel === 'function') ? summarizeModel(current, P) : null;
         return (ms && ms.makerListSubtotalExTaxYen > 0)
-          ? card('参考：メーカー希望小売', yen(ms.makerListSubtotalExTaxYen) + '＋税',
-                 '実売未確認の' + ms.makerListItems.length + '点ぶん（' + ms.makerListItems.join('・') + '）。実売価格とは別で、上の小計には入れていません')
+          ? card('参考：メーカーの希望小売価格', yen(ms.makerListSubtotalExTaxYen) + '＋税',
+                 '販売価格を確認できていない' + ms.makerListItems.length + '点ぶん（' + ms.makerListItems.join('・') + '）。実際の売値とは別の金額なので、上の合計には入れていません')
           : '';
       })();
 
     var miss = [];
-    if (unpriced.length) miss.push('価格が未入力で小計に入っていない設備：' + unpriced.join('・'));
-    if (wattUnknown.length) miss.push('消費電力が未入力で電気代に入っていない機器：' + wattUnknown.join('・'));
-    if (dutyUnknown.length) miss.push('通電率が未入力で電気代に入っていない機器：' + dutyUnknown.join('・') + '（サーモスタット制御の機器は、定格で24時間通電した場合と実際の消費量が違います）');
-    if (replaceUnknown.length) miss.push('交換費を計算できていない機器：' + replaceUnknown.join('・'));
+    if (unpriced.length) miss.push('価格が空のため合計に入っていない用品：' + unpriced.join('・'));
+    if (wattUnknown.length) miss.push('消費電力が空のため電気代に入っていない用品：' + wattUnknown.join('・'));
+    if (dutyUnknown.length) miss.push('動いている割合が未入力、または0〜100%の範囲外のため電気代に入っていない用品：' + dutyUnknown.join('・') + '（サーモスタットで入り切りする用品は、24時間動き続けた場合と実際の電気の使用量が違います）');
+    if (replaceUnknown.length) miss.push('交換費を計算できていない用品：' + replaceUnknown.join('・'));
     if (food === null) miss.push('餌代は未入力のため合計に入っていません。');
     if (cons === null) miss.push('消耗品代は未入力のため合計に入っていません。');
-    if (M[current].enclosureInsufficient) miss.push('容器について：' + M[current].enclosureInsufficient);
-    miss.push('生体購入費・水道代・診療費は当サイトで確認できる固定値がないため、合計に含めていません。');
+    if (M[current].enclosureInsufficient) miss.push('水槽・ケージについて：' + M[current].enclosureInsufficient);
+    miss.push('カメ本体の値段・水道代・動物病院の診療費は、当サイトで確認できる金額がないため合計に入れていません。');
     document.getElementById('sim-missing').innerHTML =
-      '<b>' + (complete ? '合計に入っていないもの' : 'この数字は小計です。合計に入っていないもの') + '</b><br>' + miss.join('<br>');
+      '<b>' + (complete ? '合計に入っていないもの' : 'この金額には入っていないものがあります') + '</b><br>' + miss.join('<br>');
   }
 
   function card(label, value, note) {
@@ -622,12 +651,12 @@ footer a{color:var(--accent);}
     var volume = waterVolumeL(dim[0], dim[1], dim[2], displacement === '' ? 0 : num(displacement));
     var msg = document.getElementById('sim-volume');
     msg.textContent = volume === null
-      ? '内幅・内奥行・水深を入力してください。差し引く水量は、内寸から求めた水量より小さい値を入れてください。'
-      : '実水量の目安：約' + volume.toFixed(1) + ' L（内幅 × 内奥行 × 水深 ÷ 1,000 − 底材などの分）';
+      ? '内幅・内奥行・水深を入力してください。差し引く水量は、内寸から計算した水量より小さい値を入れてください。'
+      : '実際に入る水の量：約' + volume.toFixed(1) + ' L（内幅 × 内奥行 × 水深 ÷ 1,000 − 底材などが押しのける分）';
     var box = document.getElementById('sim-heater');
     var d = num(dutyEl.value);
     if (d === null || d < 0 || d > 100) {
-      box.textContent = '通電率は0〜100%で入力してください。';
+      box.textContent = 'ヒーターが動いている割合は0〜100%で入力してください。';
       return;
     }
     var unit = clamp(num(document.getElementById('sim-unit').value), 1, 200);
@@ -638,11 +667,11 @@ footer a{color:var(--accent);}
       var money = function (v) { return v === null ? '価格未確認' : yen(v); };
       var initial = priceOf(option.id);
       return card(option.label, c.watts + ' W',
-        '月の電気代：約' + yen(c.monthlyYen) + '（' + c.monthlyKwh.toFixed(2) + ' kWh）<br>' +
-        '初期費用：' + money(c.initialYen) + (c.initialYen !== null && initial.on ? '（確認 ' + initial.on + '）' : '') + '<br>' +
-        '年間交換費：' + money(c.yearlyReplacementYen) + (spec.replacementProductId ? '（交換用ヒーター部のみ）' : '') + '<br>' +
-        '<a href="' + spec.sourceUrl + '">メーカー公表：1本で約' + spec.suitableWaterL + ' L以下（観賞魚用）</a>' +
-        (c.aboveSingleRating ? '<br><strong>入力した水量は公表値を超えています。</strong>' : ''));
+        '1か月の電気代：約' + yen(c.monthlyYen) + '（' + c.monthlyKwh.toFixed(2) + ' kWh）<br>' +
+        '本体の代金：' + money(c.initialYen) + (c.initialYen !== null && initial.on ? '（確認 ' + initial.on + '）' : '') + '<br>' +
+        '1年間の交換費：' + money(c.yearlyReplacementYen) + (spec.replacementProductId ? '（交換用のヒーター部だけの値段）' : '') + '<br>' +
+        '<a href="' + spec.sourceUrl + '">メーカーの適合水量（使える水の量の目安）：1本で約' + spec.suitableWaterL + ' L以下（観賞魚用）</a>' +
+        (c.aboveSingleRating ? '<br><strong>入力した水の量は、メーカーが公表している量を超えています。</strong>' : ''));
     }).join('');
   }
 
