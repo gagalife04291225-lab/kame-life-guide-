@@ -96,15 +96,15 @@
   }
  },
  "basking_halogen_50w": {
-  "date": "2026-12-08",
+  "date": "2026-12-10",
   "query": "GEX EXOTERRA サングロー バスキングスポットランプ 50W",
   "resultCount": 10,
   "outcome": "REFRESHED_STRONG",
   "reason": "maker:GEX,50W,series:サングロー",
   "best": {
-   "itemName": "GEX EXOTERRA サングロー バスキングスポットランプ 50W PT2131 昼用集光型 砂漠・熱帯環境テラリウム用 広域スペクトル昼用",
-   "price": 1406,
-   "shop": "Mori Base"
+   "itemName": "●【エキゾテラ】サングロー バスキングスポットランプ 50w　EXOTERRA 【バスキング 保温 GEX ジェックス】",
+   "price": 1420,
+   "shop": "PALMY EXPRESS"
   }
  },
  "basking_hid_70w": {
@@ -132,15 +132,15 @@
   }
  },
  "calcium_no_d3": {
-  "date": "2026-12-09",
+  "date": "2026-12-10",
   "query": "GEX エキゾテラ カルシウム 90g 爬虫類",
   "resultCount": 10,
   "outcome": "REFRESHED_STRONG",
   "reason": "maker:GEX,容量一致,series:カルシウム",
   "best": {
-   "itemName": "●【エキゾテラ】カルシウム 90g　EXOTERRA 【サプリメント GEX ジェックス】",
-   "price": 838,
-   "shop": "PALMY EXPRESS"
+   "itemName": "【全国送料無料】GEX エキゾテラ カルシウム 90g",
+   "price": 1130,
+   "shop": "レヨンベールアクア楽天市場店"
   }
  },
  "enclosure_glass_45": {
@@ -216,14 +216,14 @@
   "best": null
  },
  "filter_canister_large": {
-  "date": "2026-11-21",
+  "date": "2026-12-10",
   "query": "EHEIM クラシック 2215 外部フィルター",
   "resultCount": 1,
   "outcome": "KEPT_SEARCH_LEGACY_REJECT",
-  "reason": "score=8.4 入数(2),消耗品(ろ材)",
+  "reason": "score=9.1 入数(2),消耗品(ろ材)",
   "best": {
    "itemName": "エーハイム 外部フィルター クラシックフィルター 2215 ろ材付き 60〜90cm水槽用 50/60Hz共通 1個／2個セット／フローパイプ＆水質調整剤付き ",
-   "price": 22700,
+   "price": 22180,
    "shop": "ミナトワークス"
   }
  },
@@ -328,14 +328,14 @@
   "best": null
  },
  "filter_submersible_medium": {
-  "date": "2026-12-05",
+  "date": "2026-12-10",
   "query": "GEX AQUA FILTER e-ROKA PF701",
   "resultCount": 10,
   "outcome": "REFRESHED_STRONG",
   "reason": "maker:GEX,model:e-ROKA,series:aqua",
   "best": {
    "itemName": "ジェックス GEX AQUA FILTER e-ROKA イーロカ PF701 ロングシャワー方式 エアレーション機能 流量調整機能付き水中モーターフィルター幅",
-   "price": 2796,
+   "price": 2829,
    "shop": "セレクトショップ RST"
   }
  },
@@ -396,14 +396,14 @@
   }
  },
  "food_aquatic_premium": {
-  "date": "2026-12-08",
+  "date": "2026-12-10",
   "query": "レプトミン テトラ 亀 餌",
   "resultCount": 10,
   "outcome": "KEPT_SEARCH_LEGACY_STRONG",
   "reason": "score=5.7",
   "best": {
-   "itemName": "カメの餌 テトラ レプトミンスーパー 中粒 80g 76826 スペクトラムブランズ [プレミアムフード エビ入り 水棲カメ用 亀のエサ 爬虫類フード 善玉菌 ",
-   "price": 668,
+   "itemName": "カメの餌 テトラ レプトミン 中粒 70g 76821 スペクトラムブランズ [水棲カメ用 亀のエサ 爬虫類フード 臭い対策 免疫力 善玉菌 Tetra]",
+   "price": 353,
    "shop": "セブンプロ"
   }
  },
@@ -456,26 +456,26 @@
   }
  },
  "food_gex_tortoise_balance_400": {
-  "date": "2026-12-09",
+  "date": "2026-12-10",
   "query": "GEX EXOTERRA リクガメの栄養バランスフード 400g",
   "resultCount": 6,
   "outcome": "KEPT_SEARCH_LEGACY_STRONG",
   "reason": "score=4.2",
   "best": {
    "itemName": "GEX EXOTERRA リクガメの栄養バランスフード 400g 毎日の健康食 高繊維質フード よく食べる 高嗜好性 送料無料",
-   "price": 2539,
+   "price": 2261,
    "shop": "SooTune"
   }
  },
  "food_gex_tortoise_blend_400": {
-  "date": "2026-12-08",
+  "date": "2026-12-10",
   "query": "GEX EXOTERRA RepDeli リクガメブレンドフード 400g",
   "resultCount": 3,
   "outcome": "KEPT_SEARCH_LEGACY_STRONG",
   "reason": "score=4.6",
   "best": {
    "itemName": "GEX EXOTERRA RepDeli リクガメブレンドフード 400g リクガメ本来の食性である草本類が主原料 草食性爬虫類の主食 ポリフェノールたっぷり ",
-   "price": 2298,
+   "price": 2321,
    "shop": "LifeForest"
   }
  },
@@ -712,13 +712,13 @@
   }
  },
  "heater_gex_navipack_300": {
-  "date": "2026-12-09",
+  "date": "2026-12-10",
   "query": "GEX セーフカバーナビパック 300",
   "resultCount": 10,
   "outcome": "KEPT_SEARCH_LEGACY_STRONG",
   "reason": "score=7.9",
   "best": {
-   "itemName": "ジェックス GEX AQUA HEATER セーフカバーナビパック 300 サーモスタット+ヒータ��� 縦横設置 安全機能付 SP規格適合 約15",
+   "itemName": "ジェックス GEX AQUA HEATER セーフカバーナビパック 300 サーモスタット+ヒーター 縦横設置 安全機能付 SP規格適合 約15",
    "price": 6841,
    "shop": "ショウマーケット"
   }
@@ -1092,9 +1092,9 @@
   "best": null
  },
  "substrate_gex_terrarium_soil": {
-  "date": "2026-12-08",
+  "date": "2026-12-10",
   "query": "GEX EXOTERRA テラリウムソイル 4kg",
-  "resultCount": 6,
+  "resultCount": 5,
   "outcome": "REFRESHED_STRONG",
   "reason": "maker:GEX,容量一致,series:テラリウムソイル",
   "best": {
@@ -1104,15 +1104,15 @@
   }
  },
  "substrate_grassland_mix": {
-  "date": "2026-12-05",
+  "date": "2026-12-10",
   "query": "GEX EXOTERRA デザートベース 細目 3L",
-  "resultCount": 2,
+  "resultCount": 3,
   "outcome": "REFRESHED_STRONG",
   "reason": "maker:GEX,容量一致,series:デザートベース",
   "best": {
-   "itemName": "●【エキゾテラ】デザートベース 3L 細目　EXOTERRA 【GEX ジェックス】",
-   "price": 860,
-   "shop": "PALMY EXPRESS"
+   "itemName": "EXO TERRA エキゾテラ GEX EXOTERRA デザートベース 細目 3L 通水性・通気性がよい天然素材 砂漠・亜熱帯環境 湿度管理 04353",
+   "price": 1343,
+   "shop": "スプラウツLLC 楽天市場店"
   }
  },
  "substrate_sand_mix": {
@@ -1192,14 +1192,14 @@
   "best": null
  },
  "supplement_multivitamin": {
-  "date": "2026-11-28",
+  "date": "2026-12-10",
   "query": "GEX EXOTERRA マルチビタミン 30g",
   "resultCount": 10,
   "outcome": "REFRESHED_STRONG",
   "reason": "maker:GEX,容量一致,series:マルチビタミン",
   "best": {
    "itemName": "エキゾテラ GEX EXOTERRA マルチビタミン 30g PT1860 不足しがちなビタミンやミネラルなど10種類以上を含有したパウダーサプリ",
-   "price": 934,
+   "price": 941,
    "shop": "hanatomori楽天市場店"
   }
  },
@@ -1256,15 +1256,15 @@
   }
  },
  "thermometer_analog": {
-  "date": "2026-12-09",
+  "date": "2026-12-10",
   "query": "エキゾテラ アナログ温度計 爬虫類",
   "resultCount": 10,
   "outcome": "KEPT_SEARCH_LEGACY_EXACT",
   "reason": "score=7.7",
   "best": {
-   "itemName": "エキゾテラ GEX EXOTERRA アナログ温度計 PT2465 簡単設置 爬虫類・両生類の温度管理",
-   "price": 978,
-   "shop": "Homey Shop 楽天市場店"
+   "itemName": "アナログ温度計 PT2465 ExoTerra（エキゾテラ） 爬虫類 両生類 温度管理 アナログ 両面テープ 温度計 トカゲ カエル ヘビ カメ",
+   "price": 710,
+   "shop": "ペットと園芸のホムセントックリ"
   }
  },
  "thermometer_aqua": {
@@ -1280,14 +1280,14 @@
   }
  },
  "thermometer_digital": {
-  "date": "2026-12-08",
+  "date": "2026-12-10",
   "query": "ThermoPro TP-49",
   "resultCount": 10,
   "outcome": "KEPT_SEARCH_LEGACY_AMBIGUOUS",
   "reason": "score=7.9",
   "best": {
    "itemName": "ThermoProサーモプロ 湿度計 温度計 温湿度計デジタル 湿度計室内 大画面 見やすい 顔マーク 壁掛け 卓上スタンド マグネット ブラックTP-49",
-   "price": 1405,
+   "price": 1391,
    "shop": "Mano Angel 楽天市場店"
   }
  },
