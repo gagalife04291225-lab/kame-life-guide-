@@ -110,10 +110,18 @@ class BeginnerCareSync(unittest.TestCase):
         self.assertNotIn('id="measure-shell"', self.musk)
         self.assertNotIn('KID 安全判定', self.musk)
 
+    def test_musk_tank_link_lands_on_its_size_guidance(self):
+        self.assertIn('cage-best10.html#band-tank-30-45">ミシシッピニオイガメの水槽サイズの目安を見る', self.musk)
+        self.assertNotIn('cage-best10.html#band-tank-60-90', self.musk)
+        comparison = (ROOT / 'cage-best10.html').read_text()
+        rows = re.findall(r'id="band-tank-30-45">(.*?)</div>', comparison, re.S)
+        self.assertEqual(len(rows), 1)
+        self.assertIn('ミシシッピニオイガメ', rows[0])
+        self.assertIn('成体1匹は60cm以上', rows[0])
+
     def test_verified_care_sources_linked(self):
         for domain in ('rvc.ac.uk/Media/', 'treeoflifeexotics.vet/education-resource-center/', 'fishkeeper.co.uk/fish/', 'mass.gov/info-details/'):
             self.assertIn(domain, self.musk)
-        self.assertIn('cage-best10.html#band-tank-60-90', self.musk)
         guide = self.pages['guides/beginner-top10-turtles.html']
         first_temperature = re.search(r'水温の目安</div><div class="spec-val">([^<]+)', guide)
         self.assertIsNotNone(first_temperature)
