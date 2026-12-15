@@ -44,14 +44,14 @@
   "best": null
  },
  "basking_ceramic_100w": {
-  "date": "2026-12-11",
+  "date": "2026-12-15",
   "query": "セラミックヒートランプ 100W 爬虫類",
   "resultCount": 10,
   "outcome": "KEPT_SEARCH_LEGACY_AMBIGUOUS",
-  "reason": "score=7.2",
+  "reason": "score=6.5",
   "best": {
    "itemName": "100 W 赤外線セラミック エミッター熱電球ランプ ペット爬虫類ブローダー セラミック熱球 ケージ付き 火傷防止 フックデザイン ブローダー用ヒートランプ カ",
-   "price": 2012,
+   "price": 2599,
    "shop": "BaibaiyiSHOP"
   }
  },
@@ -284,14 +284,14 @@
   "best": null
  },
  "filter_gex_dustcatch": {
-  "date": "2026-12-14",
+  "date": "2026-12-15",
   "query": "GEX カメ元気 ダストキャッチフィルター",
   "resultCount": 10,
   "outcome": "KEPT_SEARCH_LEGACY_STRONG",
   "reason": "score=6.2",
   "best": {
    "itemName": "ジェックス カメ元気 ダストキャッチフィルター カメ水槽用フィルター ダブルろ過システム 水中式 60L水槽対応",
-   "price": 2859,
+   "price": 3403,
    "shop": "ちいさなしあわせストア"
   }
  },
@@ -596,14 +596,14 @@
   }
  },
  "food_reptomin_small_70": {
-  "date": "2026-12-02",
+  "date": "2026-12-15",
   "query": "テトラ レプトミン 小粒 70g",
   "resultCount": 10,
   "outcome": "KEPT_SEARCH_LEGACY_STRONG",
   "reason": "score=4.2",
   "best": {
    "itemName": "テトラ (Tetra) レプトミン 小粒 70G ニオイ 汚れを抑える カメの主食 天然原料のみ使用の安心フード 着色料 保存料 不使用 水をキレイに保つ 食い",
-   "price": 1360,
+   "price": 1440,
    "shop": "スマイルセレクションプラス"
   }
  },
@@ -1280,14 +1280,14 @@
   }
  },
  "thermometer_digital": {
-  "date": "2026-12-11",
+  "date": "2026-12-15",
   "query": "ThermoPro TP-49",
   "resultCount": 10,
   "outcome": "KEPT_SEARCH_LEGACY_AMBIGUOUS",
   "reason": "score=7.4",
   "best": {
    "itemName": "ThermoProサーモプロ 湿度計 温度計 温湿度計デジタル 湿度計室内 大画面 見やすい 顔マーク 壁掛け 卓上スタンド マグネット ブラックTP-49",
-   "price": 1391,
+   "price": 1465,
    "shop": "Mano Angel 楽天市場店"
   }
  },
