@@ -5,7 +5,7 @@
   "models": {
     "aquatic_small": {
       "label": "小型水棲ガメ",
-      "subtotal": "¥13,274（ほか2点は価格未確認）",
+      "subtotal": "¥13,288（ほか2点は価格未確認）",
       "electricity": "約¥848"
     },
     "aquatic_medium": {
@@ -20,12 +20,12 @@
     },
     "semi_aquatic": {
       "label": "半水棲ガメ・ハコガメ",
-      "subtotal": "¥46,166（ほか2点は価格未確認）",
+      "subtotal": "¥46,180（ほか2点は価格未確認）",
       "electricity": "約¥848"
     },
     "tortoise_dry": {
       "label": "乾燥系リクガメ",
-      "subtotal": "¥61,289（ほか2点は価格未確認）",
+      "subtotal": "¥61,438（ほか2点は価格未確認）",
       "electricity": "約¥1,406"
     },
     "tortoise_humid": {
