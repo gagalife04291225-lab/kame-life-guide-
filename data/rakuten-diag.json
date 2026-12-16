@@ -144,15 +144,15 @@
   }
  },
  "enclosure_glass_45": {
-  "date": "2026-12-08",
+  "date": "2026-12-16",
   "query": "GEX EXOTERRA グラステラリウム 4545",
-  "resultCount": 1,
+  "resultCount": 2,
   "outcome": "KEPT_SEARCH_LEGACY_REJECT",
   "reason": "score=5.6 照明系(ランプ)",
   "best": {
    "itemName": "ジェックス EXO TERRA コンパクトトップ45N PT2226 26W(2灯式) 爬虫類・両生類用紫外線ランプ用照明器具 グラステラリウム4530/454",
-   "price": 6555,
-   "shop": "アルメリア楽天市場店"
+   "price": 6190,
+   "shop": "スプラウツLLC 楽天市場店"
   }
  },
  "enclosure_kayuso_90": {
@@ -1472,14 +1472,14 @@
   }
  },
  "water_test_tetra_nh3": {
-  "date": "2026-12-14",
+  "date": "2026-12-16",
   "query": "テトラ テスト試験紙 NH3 NH4 アンモニア 25回",
   "resultCount": 2,
   "outcome": "KEPT_SEARCH_LEGACY_EXACT",
   "reason": "score=3.6",
   "best": {
    "itemName": "【スペクトラムブランズ SpectrumBrands】テトラ テスト 試験紙 NH3 NH4+ アンモニア 淡水用 25回 スペクトラムブランズ",
-   "price": 1936,
+   "price": 1679,
    "shop": "あきばお〜楽天市場支店"
   }
  },
