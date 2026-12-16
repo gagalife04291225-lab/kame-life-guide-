@@ -772,15 +772,15 @@
   }
  },
  "heater_tetra_repto_50w": {
-  "date": "2026-11-06",
+  "date": "2026-12-16",
   "query": "テトラ レプトヒーター 50W",
   "resultCount": 10,
   "outcome": "KEPT_SEARCH_LEGACY_STRONG",
-  "reason": "score=7",
+  "reason": "score=5.4",
   "best": {
-   "itemName": "【全国送料無料】テトラ レプトヒーター 50w 安全カバー付 RHC50",
-   "price": 2360,
-   "shop": "レヨンベールアクア楽天市場店"
+   "itemName": "テトラ　レプトヒーター　50W　安全カバー付　水棲カメ用ヒーター　自動保温　縦横設置　安全機能付　SP規格適合　関東当日便",
+   "price": 1880,
+   "shop": "charm 楽天市場店"
   }
  },
  "hydrometer_tetra": {
@@ -964,15 +964,15 @@
   "best": null
  },
  "shelter_gex_island_loft": {
-  "date": "2026-12-14",
+  "date": "2026-12-16",
   "query": "GEX カメ元気 カメの島 ロフトタイプ",
   "resultCount": 10,
   "outcome": "KEPT_SEARCH_LEGACY_STRONG",
   "reason": "score=4.2",
   "best": {
    "itemName": "ジェックス カメ元気 カメの島ロフトタイプ カメ用浮島 拡張性 陸地シェルター 吸盤固定式 はしご付き 日光浴 組立式",
-   "price": 2016,
-   "shop": "Homey Shop 楽天市場店"
+   "price": 2544,
+   "shop": "Dream Store78"
   }
  },
  "shelter_medium": {
@@ -1204,14 +1204,14 @@
   }
  },
  "supplement_probiotics": {
-  "date": "2026-12-12",
+  "date": "2026-12-16",
   "query": "ジェックス カメ元気 プロバイオフード 180g",
   "resultCount": 3,
   "outcome": "KEPT_SEARCH_LEGACY_STRONG",
   "reason": "score=3.6",
   "best": {
    "itemName": "ジェックス カメ元気 プロバイオフード 180g",
-   "price": 2977,
+   "price": 2719,
    "shop": "LINEAR shop"
   }
  },
@@ -1280,14 +1280,14 @@
   }
  },
  "thermometer_digital": {
-  "date": "2026-12-15",
+  "date": "2026-12-16",
   "query": "ThermoPro TP-49",
   "resultCount": 10,
   "outcome": "KEPT_SEARCH_LEGACY_AMBIGUOUS",
   "reason": "score=7.4",
   "best": {
    "itemName": "ThermoProサーモプロ 湿度計 温度計 温湿度計デジタル 湿度計室内 大画面 見やすい 顔マーク 壁掛け 卓上スタンド マグネット ブラックTP-49",
-   "price": 1465,
+   "price": 1200,
    "shop": "Mano Angel 楽天市場店"
   }
  },
