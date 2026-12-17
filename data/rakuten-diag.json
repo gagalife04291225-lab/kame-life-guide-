@@ -84,15 +84,15 @@
   "best": null
  },
  "basking_halogen_35w": {
-  "date": "2026-11-13",
+  "date": "2026-12-17",
   "query": "エキゾテラ サングロータイトビーム 50W",
   "resultCount": 10,
   "outcome": "KEPT_SEARCH_LEGACY_STRONG",
-  "reason": "score=7.9",
+  "reason": "score=7.5",
   "best": {
-   "itemName": "ジェックス エキゾテラ サングロータイトビーム バスキングスポットランプ 50W 昼用 送料無料 【SK14369】",
-   "price": 1338,
-   "shop": "THINK RICH STORE"
+   "itemName": "【全国送料無料】GEX エキゾテラ サングロータイトビームバスキングスポットランプ 50W 昼用集光型 (橙)",
+   "price": 1530,
+   "shop": "レヨンベールアクア楽天市場店"
   }
  },
  "basking_halogen_50w": {
@@ -296,14 +296,14 @@
   }
  },
  "filter_hang_on": {
-  "date": "2026-11-10",
+  "date": "2026-12-17",
   "query": "外掛け フィルター 爬虫類 亀",
   "resultCount": 2,
   "outcome": "KEPT_SEARCH_LEGACY_AMBIGUOUS",
-  "reason": "score=6.3",
+  "reason": "score=5.6",
   "best": {
    "itemName": "水槽フィルター 水槽用フィルター 外掛け式 滝状 低水位 静音 流量調整 活性炭 淡水 海水 魚 爬虫類 両生類 アクアリウム ポンプ 600L/H",
-   "price": 3100,
+   "price": 3400,
    "shop": "TsuNaGu2017"
   }
  },
@@ -328,14 +328,14 @@
   "best": null
  },
  "filter_submersible_medium": {
-  "date": "2026-12-14",
+  "date": "2026-12-17",
   "query": "GEX AQUA FILTER e-ROKA PF701",
   "resultCount": 10,
   "outcome": "REFRESHED_STRONG",
   "reason": "maker:GEX,model:e-ROKA,series:aqua",
   "best": {
    "itemName": "ジェックス GEX AQUA FILTER e-ROKA イーロカ PF701 ロングシャワー方式 エアレーション機能 流量調整機能付き水中モーターフィルター幅",
-   "price": 2428,
+   "price": 2486,
    "shop": "セレクトショップ RST"
   }
  },
@@ -456,14 +456,14 @@
   }
  },
  "food_gex_tortoise_balance_400": {
-  "date": "2026-12-10",
+  "date": "2026-12-17",
   "query": "GEX EXOTERRA リクガメの栄養バランスフード 400g",
   "resultCount": 6,
   "outcome": "KEPT_SEARCH_LEGACY_STRONG",
   "reason": "score=4.2",
   "best": {
    "itemName": "GEX EXOTERRA リクガメの栄養バランスフード 400g 毎日の健康食 高繊維質フード よく食べる 高嗜好性 送料無料",
-   "price": 2261,
+   "price": 2264,
    "shop": "SooTune"
   }
  },
@@ -572,9 +572,9 @@
   "best": null
  },
  "food_mazuri_tortoise": {
-  "date": "2026-12-11",
+  "date": "2026-12-17",
   "query": "Mazuri トータス ダイエット 560g 5M21-S",
-  "resultCount": 6,
+  "resultCount": 7,
   "outcome": "KEPT_SEARCH_LEGACY_EXACT",
   "reason": "score=4.6",
   "best": {
@@ -596,15 +596,15 @@
   }
  },
  "food_reptomin_small_70": {
-  "date": "2026-12-15",
+  "date": "2026-12-17",
   "query": "テトラ レプトミン 小粒 70g",
   "resultCount": 10,
   "outcome": "KEPT_SEARCH_LEGACY_STRONG",
   "reason": "score=4.2",
   "best": {
-   "itemName": "テトラ (Tetra) レプトミン 小粒 70G ニオイ 汚れを抑える カメの主食 天然原料のみ使用の安心フード 着色料 保存料 不使用 水をキレイに保つ 食い",
-   "price": 1440,
-   "shop": "スマイルセレクションプラス"
+   "itemName": "テトラ (Tetra) レプトミン 小粒 70G ニオイ 汚れを抑える カメの主食 天然原料のみ使用の安心フード 着料 保存料 不使用 水をキレイに保つ 食いつ",
+   "price": 1480,
+   "shop": "shopevergreen"
   }
  },
  "food_reptomin_super_large_260": {
@@ -964,15 +964,15 @@
   "best": null
  },
  "shelter_gex_island_loft": {
-  "date": "2026-12-16",
+  "date": "2026-12-17",
   "query": "GEX カメ元気 カメの島 ロフトタイプ",
   "resultCount": 10,
   "outcome": "KEPT_SEARCH_LEGACY_STRONG",
   "reason": "score=4.2",
   "best": {
    "itemName": "ジェックス カメ元気 カメの島ロフトタイプ カメ用浮島 拡張性 陸地シェルター 吸盤固定式 はしご付き 日光浴 組立式",
-   "price": 2544,
-   "shop": "Dream Store78"
+   "price": 2016,
+   "shop": "Homey Shop 楽天市場店"
   }
  },
  "shelter_medium": {
