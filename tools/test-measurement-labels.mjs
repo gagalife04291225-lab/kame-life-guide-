@@ -1,3 +1,4 @@
+import { applyReviewedChecklistCopy } from './reviewed-checklist-copy.mjs';
 import {reviewedHeaterRecords,allowedTurtleKit,HELD_HEATERS} from './reviewed-turtle-heater-scope.mjs';
 import {applyReviewedAmazonHolds,applyCommittedRakutenSync,applyReviewedShrimpCopy} from './commerce-identity-baseline.mjs';
 import './test-shared-products-round3.mjs';
@@ -22,7 +23,7 @@ const labels={thermometer_digital:'温湿度計',thermometer_aqua:'水温計',th
 for(const [id,p] of Object.entries(now.products)){
  const item={cat:p.category,tier:'standard',product:p},html=now.renderSkCard(item,'test','tortoise_dry_small');
  if(HELD_HEATERS.has(id)){assert.equal(html,'',id);continue;}
- if(p.category!=='thermometer'){let expected=old.renderSkCard({...item,product:old.products[id]},'test','tortoise_dry_small');if(['food_tortoise_gel','supplement_multivitamin'].includes(id))expected=expected.replace(old.products[id].why,p.why);if(p.category==='lighting_uvb')expected=expected.replace('必須アイテム','照射条件を確認');if(p.category==='lighting_basking')expected=expected.replace('必須アイテム','照射先の温度を確認');if(p.amazonLinkStatus==='identity_review')expected=expected.replace(/(<span class="sk-card-btn sk-card-btn--soon">)[^<]*(<\/span>)/,'$1Amazonの掲載先を確認中$2');assert.equal(html,expected,id);continue;}
+ if(p.category!=='thermometer'){let expected=old.renderSkCard({...item,product:old.products[id]},'test','tortoise_dry_small');if(['food_tortoise_gel','supplement_multivitamin'].includes(id))expected=expected.replace(old.products[id].why,p.why);if(p.category==='lighting_uvb')expected=expected.replace('必須アイテム','照射条件を確認');if(p.category==='lighting_basking')expected=expected.replace('必須アイテム','照射先の温度を確認');if(p.amazonLinkStatus==='identity_review')expected=expected.replace(/(<span class="sk-card-btn sk-card-btn--soon">)[^<]*(<\/span>)/,'$1Amazonの掲載先を確認中$2');assert.equal(html,applyReviewedChecklistCopy(expected),id);continue;}
  assert.ok(html.includes('<div class="sk-cat-label">'+labels[id]+'</div>'),id);
  for(const [,display] of html.matchAll(/data-display-cat="([^"]*)"/g))assert.equal(display,labels[id]);
  const tabs=vm.runInContext('SK_TABS',now).map(tab=>({tab,picks:[item]}));
