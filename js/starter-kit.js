@@ -570,7 +570,7 @@ function renderSkCard(item, speciesName, equipmentKey) {
   var cvrBadge = getCvrBadge(item, equipmentKey);
   var cvrBadgeHtml = '<span class="sk-cvr-badge">' + cvrBadge.icon + ' ' + cvrBadge.label + '</span>';
 
-  // Phase 36: 購入確認チェック行（「確認済み」であって「購入済み」ではない）
+  // 用品リストのチェック。販売先の在庫や購入の確認ではない。
   // hasUrl または 楽天導線が無い(URLなし)商品でもチェックUI自体は表示（外部リンク未クリックでも手動確認できる）
   var _chkId = 'sk-chk-' + (equipmentKey || 'x') + '-' + (item.tier || 't') + '-' + p.id;
   var checkHtml =
@@ -578,7 +578,7 @@ function renderSkCard(item, speciesName, equipmentKey) {
       '<input type="checkbox" class="sk-card-check-input" id="' + _chkId + '"' +
         ' data-sk-check="1">' +
       '<span class="sk-card-check-box" aria-hidden="true"></span>' +
-      '<span class="sk-card-check-text">Amazon・楽天で確認済み</span>' +
+      '<span class="sk-card-check-text">リストにチェック</span>' +
     '</label>';
 
   return '<div class="sk-card' + cardTierCls + '"' +
@@ -611,14 +611,14 @@ function renderTabPanel(tabDef, picks, speciesName, equipmentKey) {
     return renderSkCard(item, speciesName, equipmentKey);
   }).join('');
 
-  // Phase 36: 購入確認の進捗表示（初期0 / n商品）。JS側でチェック連動して更新。
+  // 用品リストのチェック数（初期0 / n商品）。
   var _n = picks.length;
   var progressHtml =
     '<div class="sk-progress" data-sk-progress data-sk-total="' + _n + '"' +
       ' role="status" aria-live="polite">' +
-      '<span class="sk-progress-text">購入確認：<span class="sk-progress-done">0</span> / ' +
+      '<span class="sk-progress-text">用品のチェック：<span class="sk-progress-done">0</span> / ' +
         _n + '商品</span>' +
-      '<span class="sk-progress-complete" hidden>✓ 必要商品をすべて確認しました</span>' +
+      '<span class="sk-progress-complete" hidden>✓ すべての用品にチェックが入りました</span>' +
     '</div>';
 
   return '<div class="sk-tab-panel" id="sk-panel-' + tabDef.id + '" role="tabpanel"' +
@@ -1133,7 +1133,7 @@ function mountStarterKit(species, mountId, analyticsCtx) {
     }
     prog.classList.toggle('sk-progress--complete', allDone);
   }
-  // カードの確認済み表示を反映
+  // カードのチェック状態を反映
   function _skSetConfirmed(card, confirmed) {
     if (!card) return;
     var input = card.querySelector('.sk-card-check-input');
@@ -1153,7 +1153,7 @@ function mountStarterKit(species, mountId, analyticsCtx) {
   // クリックトラッキング
   root.querySelectorAll('.sk-card-btn[href]').forEach(function(a) {
     a.addEventListener('click', function() {
-      // Phase 36: Amazon/楽天クリックで該当商品を自動「確認済み」に
+      // 販売先リンクを押したら、この用品にチェックを入れる。
       // （リンク自体は無効化せず、従来どおり新しいタブで開く）
       var _card = a.closest('.sk-card');
       if (_card) _skSetConfirmed(_card, true);
