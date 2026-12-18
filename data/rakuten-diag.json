@@ -1,12 +1,12 @@
 {
  "basking_100w": {
-  "date": "2026-12-11",
+  "date": "2026-12-18",
   "query": "GEX EXOTERRA サングロータイトビーム バスキングスポットランプ 100W",
   "resultCount": 3,
   "outcome": "REFRESHED_EXACT",
   "reason": "maker:GEX,100W,model:PT2138",
   "best": {
-   "itemName": "GEX サングロー タイトビーム バスキングスポットランプ 100W PT2138 爬虫類 両生類用品 爬虫類用品 ジェックス EXO TERRA",
+   "itemName": "【エントリー+購入でP5倍★12/19 20時〜12/23】GEX サングロー タイトビーム バスキングスポットランプ 100W PT2138 爬虫類 両生類用",
    "price": 2280,
    "shop": "プロツールショップヤブモト"
   }
@@ -572,13 +572,13 @@
   "best": null
  },
  "food_mazuri_tortoise": {
-  "date": "2026-12-17",
+  "date": "2026-12-18",
   "query": "Mazuri トータス ダイエット 560g 5M21-S",
-  "resultCount": 7,
+  "resultCount": 6,
   "outcome": "KEPT_SEARCH_LEGACY_EXACT",
   "reason": "score=4.6",
   "best": {
-   "itemName": "マズリ トータスダイエット 560g 5M21-S Mazuri リクガメ フード アメリカ カメ用フード 爬虫類",
+   "itemName": "【大感謝祭限定クーポンで500円OFF!】マズリ トータスダイエット 560g 5M21-S Mazuri リクガメ フード アメリカ カメ用フード 爬虫類",
    "price": 1959,
    "shop": "ライフスタイル&生活雑貨のMoFu"
   }
@@ -924,14 +924,14 @@
   "best": null
  },
  "media_gex_2045_set": {
-  "date": "2026-11-15",
+  "date": "2026-12-18",
   "query": "GEX メガパワー 2045 交換ろ材セット",
   "resultCount": 10,
   "outcome": "KEPT_SEARCH_LEGACY_REJECT",
   "reason": "score=4.2 適合表記(2045)",
   "best": {
    "itemName": "ジェックス GEX メガパワー2045用 交換ろ材セット",
-   "price": 3076,
+   "price": 2514,
    "shop": "まんまるふれすた"
   }
  },
@@ -1256,15 +1256,15 @@
   }
  },
  "thermometer_analog": {
-  "date": "2026-12-11",
+  "date": "2026-12-18",
   "query": "エキゾテラ アナログ温度計 爬虫類",
   "resultCount": 10,
   "outcome": "KEPT_SEARCH_LEGACY_EXACT",
   "reason": "score=7.7",
   "best": {
-   "itemName": "エキゾテラ GEX EXOTERRA アナログ温度計 PT2465 簡単設置 爬虫類・両生類の温度管理",
-   "price": 978,
-   "shop": "Homey Shop 楽天市場店"
+   "itemName": "アナログ温度計 PT2465 ExoTerra（エキゾテラ） 爬虫類 両生類 温度管理 アナログ 両面テープ 温度計 トカゲ カエル ヘビ カメ",
+   "price": 710,
+   "shop": "ペットと園芸のホムセントックリ"
   }
  },
  "thermometer_aqua": {
@@ -1292,13 +1292,13 @@
   }
  },
  "thermometer_dual_probe": {
-  "date": "2026-12-08",
+  "date": "2026-12-18",
   "query": "シンワ測定 デジタル温度計 73117",
   "resultCount": 10,
   "outcome": "REFRESHED_EXACT",
   "reason": "maker:シンワ測定,model:73117,series:シンワ測定",
   "best": {
-   "itemName": "シンワ測定 デジタル温度計 SMART B 73117",
+   "itemName": "【12月20日限定！最大100％ポイントバック】シンワ測定 デジタル温度計 SMART B 73117",
    "price": 2300,
    "shop": "Arclands Online 楽天市場支店"
   }
@@ -1424,13 +1424,13 @@
   "best": null
  },
  "uvb_t5_desert_12": {
-  "date": "2026-12-11",
+  "date": "2026-12-18",
   "query": "GEX EXOTERRA レプタイルUVB150 26W",
   "resultCount": 10,
   "outcome": "REFRESHED_EXACT",
   "reason": "maker:GEX,26W,model:UVB150,series:レプタイルuvb150",
   "best": {
-   "itemName": "GEX レプタイルUVB150 26W PT2189 爬虫類 両生類用品 爬虫類用品 ジェックス EXO TERRA",
+   "itemName": "【19日20時〜エントリーP5倍★12/23まで】GEX レプタイルUVB150 26W PT2189 爬虫類 両生類用品 爬虫類用品 ジェックス EXO TE",
    "price": 3520,
    "shop": "ハッピードライブヤブモト"
   }
