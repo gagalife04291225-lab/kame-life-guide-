@@ -572,9 +572,9 @@
   "best": null
  },
  "food_mazuri_tortoise": {
-  "date": "2026-12-18",
+  "date": "2026-12-19",
   "query": "Mazuri トータス ダイエット 560g 5M21-S",
-  "resultCount": 6,
+  "resultCount": 7,
   "outcome": "KEPT_SEARCH_LEGACY_EXACT",
   "reason": "score=4.6",
   "best": {
@@ -964,15 +964,15 @@
   "best": null
  },
  "shelter_gex_island_loft": {
-  "date": "2026-12-17",
+  "date": "2026-12-19",
   "query": "GEX カメ元気 カメの島 ロフトタイプ",
   "resultCount": 10,
   "outcome": "KEPT_SEARCH_LEGACY_STRONG",
   "reason": "score=4.2",
   "best": {
    "itemName": "ジェックス カメ元気 カメの島ロフトタイプ カメ用浮島 拡張性 陸地シェルター 吸盤固定式 はしご付き 日光浴 組立式",
-   "price": 2016,
-   "shop": "Homey Shop 楽天市場店"
+   "price": 2544,
+   "shop": "Dream Store78"
   }
  },
  "shelter_medium": {
@@ -1256,15 +1256,15 @@
   }
  },
  "thermometer_analog": {
-  "date": "2026-12-18",
+  "date": "2026-12-19",
   "query": "エキゾテラ アナログ温度計 爬虫類",
   "resultCount": 10,
   "outcome": "KEPT_SEARCH_LEGACY_EXACT",
   "reason": "score=7.7",
   "best": {
-   "itemName": "アナログ温度計 PT2465 ExoTerra（エキゾテラ） 爬虫類 両生類 温度管理 アナログ 両面テープ 温度計 トカゲ カエル ヘビ カメ",
-   "price": 710,
-   "shop": "ペットと園芸のホムセントックリ"
+   "itemName": "エキゾテラ GEX EXOTERRA アナログ温度計 PT2465 簡単設置 爬虫類・両生類の温度管理",
+   "price": 978,
+   "shop": "Homey Shop 楽天市場店"
   }
  },
  "thermometer_aqua": {
@@ -1280,14 +1280,14 @@
   }
  },
  "thermometer_digital": {
-  "date": "2026-12-16",
+  "date": "2026-12-19",
   "query": "ThermoPro TP-49",
   "resultCount": 10,
   "outcome": "KEPT_SEARCH_LEGACY_AMBIGUOUS",
   "reason": "score=7.4",
   "best": {
    "itemName": "ThermoProサーモプロ 湿度計 温度計 温湿度計デジタル 湿度計室内 大画面 見やすい 顔マーク 壁掛け 卓上スタンド マグネット ブラックTP-49",
-   "price": 1200,
+   "price": 1391,
    "shop": "Mano Angel 楽天市場店"
   }
  },
@@ -1460,27 +1460,27 @@
   "best": null
  },
  "water_test_tetra_6in1": {
-  "date": "2026-12-06",
+  "date": "2026-12-19",
   "query": "テトラ テスト 6in1 試験紙 25枚",
   "resultCount": 10,
   "outcome": "KEPT_SEARCH_LEGACY_EXACT",
   "reason": "score=6.2",
   "best": {
    "itemName": "テトラ (Tetra) テスト 6 in 1 試験紙 25枚 水槽の水質を一瞬で測定 スマートフォンアプリ対応で誰でも簡単水質測定ができる 総硬",
-   "price": 2321,
+   "price": 2364,
    "shop": "kichibei"
   }
  },
  "water_test_tetra_nh3": {
-  "date": "2026-12-16",
+  "date": "2026-12-19",
   "query": "テトラ テスト試験紙 NH3 NH4 アンモニア 25回",
-  "resultCount": 2,
+  "resultCount": 3,
   "outcome": "KEPT_SEARCH_LEGACY_EXACT",
-  "reason": "score=3.6",
+  "reason": "score=4.2",
   "best": {
-   "itemName": "【スペクトラムブランズ SpectrumBrands】テトラ テスト 試験紙 NH3 NH4+ アンモニア 淡水用 25回 スペクトラムブランズ",
-   "price": 1679,
-   "shop": "あきばお〜楽天市場支店"
+   "itemName": "【送料無料】追跡可能メール便発送 テトラテスト 試験紙 NH3/NH4+ アンモニア 淡水用 25回【水質検査・試験紙・淡水用】 日時指定不可」",
+   "price": 1980,
+   "shop": "アクアリウム ドリームシアター"
   }
  },
  "waterdish_sanko_dish": {
