@@ -1,3 +1,4 @@
+import { reviewedAmazonHoldCatalog, reviewedAmazonHoldRenderer, reviewedAmazonHoldCard } from './reviewed-amazon-direct-holds.mjs';
 import { applyReviewedChecklistCopy } from './reviewed-checklist-copy.mjs';
 import {reviewedHeaterRecords,allowedTurtleKit,HELD_HEATERS} from './reviewed-turtle-heater-scope.mjs';
 import {applyReviewedAmazonHolds,applyCommittedRakutenSync,applyReviewedShrimpCopy} from './commerce-identity-baseline.mjs';
@@ -23,7 +24,7 @@ const labels={thermometer_digital:'温湿度計',thermometer_aqua:'水温計',th
 for(const [id,p] of Object.entries(now.products)){
  const item={cat:p.category,tier:'standard',product:p},html=now.renderSkCard(item,'test','tortoise_dry_small');
  if(HELD_HEATERS.has(id)){assert.equal(html,'',id);continue;}
- if(p.category!=='thermometer'){let expected=old.renderSkCard({...item,product:old.products[id]},'test','tortoise_dry_small');if(['food_tortoise_gel','supplement_multivitamin'].includes(id))expected=expected.replace(old.products[id].why,p.why);if(p.category==='lighting_uvb')expected=expected.replace('必須アイテム','照射条件を確認');if(p.category==='lighting_basking')expected=expected.replace('必須アイテム','照射先の温度を確認');if(p.amazonLinkStatus==='identity_review')expected=expected.replace(/(<span class="sk-card-btn sk-card-btn--soon">)[^<]*(<\/span>)/,'$1Amazonの掲載先を確認中$2');assert.equal(html,applyReviewedChecklistCopy(expected),id);continue;}
+ if(p.category!=='thermometer'){let expected=old.renderSkCard({...item,product:old.products[id]},'test','tortoise_dry_small');if(['food_tortoise_gel','supplement_multivitamin'].includes(id))expected=expected.replace(old.products[id].why,p.why);if(p.category==='lighting_uvb')expected=expected.replace('必須アイテム','照射条件を確認');if(p.category==='lighting_basking')expected=expected.replace('必須アイテム','照射先の温度を確認');if(p.amazonLinkStatus==='identity_review')expected=expected.replace(/(<span class="sk-card-btn sk-card-btn--soon">)[^<]*(<\/span>)/,'$1Amazonの掲載先を確認中$2');assert.equal(html,reviewedAmazonHoldCard(applyReviewedChecklistCopy(expected)),id);continue;}
  assert.ok(html.includes('<div class="sk-cat-label">'+labels[id]+'</div>'),id);
  for(const [,display] of html.matchAll(/data-display-cat="([^"]*)"/g))assert.equal(display,labels[id]);
  const tabs=vm.runInContext('SK_TABS',now).map(tab=>({tab,picks:[item]}));
@@ -66,7 +67,11 @@ function clickEvents(context,product){
  return events.filter(x=>x[1]==='starter_kit_click');
 }
 for(const [id,label] of Object.entries(labels)){
- const emitted=clickEvents(now,now.products[id]);assert.ok(emitted.length>0);
+ const live=now.products[id];
+ // IBS-TH3 PLUS is the one measurement card with neither a live direct link nor an existing search lane.
+ const testProduct=id==='thermometer_wifi' ? {...live,asin:'B000000000'} : live;
+ if(id==='thermometer_wifi') assert.doesNotMatch(now.renderSkCard({product:live,cat:'thermometer',tier:'standard'},'test','tortoise_dry_small'),/data-provider="amazon"/);
+ const emitted=clickEvents(now,testProduct);assert.ok(emitted.length>0);
  for(const event of emitted)assert.equal(event[2].display_category,label,id);
 }
 const legacy=clickEvents(old,old.products.thermometer_dual_probe);

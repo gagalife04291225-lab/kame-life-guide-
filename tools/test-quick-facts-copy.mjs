@@ -1,3 +1,4 @@
+import { reviewedAmazonHoldCatalog, reviewedAmazonHoldRenderer, reviewedAmazonHoldCard } from './reviewed-amazon-direct-holds.mjs';
 import { applyReviewedChecklistSource } from './reviewed-checklist-copy.mjs';
 import {reviewedHeaterCatalog,reviewedHeaterRenderer} from './reviewed-turtle-heater-scope.mjs';
 import {applyReviewedWaterSpaceText} from './shared-water-space-baseline.mjs';
@@ -35,7 +36,7 @@ const withoutFeed = source => source.replace(
  new RegExp('^    (?:' + RAKUTEN_FEED_KEYS.join('|') + '): [^\\r\\n]+,\\r?\\n', 'gm'), '');
 const productObjects = source => JSON.parse(JSON.stringify(vm.runInNewContext(source+'\nPRODUCTS;')));
 const historicalProducts = old('data/products.js'), currentProducts = read('data/products.js');
-assert.equal(withoutFeed(currentProducts), withoutFeed(reviewedHeaterCatalog(reviewedTank60Text(reviewedRakutenWithdrawalText(reviewedThermoProText(reviewedEheim2217Text(reviewedInkbirdText(reviewedShrimpText(historicalProducts)))))))).replaceAll('B00167XQLG','B00BUFVR56'), 'product data outside Rakuten feed fields unchanged');
+assert.equal(withoutFeed(currentProducts), reviewedAmazonHoldCatalog(withoutFeed(reviewedHeaterCatalog(reviewedTank60Text(reviewedRakutenWithdrawalText(reviewedThermoProText(reviewedEheim2217Text(reviewedInkbirdText(reviewedShrimpText(historicalProducts)))))))).replaceAll('B00167XQLG','B00BUFVR56')), 'product data outside Rakuten feed fields unchanged');
 applyCommittedRakutenSync(productObjects(historicalProducts), productObjects(currentProducts), fileURLToPath(root));
 const reviewed2217Kit = [
   ["function renderSkCardMedia(p) {", "function renderSkCardMedia(p, disableLink) {"],
@@ -54,7 +55,7 @@ for (const [was, now] of reviewed2217Kit) {
 }
 const photoMount = "  // Add reviewed photos after the actual kit has been mounted (including diagnosis rerenders).\n  if (root.ownerDocument && root.querySelector('.sk-card[data-sk-product]')) {\n    import('./catalog-photos.js').then(function (module) {\n      module.renderCatalogPhotos(root, PRODUCTS);\n    }).catch(function () { /* The existing text and purchase controls stay usable offline. */ });\n  }\n";
 expectedKit = expectedKit.replace('  var _tabCtrl = initSkTabs(root, species, _ctx);', photoMount + '  var _tabCtrl = initSkTabs(root, species, _ctx);');
-assert.equal(read('js/starter-kit.js'), applyReviewedChecklistSource(reviewedHeaterRenderer(expectedKit)), 'reviewed controls and photo mount');
+assert.equal(read('js/starter-kit.js'), reviewedAmazonHoldRenderer(applyReviewedChecklistSource(reviewedHeaterRenderer(expectedKit))), 'reviewed controls and photo mount');
 const sourcedSpecies = reviewedMarshTurtleOrigin(old('shindan/species.js'));
 const priorSpecies = sourcedSpecies.replace(/\{ name: 'オリノコマタマタ'[\s\S]*?\n  \},/, record => record
  .replaceAll("'26〜30℃'", "'通年約26℃（飼育資料の目安）'")

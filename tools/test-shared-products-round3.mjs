@@ -1,3 +1,4 @@
+import { reviewedAmazonHoldCatalog, reviewedAmazonHoldRenderer, reviewedAmazonHoldCard } from './reviewed-amazon-direct-holds.mjs';
 import { applyReviewedChecklistCopy } from './reviewed-checklist-copy.mjs';
 import {reviewedHeaterRecords,allowedTurtleKit,HELD_HEATERS} from './reviewed-turtle-heater-scope.mjs';
 import {applyReviewedAmazonHolds,applyCommittedRakutenSync,applyReviewedShrimpCopy} from './commerce-identity-baseline.mjs';
@@ -24,7 +25,7 @@ const a=now.generateKitByTier(key,tier),b=allowedTurtleKit(old.generateKitByTier
 // Every unchanged-category/card is byte-identical; affected cards change only prose/badge.
 for(const[id,p]of Object.entries(now.products)){
  if(HELD_HEATERS.has(id)){assert.equal(now.renderSkCard({cat:p.category,tier:'standard',product:p},'test','semi_aquatic_small'),'');continue;}
- for(const tier of['budget','standard','premium']){const item={cat:p.category,tier,product:p};if(!whyIds.includes(id)&&!['lighting_uvb','lighting_basking'].includes(p.category))assert.equal(now.renderSkCard(item,'test','tortoise_forest'),applyReviewedChecklistCopy(old.renderSkCard({...item,product:old.products[id]},'test','tortoise_forest')));}
+ for(const tier of['budget','standard','premium']){const item={cat:p.category,tier,product:p};if(!whyIds.includes(id)&&!['lighting_uvb','lighting_basking'].includes(p.category))assert.equal(now.renderSkCard(item,'test','tortoise_forest'),reviewedAmazonHoldCard(applyReviewedChecklistCopy(old.renderSkCard({...item,product:old.products[id]},'test','tortoise_forest'))));}
 }
 for(const cat of['lighting_uvb','lighting_basking'])assert.throws(()=>assert.equal(old.getCvrBadge({cat,tier:'budget'},'tortoise_forest').label,now.getCvrBadge({cat,tier:'budget'},'tortoise_forest').label),{name:'AssertionError'});
 assert.throws(()=>assert.ok(!/療養|偏食/.test(old.products.food_tortoise_gel.why)),{name:'AssertionError'});assert.throws(()=>assert.ok(!/週1/.test(old.products.supplement_multivitamin.why)),{name:'AssertionError'});

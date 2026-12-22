@@ -27,3 +27,20 @@ for(const [id,asin,key,search] of fixtures) {
 const food=ctx.products.food_aquatic_premium;
 assert.match(ctx.renderSkCard({cat:food.category,tier:'standard',product:food},'test','semi_aquatic_small'),/data-provider="amazon"/);
 console.log('PASS: four dead direct links suppressed, existing search lanes preserved, audit IDs retained; unrelated direct link remains');
+
+// Exercise the real guide setup mounting path with the four exact product IDs.
+for(const [id,asin,,search] of fixtures) {
+  const box={hidden:true,innerHTML:'',getAttribute:()=> 'fixture',addEventListener(){}};
+  const document={readyState:'complete',querySelectorAll:()=>[box]};
+  const fixture={fixture:{categories:[{cat:'food',tier:'standard',need:'must'}],extras:[{productId:id,need:'must'}]}};
+  const guide=vm.createContext({document,window:{},SETUP_SPECS:fixture,URLSearchParams});
+  vm.runInContext(read('data/products.js')+'\n'+read('js/setup-products.js'),guide);
+  assert.equal(box.hidden,false);
+  assert.ok(box.innerHTML.includes('data-photo-product="'+id+'"'));
+  assert.doesNotMatch(box.innerHTML,new RegExp('amazon\\.co\\.jp/dp/'+asin));
+  assert.equal(/search\.rakuten\.co\.jp/.test(box.innerHTML),search);
+}
+const photoFallback=read('js/amazon-photo-fallback.js').match(/const approved = new Set\(\[([^\]]*)\]\)/)?.[1];
+assert.ok(photoFallback);
+for(const [,asin] of fixtures) assert.ok(!photoFallback.includes(asin));
+console.log('PASS: actual guide product cards suppress the four dead destinations; photo fallback cannot restore them');
