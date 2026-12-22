@@ -56,9 +56,9 @@
   }
  },
  "basking_dual_150": {
-  "date": "2026-12-11",
+  "date": "2026-12-22",
   "query": "GEX EXOTERRA サングロー バスキングスポットランプ 150W",
-  "resultCount": 5,
+  "resultCount": 6,
   "outcome": "KEPT_SEARCH_LEGACY_STRONG",
   "reason": "score=5.9",
   "best": {
@@ -396,14 +396,14 @@
   }
  },
  "food_aquatic_premium": {
-  "date": "2026-12-20",
+  "date": "2026-12-22",
   "query": "レプトミン テトラ 亀 餌",
   "resultCount": 10,
   "outcome": "KEPT_SEARCH_LEGACY_STRONG",
   "reason": "score=5.7",
   "best": {
-   "itemName": "カメの餌 テトラ レプトミン 中粒 70g 76821 スペクトラムブランズ [水棲カメ用 亀のエサ 爬虫類フード 臭い対策 免疫力 善玉菌 Tetra]",
-   "price": 353,
+   "itemName": "カメの餌 テトラ レプトミンスーパー 中粒 80g 76826 スペクトラムブランズ [プレミアムフード エビ入り 水棲カメ用 亀のエサ 爬虫類フード 善玉菌 ",
+   "price": 668,
    "shop": "セブンプロ"
   }
  },
@@ -1204,15 +1204,15 @@
   }
  },
  "supplement_probiotics": {
-  "date": "2026-12-16",
+  "date": "2026-12-22",
   "query": "ジェックス カメ元気 プロバイオフード 180g",
-  "resultCount": 3,
+  "resultCount": 4,
   "outcome": "KEPT_SEARCH_LEGACY_STRONG",
   "reason": "score=3.6",
   "best": {
    "itemName": "ジェックス カメ元気 プロバイオフード 180g",
-   "price": 2719,
-   "shop": "LINEAR shop"
+   "price": 3700,
+   "shop": "グラムスキー薬局 2号店"
   }
  },
  "tank_120_aqua": {
@@ -1256,21 +1256,21 @@
   }
  },
  "thermometer_analog": {
-  "date": "2026-12-19",
+  "date": "2026-12-22",
   "query": "エキゾテラ アナログ温度計 爬虫類",
   "resultCount": 10,
   "outcome": "KEPT_SEARCH_LEGACY_EXACT",
   "reason": "score=7.7",
   "best": {
-   "itemName": "エキゾテラ GEX EXOTERRA アナログ温度計 PT2465 簡単設置 爬虫類・両生類の温度管理",
-   "price": 978,
-   "shop": "Homey Shop 楽天市場店"
+   "itemName": "アナログ温度計 PT2465 ExoTerra（エキゾテラ） 爬虫類 両生類 温度管理 アナログ 両面テープ 温度計 トカゲ カエル ヘビ カメ",
+   "price": 710,
+   "shop": "ペットと園芸のホムセントックリ"
   }
  },
  "thermometer_aqua": {
-  "date": "2026-12-21",
+  "date": "2026-12-22",
   "query": "INKBIRD 水温計 Bluetooth",
-  "resultCount": 8,
+  "resultCount": 9,
   "outcome": "KEPT_SEARCH_LEGACY_AMBIGUOUS",
   "reason": "score=3.5",
   "best": {
@@ -1392,15 +1392,15 @@
   }
  },
  "uvb_led_bar": {
-  "date": "2026-11-25",
+  "date": "2026-12-22",
   "query": "UVB LED ライト バー 爬虫類",
-  "resultCount": 5,
+  "resultCount": 6,
   "outcome": "KEPT_SEARCH_LEGACY_AMBIGUOUS",
   "reason": "score=5.6",
   "best": {
-   "itemName": "爬虫類 紫外線ライト LED UVA UVB フック式 2025US高い人気 モデル メッシュカバー付き爬虫類飼育ケージに使用 ライト選択 光量調整 タイマー ",
-   "price": 6380,
-   "shop": "カシキド楽天市場店"
+   "itemName": "ANJOJOA 爬虫類 紫外線ライト LED UVA UVB フック式 2025US高い人気 モデル メッシュカバー付き爬虫類飼育ケージに使用 ライト選択 光量",
+   "price": 4858,
+   "shop": "松陰屋 楽天市場店"
   }
  },
  "uvb_mvb_100": {
