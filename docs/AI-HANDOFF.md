@@ -508,6 +508,11 @@
 - 公開状況: PR #241 merge（`ee222b930a4b9bcc118249c9276999a5fa7689ef`）、Pages 成功。本番119診断×3幅と関連11ページ×2幅の確認済み。根拠: https://github.com/gagalife04291225-lab/kame-life-guide-/pull/241#issuecomment-6841250681
 
 
+## 2026-12-22 Amazon日次照合の寸法判定
+
+- 12/22 の日次照合 Run 50967514404 は 193件中189件を取得。B004HH8HDY の入数警告を調べ、`120×45×45cm` の中間軸を45個と誤認する処理を修正。選択肢の幅・奥行き・高さ、寸法と入数の併記を回帰検査に追加。
+- 商品リンク・画像・在庫判定・価格・紹介タグ・ページは変更しない。API取得や在庫の確認は本パッチの受入条件に含めず、通常の次回実行で確認する。従来の `NEXT` は変更しない。
+
 ### Amazon JP confirmed missing direct links (2026-12-22)
 
 - Browser observation: B0858Y7XJX, B09KLRGC1Y, B0CDLG5XF3, B0CZ42FLXM returned a product page not found. This is not proof of discontinuation.
@@ -528,10 +533,11 @@
 
 | 項目 | 値 |
 |------|-----|
+| 今回の照合修正の基準 | main: `babfa17e624f70cfbd40c9a09f0187d68ae155ee` / 2026-12-22 JST |
 | 基準 | 文章レビュー修正の開始時 main: **c3b3789138c483a42522f77d62f7cc2a6eb122da**。PR #293 の読み取り基準: **38974807fdebd98810c644ba880687f0181dc788**。 |
 | サイトファイルの状態 | PR #235 のハッシュ対策は公開済み。法規 PR #240 と全119件用品 PR #241 は merge・Pages・本番確認済み。安全 #244/#242 と商品 #245 もmerge・本番確認済み。診断 #243 は本番確認済み。商品 #239 はmerge・Pages成功・公開本文HTTP200を確認済み。運営 #246 はmerge・公開確認済み。監査修正 #253 は本番確認済み。診断スマホ案内 #254 は本番確認済み。容器表記の横断修正 #255 は main・Pages 反映済み。追補PR #256はマージ・Pages成功済み。対象3ページの修正本文はOwner確認済み。飼育準備チェックの修正は候補で、公開確認前。 |
 | 確認方法 | 利用可能なら `origin/main`、なければ GitHub の `refs/heads/main` を読み取り専用で直接実測する |
-| 最終更新日 | 2026-12-09 JST |
+| 最終更新日 | 2026-12-22 JST |
 | 掲載種数 | **119種**（通常一覧 115 ＋ 参考掲載 4） |
 | 作業ブランチ | `dot/editorial-qa-293`（PR #293 に取り込むための確認用差分） |
 | 直近の ASIN 定期点検 | 2026-10-30 開始時 `origin/main` = **bc565b21017c2f73e13e8b7c9ff694f9c17ab5c4**／ブランチ `claude/asin-recheck-20261030` |
