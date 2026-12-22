@@ -3006,4 +3006,4 @@ cloudの既存Pythonで同一PR HEADの全111テストPASS。PCのtzdata不足�
 
 - 作業開始時 main: `babfa17e624f70cfbd40c9a09f0187d68ae155ee`。既存 NEXT は維持。
 - `water-filter-best10.html` の16番を外掛け式から外部式の参考情報へ訂正。メーカー取扱説明書の屋内・観賞魚水槽専用の条件を明記し、カメ向け推奨と未照合の購入ボタンを削除。既存のフィルター選び方ガイドへ案内する。
-- 根拠: https://spectrumbrands.jp/_assets/products/manual/pdf/VX-60_75_90_Part1.pdf#page=2 。他の商品、紹介タグ設定、計測、順位番号は変更しない。商品在庫・同一ASINの販売内容は未確認。マージ・本番確認はPRに記録。
+- 根拠: https://spectrumbrands.jp/_assets/products/manual/pdf/VX-60_75_90_Part1.pdf#page=2 。他の商品、紹介タグ設定、計測、順位番号は変更しない。2026-12-22に Amazon B004EI8ZNS の選択品が外部式 VX-60（旧型）で在庫切れ表示と確認。メーカーの終売確認とは区別。マージ・本番確認はPRに記録。
