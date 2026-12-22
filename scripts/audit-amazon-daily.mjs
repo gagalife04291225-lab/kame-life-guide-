@@ -16,13 +16,22 @@ const squeeze=v=>norm(v).replace(/[^a-z0-9\p{L}]/gu,'');
 const models=v=>[...new Set([...norm(v).matchAll(/(?<![a-z0-9])([a-z]{1,7}[- ]\d{2,6}[a-z]?)(?![a-z0-9])/g)].map(x=>squeeze(x[1])))];
 function amounts(v) {
   const s=norm(v).replace(/グラム/g,'g').replace(/リットル/g,'l').replace(/ミリl/g,'ml').replace(/ミリリットル/g,'ml');
-  const out={mass:new Set(),volume:new Set(),power:new Set(),size:new Set(),pack:new Set()};
-  for(const m of s.matchAll(/(?<![\d.])(\d+(?:\.\d+)?)\s*(kg|g|ml|l|w|cm)(?![a-z])/g)){
+  // Consume complete dimension tuples before reading scalar sizes or pack counts.
+  // An axis without its own unit uses the tuple's final unit.
+  const out={mass:new Set(),volume:new Set(),power:new Set(),size:new Set(),dimensions:new Set(),pack:new Set()};
+  const scalar=s.replace(/(?<![\da-z.])(?:\d+(?:\.\d+)?\s*(?:cm|mm)?\s*[×x]\s*){1,2}\d+(?:\.\d+)?\s*(cm|mm)(?![a-z])/g,(tuple,defaultUnit)=>{
+    const axes=[...tuple.matchAll(/(\d+(?:\.\d+)?)\s*(cm|mm)?/g)]
+      .map(([,n,u])=>Number(n)/((u??defaultUnit)==='mm'?10:1));
+    out.size.add(axes[0]);
+    out.dimensions.add(axes.join('×'));
+    return ' ';
+  });
+  for(const m of scalar.matchAll(/(?<![\d.])(\d+(?:\.\d+)?)\s*(kg|g|ml|l|w|cm|mm)(?![a-z])/g)){
     const [n,u]=[Number(m[1]),m[2]];
-    const k=({kg:'mass',g:'mass',ml:'volume',l:'volume',w:'power',cm:'size'})[u];
-    out[k].add(n*(['kg','l'].includes(u)?1000:1));
+    const k=({kg:'mass',g:'mass',ml:'volume',l:'volume',w:'power',cm:'size',mm:'size'})[u];
+    out[k].add(u==='mm'?n/10:n*(['kg','l'].includes(u)?1000:1));
   }
-  for(const m of s.matchAll(/(?:[×x]\s*(\d+)(?![\d.]|\s*(?:kg|g|ml|l|w|cm|mm))|(?<!\d)(\d+)\s*(?:個|袋|本|パック|枚)(?:セット|入り|入))/g))
+  for(const m of scalar.matchAll(/(?:[×x]\s*(\d+)(?![\d.]|\s*(?:kg|g|ml|l|w|cm|mm))|(?<!\d)(\d+)\s*(?:個|袋|本|パック|枚)(?:セット|入り|入))/g))
     out.pack.add(Number(m[1]??m[2]));
   return out;
 }
@@ -204,6 +213,16 @@ if(process.argv.includes('--test')){
   assert(compare('テトラ フード 80g','テトラ フード 80g','80g','','60 g').includes('mass_metadata_review'));
   assert(compare('テトラ フード 80g','テトラ フード 80g','60g','').includes('mass_size_review'));
   assert(compare('餌 12g×3個','餌 12g','12g×1個','').includes('pack_size_review'));
+  assert.deepEqual([...amounts('120×45×45cm').pack],[]);
+  assert.deepEqual([...amounts('120×45×45cm 2個入り').pack],[2]);
+  assert.deepEqual([...amounts('200g×6').pack],[6]);
+  assert.deepEqual([...amounts('餌 200g × 6袋入り').pack],[6]);
+  assert.deepEqual([...amounts('120×45×45cm').dimensions],['120×45×45']);
+  assert.deepEqual([...amounts('120cm × 450 mm × 45cm').dimensions],['120×45×45']);
+  assert(!compare('水槽 120×45×45cm','水槽 120cm×45cm×45cm','120×45×45cm','').some(f=>/^(size|dimensions|pack)/.test(f)));
+  assert(compare('水槽 120×45×45cm','水槽 120×45×45cm','90×45×45cm','').includes('size_size_review'));
+  assert(compare('水槽 120×45×45cm','水槽 120×45×45cm','120×45×60cm','').includes('dimensions_size_review'));
+  assert(compare('水槽 120cm','水槽 90×120×45cm','','').includes('size_review'));
   assert.equal(errorLabel({type:'AccessDeniedException',reason:'AssociateNotEligible'}),'associatenoteligible');
   assert.equal(errorLabel({type:'AccessDeniedException',reason:'AuthorizationFailed'}),'authorizationfailed');
   assert.equal(errorLabel({type:'AccessDeniedException',reason:'unexpected private text'}),'accessdeniedexception');
