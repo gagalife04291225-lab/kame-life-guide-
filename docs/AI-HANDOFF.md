@@ -331,11 +331,6 @@
 
 # AI-HANDOFF — AI作業の現在状態（単一正本）
 
-### レプトミン大粒200gの現行品と旧版を分離（2026-12-22・公開前）
-
-- `food-best10.html` 掲載7・13番。現行品はメーカー品番76822、JAN 4004218320451。旧Amazonページが後継として案内した B0F31WW4Q2 を開き、大粒200g・1点と購入ボタンを確認。既存7番がすでに同じ現行ASINのため、同一商品の購入先は7番に一本化。13番は旧版の説明と7番へのページ内リンク。7番にメーカーの甲長10cmの目安を追記。旧版写真スロットは削除し、他の写真は変更しない。
-- 根拠: https://spectrumbrands.jp/products-aqua/food/76822/ 。作業開始時 main `babfa17e624f70cfbd40c9a09f0187d68ae155ee`。既存NEXT、ランキング順、他商品、タグ、計測は変更なし。CI・公開状況はPRで観測する。
-
 > **このファイルが「今どこまで終わっていて、次に何をするか」の唯一の正本。**
 > PM → 実装エージェント → 完了報告 → PM の往復で、
 > （実装は Claude Code / OpenAI Codex / GPT-6 Astra いずれでも同じ正本を読む）
@@ -517,12 +512,6 @@
 
 - 12/22 の日次照合 Run 50967514404 は 193件中189件を取得。B004HH8HDY の入数警告を調べ、`120×45×45cm` の中間軸を45個と誤認する処理を修正。選択肢の幅・奥行き・高さ、寸法と入数の併記を回帰検査に追加。
 - 商品リンク・画像・在庫判定・価格・紹介タグ・ページは変更しない。API取得や在庫の確認は本パッチの受入条件に含めず、通常の次回実行で確認する。従来の `NEXT` は変更しない。
-
-### Amazon JP confirmed missing direct links (2026-12-22)
-
-- Browser observation: B0858Y7XJX, B09KLRGC1Y, B0CDLG5XF3, B0CZ42FLXM returned a product page not found. This is not proof of discontinuation.
-- Only those four direct Amazon CTAs are withheld; product selection, price, tracking ID configuration, approved photos and existing store searches are retained. The four ASINs stay in the daily audit.
-- Current alternatives remain unverified or unavailable. New purchase targets require exact match and current orderability. CI and deployment verification are tracked in the PR.
 
 ## CURRENT_BASE
 
@@ -3024,8 +3013,19 @@ cloudの既存Pythonで同一PR HEADの全111テストPASS。PCのtzdata不足�
 - 基準 main: `babfa17e624f70cfbd40c9a09f0187d68ae155ee`。既存の楽天同期で `substrate_grassland_mix`（デザートベース 細目 3L、`enisey:10112871`）の記録が ¥1,009 から ¥1,047 へ更新。販売店の現在価格や在庫を新たに確認したという意味ではない。
 - 既存の同期スクリプトで乾燥系リクガメの小計を ¥61,438 から ¥61,476 に統一。未確認2点は維持。生成差分は12 HTML・台帳で29行の金額置換のみ。6モデルの整合検査に合格。`NEXT`、商品正本、購入導線、写真には変更なし。
 
+### レプトミン大粒200gの現行品と旧版を分離（2026-12-22・公開前）
+
+- `food-best10.html` 掲載7・13番。現行品はメーカー品番76822、JAN 4004218320451。旧Amazonページが後継として案内した B0F31WW4Q2 を開き、大粒200g・1点と購入ボタンを確認。既存7番がすでに同じ現行ASINのため、同一商品の購入先は7番に一本化。13番は旧版の説明と7番へのページ内リンク。7番にメーカーの甲長10cmの目安を追記。旧版写真スロットは削除し、他の写真は変更しない。
+- 根拠: https://spectrumbrands.jp/products-aqua/food/76822/ 。作業開始時 main `babfa17e624f70cfbd40c9a09f0187d68ae155ee`。既存NEXT、ランキング順、他商品、タグ、計測は変更なし。CI・公開状況はPRで観測する。
+
 ### VX-60 比較カードの訂正（2026-12-22・公開前）
 
 - 作業開始時 main: `babfa17e624f70cfbd40c9a09f0187d68ae155ee`。既存 NEXT は維持。
 - `water-filter-best10.html` の16番を外掛け式から外部式の参考情報へ訂正。メーカー取扱説明書の屋内・観賞魚水槽専用の条件を明記し、カメ向け推奨と未照合の購入ボタンを削除。既存のフィルター選び方ガイドへ案内する。
 - 根拠: https://spectrumbrands.jp/_assets/products/manual/pdf/VX-60_75_90_Part1.pdf#page=2 。他の商品、紹介タグ設定、計測、順位番号は変更しない。2026-12-22に Amazon B004EI8ZNS の選択品が外部式 VX-60（旧型）で在庫切れ表示と確認。メーカーの終売確認とは区別。マージ・本番確認はPRに記録。
+
+### Amazon JP confirmed missing direct links (2026-12-22)
+
+- Browser observation: B0858Y7XJX, B09KLRGC1Y, B0CDLG5XF3, B0CZ42FLXM returned a product page not found. This is not proof of discontinuation.
+- Only those four direct Amazon CTAs are withheld; product selection, price, tracking ID configuration, approved photos and existing store searches are retained. The four ASINs stay in the daily audit.
+- Current alternatives remain unverified or unavailable. New purchase targets require exact match and current orderability. CI and deployment verification are tracked in the PR.
