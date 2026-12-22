@@ -68,8 +68,7 @@ const PRODUCTS = {
     category: 'enclosure',
     tier: 'premium',
     priceRange: '¥25,000–50,000',
-    affiliateUrl: '#',
-    amazonLinkStatus: 'page_not_found',
+    affiliateUrl: 'https://www.amazon.co.jp/dp/B0CDLG5XF3?tag=kamelife090e-22',
     asin: 'B0CDLG5XF3',
     rakutenSearchTerm: '爬虫類ケージ 120cm 大型 飼育ボックス',
     image: '/assets/products/placeholder.webp',
@@ -716,8 +715,7 @@ const PRODUCTS = {
     category: 'lighting_basking',
     tier: 'premium',
     priceRange: '¥12,000–20,000',
-    affiliateUrl: '#',
-    amazonLinkStatus: 'page_not_found',
+    affiliateUrl: 'https://www.amazon.co.jp/dp/B0858Y7XJX?tag=kamelife090e-22',
     asin: 'B0858Y7XJX',
     image: '/assets/products/placeholder.webp',
     why: '太陽光に近い演色性が特長。大型リクガメの高温バスキングとUVB照射を1台でまかなえる',
@@ -2559,8 +2557,7 @@ const PRODUCTS = {
     category: 'thermometer',
     tier: 'budget',
     priceRange: '¥800–2,000',
-    affiliateUrl: '#',
-    amazonLinkStatus: 'page_not_found',
+    affiliateUrl: 'https://www.amazon.co.jp/dp/B09KLRGC1Y?tag=kamelife090e-22',
     asin: 'B09KLRGC1Y',
     image: '/assets/products/placeholder.webp',
     why: '水棲ガメの水温管理に。アナログ式より数値を読み取りやすく細かい変化に気づきやすい',
@@ -2637,8 +2634,7 @@ const PRODUCTS = {
     category: 'thermometer',
     tier: 'premium',
     priceRange: '¥4,000–10,000',
-    affiliateUrl: '#',
-    amazonLinkStatus: 'page_not_found',
+    affiliateUrl: 'https://www.amazon.co.jp/dp/B0CZ42FLXM?tag=kamelife090e-22',
     asin: 'B0CZ42FLXM',
     image: '/assets/products/placeholder.webp',
     why: 'スマホで24時間リモート監視・アラート機能付き。外出時も離れた場所から状態を確認できる',
@@ -3683,4 +3679,10 @@ function getRakutenSearchUrl(product) {
   }
   return 'https://search.rakuten.co.jp/search/mall/' +
     encodeURIComponent(product.rakutenSearchTerm) + '/';
+}
+
+// Amazon JP returned page-not-found for these four known offers on 2026-12-22.
+// Keep the master ASIN and URL for the read-only catalog check; never render them as active CTAs.
+function isAmazonOfferPageMissing(product) {
+  return ['B0858Y7XJX', 'B09KLRGC1Y', 'B0CDLG5XF3', 'B0CZ42FLXM'].includes(product?.asin);
 }

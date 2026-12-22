@@ -48,8 +48,13 @@ for (const [key,tier] of [[kits[0],'premium'],[kits[1],'standard']]) {
   assert.doesNotMatch(pending,/50Hz用を楽天で見る/); assert.ok(exact60(pending));
 }
 const prev = load(execFileSync('git',['show','743842d643cb463b5acc58881a5ec444f048ea4f:js/starter-kit.js'],{cwd:root,encoding:'utf8'}));
+// Historical render comparison excludes the four later page-not-found holds.
+// test-dead-amazon-direct-links.mjs exercises the live policy and unaffected links.
+const actualPageMissing = c.isAmazonOfferPageMissing;
+c.isAmazonOfferPageMissing = () => false;
 for (const key of ['semi_aquatic_small','japanese_pond','tortoise_dry_small','tortoise_forest','box_turtle']) {
   assert.equal(reviewedAquaticNote(c.renderStarterKitHtmlV2(key,{})),applyReviewedChecklistCopy(prev.renderStarterKitHtmlV2(key,{})),key);
 }
+c.isAmazonOfferPageMissing = actualPageMissing;
 assert.doesNotMatch(script,/data-sk-direct|dataset\.skDirect/);
 console.log('PASS: 2 kits select exact 50Hz + 60Hz, affiliate links unchanged; mismatched or pending Rakuten stays neutral; 5 unrelated kit renders identical.');

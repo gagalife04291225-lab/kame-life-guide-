@@ -16,8 +16,8 @@ const collected = new Set(collectCatalog().products.map(p=>p.asin));
 for(const [id,asin,key,search] of fixtures) {
   const p=ctx.products[id];
   assert.equal(p.asin,asin);
-  assert.equal(p.affiliateUrl,'#');
-  assert.equal(p.amazonLinkStatus,'page_not_found');
+  assert.equal(p.affiliateUrl,'https://www.amazon.co.jp/dp/'+asin+'?tag=kamelife090e-22');
+  assert.equal(ctx.isAmazonOfferPageMissing(p),true);
   assert.ok(collected.has(asin));
   const html=ctx.renderSkCard({cat:p.category,tier:'standard',product:p},'test',key);
   assert.match(html,/Amazon.{1,40}<\/span>/);
