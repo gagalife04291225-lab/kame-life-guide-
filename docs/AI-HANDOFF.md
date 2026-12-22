@@ -3002,6 +3002,11 @@ cloudの既存Pythonで同一PR HEADの全111テストPASS。PCのtzdata不足�
 - PR #243 is merged and production verified in issuecomment-6843065965 (Pages run43360177434); its older pending-publication entry is historical.
 - MERGED: #239 merge 78112e33899199bdcc035c27002cc190edf4e766. Pages run43362517824 success; public article HTTP200 with all new product names and official links. Final browser evidence is recorded on the PR. Operations #246 integrates this main without modifying its article.
 
+### 2026-12-22 費用小計の楽天同期追従（PR #308）
+
+- 基準 main: `babfa17e624f70cfbd40c9a09f0187d68ae155ee`。既存の楽天同期で `substrate_grassland_mix`（デザートベース 細目 3L、`enisey:10112871`）の記録が ¥1,009 から ¥1,047 へ更新。販売店の現在価格や在庫を新たに確認したという意味ではない。
+- 既存の同期スクリプトで乾燥系リクガメの小計を ¥61,438 から ¥61,476 に統一。未確認2点は維持。生成差分は12 HTML・台帳で29行の金額置換のみ。6モデルの整合検査に合格。`NEXT`、商品正本、購入導線、写真には変更なし。
+
 ### VX-60 比較カードの訂正（2026-12-22・公開前）
 
 - 作業開始時 main: `babfa17e624f70cfbd40c9a09f0187d68ae155ee`。既存 NEXT は維持。
