@@ -3680,3 +3680,9 @@ function getRakutenSearchUrl(product) {
   return 'https://search.rakuten.co.jp/search/mall/' +
     encodeURIComponent(product.rakutenSearchTerm) + '/';
 }
+
+// Amazon JP returned page-not-found for these four known offers on 2026-12-22.
+// Keep the master ASIN and URL for the read-only catalog check; never render them as active CTAs.
+function isAmazonOfferPageMissing(product) {
+  return ['B0858Y7XJX', 'B09KLRGC1Y', 'B0CDLG5XF3', 'B0CZ42FLXM'].includes(product?.asin);
+}

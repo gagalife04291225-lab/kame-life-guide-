@@ -488,7 +488,8 @@ function renderSkCard(item, speciesName, equipmentKey) {
   var tierCls   = item.tier === 'budget'  ? 'sk-badge-budget'
                 : item.tier === 'premium' ? 'sk-badge-premium'
                 : 'sk-badge-standard';
-  var hasUrl = p.affiliateUrl && p.affiliateUrl !== '#';
+  var amazonPageMissing = typeof isAmazonOfferPageMissing === 'function' && isAmazonOfferPageMissing(p);
+  var hasUrl = !amazonPageMissing && p.affiliateUrl && p.affiliateUrl !== '#';
   // Phase 36: 役割が分かるAmazon文言に統一（tier別の販促文言から、機能明示の文言へ）
   var eheim2217 = p.id === 'filter_canister_premium' && item.cat === 'filter' &&
     ((equipmentKey === 'semi_aquatic_medium' && item.tier === 'premium') ||
@@ -504,7 +505,7 @@ function renderSkCard(item, speciesName, equipmentKey) {
       ' data-display-cat="' + _skProductDisplayCat(p, p.category) + '"' +
       ' data-provider="amazon"' +
       ' data-click-url="' + p.affiliateUrl + '">' + amazonCtaText + '</a>'
-    : '<span class="sk-card-btn sk-card-btn--soon">' + (p.amazonLinkStatus === 'identity_review' ? 'Amazonの掲載先を確認中' : catLabel + 'は選定中') + '</span>';
+    : '<span class="sk-card-btn sk-card-btn--soon">' + ((amazonPageMissing || p.amazonLinkStatus === 'identity_review') ? 'Amazonの掲載先を確認中' : catLabel + 'は選定中') + '</span>';
 
   // ── Rakuten CTA: TASK 2 Dual CTA UX (CASE A/B/C/D) ──────────
   // CASE A: amazon + rakuten available → 2ボタン（Amazon primary, Rakuten secondary）
