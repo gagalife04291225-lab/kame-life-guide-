@@ -508,6 +508,12 @@
 - 公開状況: PR #241 merge（`ee222b930a4b9bcc118249c9276999a5fa7689ef`）、Pages 成功。本番119診断×3幅と関連11ページ×2幅の確認済み。根拠: https://github.com/gagalife04291225-lab/kame-life-guide-/pull/241#issuecomment-6841250681
 
 
+### Amazon JP confirmed missing direct links (2026-12-22)
+
+- Browser observation: B0858Y7XJX, B09KLRGC1Y, B0CDLG5XF3, B0CZ42FLXM returned a product page not found. This is not proof of discontinuation.
+- Only those four direct Amazon CTAs are withheld; product selection, price, tracking ID configuration, approved photos and existing store searches are retained. The four ASINs stay in the daily audit.
+- Current alternatives remain unverified or unavailable. New purchase targets require exact match and current orderability. CI and deployment verification are tracked in the PR.
+
 ## CURRENT_BASE
 
 `CURRENT_BASE` は、**この作業を開始した時点で実測した `main` の基準 commit** を示す。
