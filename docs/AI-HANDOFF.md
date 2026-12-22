@@ -3002,3 +3002,8 @@ cloudの既存Pythonで同一PR HEADの全111テストPASS。PCのtzdata不足�
 - PR #243 is merged and production verified in issuecomment-6843065965 (Pages run43360177434); its older pending-publication entry is historical.
 - MERGED: #239 merge 78112e33899199bdcc035c27002cc190edf4e766. Pages run43362517824 success; public article HTTP200 with all new product names and official links. Final browser evidence is recorded on the PR. Operations #246 integrates this main without modifying its article.
 
+### VX-60 比較カードの訂正（2026-12-22・公開前）
+
+- 作業開始時 main: `babfa17e624f70cfbd40c9a09f0187d68ae155ee`。既存 NEXT は維持。
+- `water-filter-best10.html` の16番を外掛け式から外部式の参考情報へ訂正。メーカー取扱説明書の屋内・観賞魚水槽専用の条件を明記し、カメ向け推奨と未照合の購入ボタンを削除。既存のフィルター選び方ガイドへ案内する。
+- 根拠: https://spectrumbrands.jp/_assets/products/manual/pdf/VX-60_75_90_Part1.pdf#page=2 。他の商品、紹介タグ設定、計測、順位番号は変更しない。商品在庫・同一ASINの販売内容は未確認。マージ・本番確認はPRに記録。
