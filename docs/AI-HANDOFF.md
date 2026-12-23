@@ -2488,6 +2488,7 @@ K4 payoff 3.5秒以内 / K6 原音（BGM・ナレーションなし）/ K7 説�
 - BASE: a772dceaa8906a3c327d16477f61401f7acb10c0。Amazon.co.jp B000NGQZU0 は商品名に10i、詳細の製品型番25844、現在在庫切れ・再入荷予定なし。米メーカー公式 https://www.tetra-fish.com/reptile/products/equipment/reptofilter は25844（90 GPH）と、https://www.tetra-fish.com/products/filtration/whisper-internal-power-filter-i.aspx のWhisper 10i（80 GPH）を区別。国内定格、同一規格で注文可能な販売先未確認。メーカー終売と断定しない。
 - 本番390pxのニオイガメ標準価格帯でAmazon写真と購入リンク表示を確認。修正案は該当ASINのAmazonボタン、写真リンクの保留と表記/注意の訂正のみ。楽天検索、ASIN、価格目安、選定は維持し、別商品に交換しない。承認前の公開や写真サーバー変更を行わない。
 - Amazon日次 run 51236645884 は0/191（403 AssociateNotEligible）、別の写真ジョブ 158103055998 は5/5受理。時刻・要求項目が異なるため、写真の成功を在庫照合成功と扱わない。
+- /guide-semi.html (musk): setup renderer now displays the same catalog caution adjacent to the held 25844 offer. Real setup regression covers warning placement, retained Rakuten search, and unrelated available links. Reinstatement requires exact selected 25844, verified local voltage/frequency, current orderability and affiliate path.
 
 
 ### ズーメッド ナチュラルトータスフード（1か所）— 外部要因

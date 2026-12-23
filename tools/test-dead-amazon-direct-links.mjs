@@ -43,6 +43,20 @@ for(const [id,asin,,search] of fixtures) {
   assert.doesNotMatch(box.innerHTML,new RegExp('amazon\\.co\\.jp/dp/'+asin));
   assert.equal(/search\.rakuten\.co\.jp/.test(box.innerHTML),search);
 }
+// Exercise the actual published guide setup, not just a synthetic product extra.
+const muskBox={hidden:true,innerHTML:'',getAttribute:()=> 'musk',addEventListener(){}};
+const muskCtx=vm.createContext({document:{readyState:'complete',querySelectorAll:()=>[muskBox]},window:{},URLSearchParams});
+vm.runInContext(['data/products.js','data/setup-specs.js','js/setup-products.js'].map(read).join('\n'),muskCtx);
+assert.equal(muskBox.hidden,false);
+const reptoOffer=muskBox.innerHTML.split('data-photo-product="filter_turtle_clean"')[1].split('</div></div>')[0];
+assert.ok(reptoOffer.includes(ctx.products.filter_turtle_clean.why),'Japanese compatibility and seller warning must be beside the real guide offer');
+assert.match(reptoOffer,/25844/);
+assert.match(reptoOffer,/search\.rakuten\.co\.jp/);
+assert.doesNotMatch(reptoOffer,/amazon\.co\.jp\/dp\/B000NGQZU0/);
+assert.ok(muskBox.innerHTML.includes('data-retailer="amazon"'),'unrelated buyable product link remains');
+assert.equal(muskBox.innerHTML.split(ctx.products.filter_turtle_clean.why).length,2,'only the affected offer gets the warning');
+console.log('PASS: real musk guide shows the same compatibility warning beside the held offer and keeps other links');
+
 const photoFallback=read('js/amazon-photo-fallback.js').match(/const approved = new Set\(\[([^\]]*)\]\)/)?.[1];
 assert.ok(photoFallback);
 for(const [,asin] of fixtures) assert.ok(!photoFallback.includes(asin));
