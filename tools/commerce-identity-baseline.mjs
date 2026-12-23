@@ -4,6 +4,17 @@ import {readFileSync} from 'node:fs';
 import {execFileSync} from 'node:child_process';
 // Explicitly verified model corrections; unrelated fields remain frozen.
 export function applyReviewedAmazonHolds(before,after){
+ const repto=before.filter_turtle_clean, currentRepto=after.filter_turtle_clean;
+ if (repto && currentRepto) {
+  assert.equal(repto.asin,'B000NGQZU0');
+  assert.equal(currentRepto.asin,repto.asin);
+  assert.equal(currentRepto.affiliateUrl,repto.affiliateUrl);
+  assert.ok(['テトラ レプトフィルター 10i','テトラ レプトフィルター 25844（参考候補）'].includes(repto.name));
+  assert.equal(currentRepto.name,'テトラ レプトフィルター 25844（参考候補）');
+  assert.equal(currentRepto.why,'米国メーカーの爬虫類用フィルター。日本向けの定格・購入先は確認できていません。');
+  repto.name=currentRepto.name;
+  repto.why=currentRepto.why;
+ }
  const bowl = before.waterdish_zoomed_ramp_bowl;
  if (bowl && bowl.asin === 'B00167XQLG') {
   const current = after.waterdish_zoomed_ramp_bowl;

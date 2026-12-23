@@ -63,7 +63,7 @@
     var html = '';
     // GA4計測用のdata属性（正典 affiliate_click スキーマに対応。Phase 28-C 準拠）
     var da = ' data-product-id="' + esc(p.id) + '" data-cat="' + esc(p.category) + '" data-tier="' + esc(p.tier || '') + '" data-pos="' + esc(pos || 'primary') + '"';
-    var amazonPageMissing = typeof isAmazonOfferPageMissing === 'function' && isAmazonOfferPageMissing(p);
+    var amazonPageMissing = typeof isAmazonOfferOnHold === 'function' && isAmazonOfferOnHold(p);
     if (!amazonPageMissing && p.affiliateUrl && p.affiliateUrl !== '#') {
       html += '<a href="' + esc(p.affiliateUrl) + '" target="_blank" rel="nofollow sponsored noopener" data-retailer="amazon"' + da + ' style="display:inline-block;font-size:0.875rem;padding:4px 12px;border-radius:99px;background:#2f4a3c;color:#f4efe2;text-decoration:none;margin-right:8px;">Amazonで見る</a>';
     }
@@ -78,6 +78,11 @@
     return html;
   }
 
+  function renderOfferWarning(p) {
+    if (!p || p.id !== 'filter_turtle_clean' || typeof isAmazonOfferOnHold !== 'function' || !isAmazonOfferOnHold(p) || !p.why) return '';
+    return '<div class="setup-offer-warning" style="font-size:0.875rem;line-height:1.7;margin:4px 0 6px;color:#7a5b2e;">' + esc(p.why) + '</div>';
+  }
+
   function row(catLabel, need, note, primary, alt, avoid) {
     var h = '<div style="padding:12px 0;border-top:1px solid rgba(138,133,112,.25);">';
     h += '<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:4px;">';
@@ -87,10 +92,12 @@
     if (primary) {
       h += '<div class="setup-product-offer"><div class="product-photo-slot" data-photo-product="' + esc(primary.id) + '"></div>';
       h += '<div style="font-size:0.875rem;margin-bottom:6px;">候補: ' + esc(primary.name) + (primary.priceRange ? '<span style="opacity:.6;font-size:0.875rem;">（' + esc(primary.priceRange) + '）</span>' : '') + '</div>';
+      h += renderOfferWarning(primary);
       h += '<div>' + buyButtons(primary, 'primary') + '</div></div>';
     }
     if (alt && (!primary || alt.id !== primary.id)) {
       h += '<div class="setup-product-offer"><div class="product-photo-slot" data-photo-product="' + esc(alt.id) + '"></div>';
+      h += renderOfferWarning(alt);
       h += '<div style="font-size:0.875rem;opacity:.8;margin-top:6px;">代替候補: ' + esc(alt.name) + '　' + buyButtons(alt, 'alt') + '</div></div>';
     }
     if (avoid) h += '<div style="font-size:0.875rem;color:#a05252;margin-top:6px;">避けたい仕様: ' + esc(avoid) + '</div>';

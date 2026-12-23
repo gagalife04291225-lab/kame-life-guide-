@@ -488,7 +488,7 @@ function renderSkCard(item, speciesName, equipmentKey) {
   var tierCls   = item.tier === 'budget'  ? 'sk-badge-budget'
                 : item.tier === 'premium' ? 'sk-badge-premium'
                 : 'sk-badge-standard';
-  var amazonPageMissing = typeof isAmazonOfferPageMissing === 'function' && isAmazonOfferPageMissing(p);
+  var amazonPageMissing = typeof isAmazonOfferOnHold === 'function' && isAmazonOfferOnHold(p);
   var hasUrl = !amazonPageMissing && p.affiliateUrl && p.affiliateUrl !== '#';
   // Phase 36: 役割が分かるAmazon文言に統一（tier別の販促文言から、機能明示の文言へ）
   var eheim2217 = p.id === 'filter_canister_premium' && item.cat === 'filter' &&

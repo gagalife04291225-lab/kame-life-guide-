@@ -1456,14 +1456,14 @@ const PRODUCTS = {
 
   filter_turtle_clean: {
     id: 'filter_turtle_clean',
-    name: 'テトラ レプトフィルター 10i',
+    name: 'テトラ レプトフィルター 25844（参考候補）',
     category: 'filter',
     tier: 'standard',
     priceRange: '¥4,000–9,000',
     affiliateUrl: 'https://www.amazon.co.jp/dp/B000NGQZU0?tag=kamelife090e-22',
     asin: 'B000NGQZU0',
     image: '/assets/products/placeholder.webp',
-    why: 'カメ飼育専用設計。浅い水位でも稼働し物理・生物・化学の3段ろ過を実現',
+    why: '米国メーカーの爬虫類用フィルター。日本向けの定格・購入先は確認できていません。',
     rating: 4.4,
     badge: 'Best Overall',
     recommendedFor: ['semi_aquatic_small', 'japanese_pond'],
@@ -3685,4 +3685,10 @@ function getRakutenSearchUrl(product) {
 // Keep the master ASIN and URL for the read-only catalog check; never render them as active CTAs.
 function isAmazonOfferPageMissing(product) {
   return ['B0858Y7XJX', 'B09KLRGC1Y', 'B0CDLG5XF3', 'B0CZ42FLXM'].includes(product?.asin);
+}
+
+// On 2026-12-23 the selected offer showed no stock or restock plan (model 25844).
+// This is not a missing page or proven end of production. Preserve the ASIN for rechecks.
+function isAmazonOfferOnHold(product) {
+  return isAmazonOfferPageMissing(product) || product?.asin === 'B000NGQZU0';
 }

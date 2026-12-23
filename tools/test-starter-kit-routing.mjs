@@ -73,7 +73,9 @@ function assertNativeMuskKit(run, hits, kit) {
   const links = [...kit.innerHTML.matchAll(/class="sk-card-btn" href="([^"]+)"/g)].map(m => m[1]);
   assert.ok(links.length > 0, 'rendered kit has actual Amazon product links');
   assert.ok(links.every(url => /^https:\/\/www\.amazon\.co\.jp\/dp\/[A-Z0-9]{10}\/?\?tag=kamelife090e-22$/.test(url)));
-  assert.ok(links.some(url => url.includes('/dp/B000NGQZU0')), 'canonical standard aquatic filter');
+  assert.ok(kit.innerHTML.includes('data-sk-product="filter_turtle_clean"'), 'canonical standard aquatic filter remains');
+  assert.ok(kit.innerHTML.includes('テトラ レプトフィルター 25844（参考候補）'));
+  assert.ok(!links.some(url => url.includes('/dp/B000NGQZU0')), 'unavailable offer must not be clickable');
   return links;
 }
 
