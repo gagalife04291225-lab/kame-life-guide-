@@ -1,5 +1,6 @@
 const endpoint = 'https://klg-amazon-photo-staging-20261129.gagalife04291225.workers.dev/api/amazon-product-images';
-const approved = new Set(['B000NGQZU0','B00BF91SQK','B00BUFVR56','B00BR05SFO','B0F31XT1KJ']);
+// B000NGQZU0: catalog title mixes 10i/25844; no orderable JP offer. Keep photo/CTA held.
+const approved = new Set(['B00BF91SQK','B00BUFVR56','B00BR05SFO','B0F31XT1KJ']);
 const pending = new WeakSet();
 let cached;
 let nextFetch=0;

@@ -63,7 +63,7 @@
     var html = '';
     // GA4計測用のdata属性（正典 affiliate_click スキーマに対応。Phase 28-C 準拠）
     var da = ' data-product-id="' + esc(p.id) + '" data-cat="' + esc(p.category) + '" data-tier="' + esc(p.tier || '') + '" data-pos="' + esc(pos || 'primary') + '"';
-    var amazonPageMissing = typeof isAmazonOfferPageMissing === 'function' && isAmazonOfferPageMissing(p);
+    var amazonPageMissing = typeof isAmazonOfferOnHold === 'function' && isAmazonOfferOnHold(p);
     if (!amazonPageMissing && p.affiliateUrl && p.affiliateUrl !== '#') {
       html += '<a href="' + esc(p.affiliateUrl) + '" target="_blank" rel="nofollow sponsored noopener" data-retailer="amazon"' + da + ' style="display:inline-block;font-size:0.875rem;padding:4px 12px;border-radius:99px;background:#2f4a3c;color:#f4efe2;text-decoration:none;margin-right:8px;">Amazonで見る</a>';
     }
