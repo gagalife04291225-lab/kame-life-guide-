@@ -1,12 +1,12 @@
 {
  "basking_100w": {
-  "date": "2026-12-18",
+  "date": "2026-12-24",
   "query": "GEX EXOTERRA サングロータイトビーム バスキングスポットランプ 100W",
   "resultCount": 3,
   "outcome": "REFRESHED_EXACT",
   "reason": "maker:GEX,100W,model:PT2138",
   "best": {
-   "itemName": "【エントリー+購入でP5倍★12/19 20時〜12/23】GEX サングロー タイトビーム バスキングスポットランプ 100W PT2138 爬虫類 両生類用",
+   "itemName": "GEX サングロー タイトビーム バスキングスポットランプ 100W PT2138 爬虫類 両生類用品 爬虫類用品 ジェックス EXO TERRA",
    "price": 2280,
    "shop": "プロツールショップヤブモト"
   }
@@ -240,14 +240,14 @@
   }
  },
  "filter_canister_premium": {
-  "date": "2026-08-29",
+  "date": "2026-12-24",
   "query": "エーハイム クラシック 2217",
   "resultCount": 10,
   "outcome": "REFRESHED_EXACT",
   "reason": "maker:エーハイム,model:2217,series:クラシック",
   "best": {
    "itemName": "外部フィルター　50Hz　エーハイム　クラシックフィルター　2217−NEW　東日本用　おまけ付き　メーカー保証期間2年　関東当日便",
-   "price": 26997,
+   "price": 27086,
    "shop": "charm 楽天市場店"
   }
  },
@@ -456,15 +456,15 @@
   }
  },
  "food_gex_tortoise_balance_400": {
-  "date": "2026-12-17",
+  "date": "2026-12-24",
   "query": "GEX EXOTERRA リクガメの栄養バランスフード 400g",
-  "resultCount": 6,
+  "resultCount": 7,
   "outcome": "KEPT_SEARCH_LEGACY_STRONG",
   "reason": "score=4.2",
   "best": {
-   "itemName": "GEX EXOTERRA リクガメの栄養バランスフード 400g 毎日の健康食 高繊維質フード よく食べる 高嗜好性 送料無料",
-   "price": 2264,
-   "shop": "SooTune"
+   "itemName": "GEX EXOTERRA リクガメの栄養バランスフード 400g 毎日の健康食 高繊維質フード よく食べる 高嗜好性",
+   "price": 1516,
+   "shop": "kichibei"
   }
  },
  "food_gex_tortoise_blend_400": {
@@ -572,13 +572,13 @@
   "best": null
  },
  "food_mazuri_tortoise": {
-  "date": "2026-12-19",
+  "date": "2026-12-24",
   "query": "Mazuri トータス ダイエット 560g 5M21-S",
   "resultCount": 7,
   "outcome": "KEPT_SEARCH_LEGACY_EXACT",
   "reason": "score=4.6",
   "best": {
-   "itemName": "【大感謝祭限定クーポンで500円OFF!】マズリ トータスダイエット 560g 5M21-S Mazuri リクガメ フード アメリカ カメ用フード 爬虫類",
+   "itemName": "マズリ トータスダイエット 560g 5M21-S Mazuri リクガメ フード アメリカ カメ用フード 爬虫類",
    "price": 1959,
    "shop": "ライフスタイル&生活雑貨のMoFu"
   }
@@ -904,14 +904,14 @@
   }
  },
  "media_eheim_substrat_pro_1l": {
-  "date": "2026-12-12",
+  "date": "2026-12-24",
   "query": "エーハイム サブストラットプロ レギュラー 1L",
   "resultCount": 10,
   "outcome": "KEPT_SEARCH_LEGACY_STRONG",
   "reason": "score=7.6",
   "best": {
    "itemName": "エーハイム　サブストラット　プロ　レギュラー　パッケージなし　1L　関東当日便",
-   "price": 1880,
+   "price": 2210,
    "shop": "charm 楽天市場店"
   }
  },
@@ -1256,15 +1256,15 @@
   }
  },
  "thermometer_analog": {
-  "date": "2026-12-23",
+  "date": "2026-12-24",
   "query": "エキゾテラ アナログ温度計 爬虫類",
   "resultCount": 10,
   "outcome": "KEPT_SEARCH_LEGACY_EXACT",
   "reason": "score=7.7",
   "best": {
-   "itemName": "エキゾテラ GEX EXOTERRA アナログ温度計 PT2465 簡単設置 爬虫類・両生類の温度管理",
-   "price": 978,
-   "shop": "Homey Shop 楽天市場店"
+   "itemName": "アナログ温度計 PT2465 ExoTerra（エキゾテラ） 爬虫類 両生類 温度管理 アナログ 両面テープ 温度計 トカゲ カエル ヘビ カメ",
+   "price": 710,
+   "shop": "ペットと園芸のホムセントックリ"
   }
  },
  "thermometer_aqua": {
@@ -1424,13 +1424,13 @@
   "best": null
  },
  "uvb_t5_desert_12": {
-  "date": "2026-12-18",
+  "date": "2026-12-24",
   "query": "GEX EXOTERRA レプタイルUVB150 26W",
   "resultCount": 10,
   "outcome": "REFRESHED_EXACT",
   "reason": "maker:GEX,26W,model:UVB150,series:レプタイルuvb150",
   "best": {
-   "itemName": "【19日20時〜エントリーP5倍★12/23まで】GEX レプタイルUVB150 26W PT2189 爬虫類 両生類用品 爬虫類用品 ジェックス EXO TE",
+   "itemName": "GEX レプタイルUVB150 26W PT2189 爬虫類 両生類用品 爬虫類用品 ジェックス EXO TERRA",
    "price": 3520,
    "shop": "ハッピードライブヤブモト"
   }
