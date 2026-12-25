@@ -396,14 +396,14 @@
   }
  },
  "food_aquatic_premium": {
-  "date": "2026-12-23",
+  "date": "2026-12-25",
   "query": "レプトミン テトラ 亀 餌",
   "resultCount": 10,
   "outcome": "KEPT_SEARCH_LEGACY_STRONG",
   "reason": "score=5.7",
   "best": {
-   "itemName": "カメの餌 テトラ レプトミン 中粒 70g 76821 スペクトラムブランズ [水棲カメ用 亀のエサ 爬虫類フード 臭い対策 免疫力 善玉菌 Tetra]",
-   "price": 353,
+   "itemName": "カメの餌 テトラ レプトミンスーパー 中粒 80g 76826 スペクトラムブランズ [プレミアムフード エビ入り 水棲カメ用 亀のエサ 爬虫類フード 善玉菌 ",
+   "price": 668,
    "shop": "セブンプロ"
   }
  },
@@ -468,14 +468,14 @@
   }
  },
  "food_gex_tortoise_blend_400": {
-  "date": "2026-12-21",
+  "date": "2026-12-25",
   "query": "GEX EXOTERRA RepDeli リクガメブレンドフード 400g",
   "resultCount": 3,
   "outcome": "KEPT_SEARCH_LEGACY_STRONG",
   "reason": "score=4.6",
   "best": {
    "itemName": "GEX EXOTERRA RepDeli リクガメブレンドフード 400g リクガメ本来の食性である草本類が主原料 草食性爬虫類の主食 ポリフェノールたっぷり ",
-   "price": 2150,
+   "price": 2094,
    "shop": "LifeForest"
   }
  },
@@ -1256,21 +1256,21 @@
   }
  },
  "thermometer_analog": {
-  "date": "2026-12-24",
+  "date": "2026-12-25",
   "query": "エキゾテラ アナログ温度計 爬虫類",
   "resultCount": 10,
   "outcome": "KEPT_SEARCH_LEGACY_EXACT",
   "reason": "score=7.7",
   "best": {
-   "itemName": "アナログ温度計 PT2465 ExoTerra（エキゾテラ） 爬虫類 両生類 温度管理 アナログ 両面テープ 温度計 トカゲ カエル ヘビ カメ",
-   "price": 710,
-   "shop": "ペットと園芸のホムセントックリ"
+   "itemName": "エキゾテラ GEX EXOTERRA アナログ温度計 PT2465 簡単設置 爬虫類・両生類の温度管理",
+   "price": 978,
+   "shop": "Homey Shop 楽天市場店"
   }
  },
  "thermometer_aqua": {
-  "date": "2026-12-22",
+  "date": "2026-12-25",
   "query": "INKBIRD 水温計 Bluetooth",
-  "resultCount": 9,
+  "resultCount": 10,
   "outcome": "KEPT_SEARCH_LEGACY_AMBIGUOUS",
   "reason": "score=3.5",
   "best": {
@@ -1472,15 +1472,15 @@
   }
  },
  "water_test_tetra_nh3": {
-  "date": "2026-12-19",
+  "date": "2026-12-25",
   "query": "テトラ テスト試験紙 NH3 NH4 アンモニア 25回",
-  "resultCount": 3,
+  "resultCount": 5,
   "outcome": "KEPT_SEARCH_LEGACY_EXACT",
-  "reason": "score=4.2",
+  "reason": "score=4.5",
   "best": {
-   "itemName": "【送料無料】追跡可能メール便発送 テトラテスト 試験紙 NH3/NH4+ アンモニア 淡水用 25回【水質検査・試験紙・淡水用】 日時指定不可」",
-   "price": 1980,
-   "shop": "アクアリウム ドリームシアター"
+   "itemName": "テトラ　テスト試験紙　NH3/NH4＋　（アンモニア）　（淡水用）　25回　関東当日便",
+   "price": 1917,
+   "shop": "charm 楽天市場店"
   }
  },
  "waterdish_sanko_dish": {
