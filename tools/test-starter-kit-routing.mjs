@@ -75,6 +75,10 @@ function assertNativeMuskKit(run, hits, kit) {
   assert.ok(links.every(url => /^https:\/\/www\.amazon\.co\.jp\/dp\/[A-Z0-9]{10}\/?\?tag=kamelife090e-22$/.test(url)));
   assert.ok(kit.innerHTML.includes('data-sk-product="filter_turtle_clean"'), 'canonical standard aquatic filter remains');
   assert.ok(kit.innerHTML.includes('テトラ レプトフィルター 25844（参考候補）'));
+  assert.match(kit.innerHTML, /テトラ レプトミン 大粒200g/);
+  assert.match(kit.innerHTML, /甲長10cm以上の水棲ガメ/);
+  assert.match(kit.innerHTML, /10cm未満は甲長や口の大きさに合った粒/);
+  assert.ok(links.includes('https://www.amazon.co.jp/dp/B0F31WW4Q2?tag=kamelife090e-22'));
   assert.ok(!links.some(url => url.includes('/dp/B000NGQZU0')), 'unavailable offer must not be clickable');
   return links;
 }

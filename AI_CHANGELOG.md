@@ -963,3 +963,12 @@ cloudの既存Pythonで同一PR HEADの全111テストPASS。PCのtzdata不足�
 - **PR/Commit:** branch `dot/cost-subtotal-sync-20261226`（本PR）。基準 `e9e0d9a3a5c99ec886cce5adadfdb87c61b8e4a8`。
 - **Approver:** Owner（2026-12-26 19:47 JST、別PRで小計と餌を公開することを承認）。
 - **Conforms:** Constitution v2.0、6モデル費用整合＋全オフライン検査 PASS。マージ・公開はPRの実測記録を根拠とする。
+
+## [2026-12-26] レプトミン大粒200gの飼育セット・診断表示を訂正
+
+- **Actor:** ChatGPT Dot（修正・検証）
+- **Change:** `food_aquatic_premium` の表示を「テトラ レプトミン 大粒200g」とし、メーカー公式の甲長10cm以上という対象を明記。既存写真表示名・資産ハッシュ・回帰検査を同期。商品選定、価格、リンク、画像、タグ、診断ロジックは不変。
+- **Reason:** 比較記事と飼育セット・診断表示の粒サイズ説明に不整合。公式品番76822の現行仕様に合わせる。
+- **PR/Commit:** branch `dot/reptomin-large-size-20261226`（本PR）。基準 `a592af088da7145785e173995ad304ab1f3c5ac1`。
+- **Approver:** Owner（2026-12-26 13:04 JST、19:47 JSTに別PRの小計修正後の公開も承認）。
+- **Conforms:** Constitution v2.0、回帰検査・オフライン検査。マージと公開確認はPR実測を根拠とする。
