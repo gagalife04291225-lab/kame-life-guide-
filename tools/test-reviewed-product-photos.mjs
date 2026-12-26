@@ -27,4 +27,7 @@ for (const [asin, photo] of Object.entries({...photos, ...examples})) {
   }
 }
 assert.ok(!photos.B00CB8KY78 && !photos.B00167XQLG, '商品識別を保留した旧リンク');
+// 2026-12-22: merchant title says 50W but its JAN 4934743004949 is the 35W set.
+assert.notEqual(photos.B0858Y7XJX?.itemCode, 'koiootani:10027652', 'Hold ambiguous Solarium 50W photo pending exact kit verification');
+assert.ok(!Object.values(photos).some(p => p.itemCode === 'koiootani:10027652'));
 console.log(Object.keys(photos).length + ' reviewed product/photo/destination pairs passed');

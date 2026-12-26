@@ -3036,3 +3036,9 @@ cloudの既存Pythonで同一PR HEADの全111テストPASS。PCのtzdata不足�
 - Browser observation: B0858Y7XJX, B09KLRGC1Y, B0CDLG5XF3, B0CZ42FLXM returned a product page not found. This is not proof of discontinuation.
 - Only those four direct Amazon CTAs are withheld; product selection, price, tracking ID configuration, approved photos and existing store searches are retained. The four ASINs stay in the daily audit.
 - Current alternatives remain unverified or unavailable. New purchase targets require exact match and current orderability. CI and deployment verification are tracked in the PR.
+
+## 2026-12-22: Solarium 50W photo destination identity hold
+
+- Product ASIN B0858Y7XJX / basking_hid_70w: the existing photo links to Rakuten koiootani:10027652. Its title says 50W but the seller specification gives JAN 4934743004949; Zensui identifies that as the 35W set. The 50W full kit is JAN 4934743004956. This proves conflicting listing identifiers, not which lamp the merchant actually ships.
+- Source: https://www.zensui.co.jp/products/reptiles/solarium.html and https://item.rakuten.co.jp/koiootani/10027652/ (checked 2026-12-22). Before the proposed correction, production leopard-tortoise.html in Chrome at 390px, high-price tier: photo anchor pointed to that item; Amazon was already held, and Rakuten search remained. Photo image itself is lazy-loaded.
+- The proposed change removes the single conflicting photo/destination pair. Other photos, the product master, Amazon hold, Rakuten search, prices and recommendations are unchanged. Restore only a verified exact 50W kit photo/destination with an approved affiliate route. https://item.rakuten.co.jp/chanet/234562/ is a candidate, not verified current orderability or affiliate attribution. This is a separate narrow correction, not a new product selection.
