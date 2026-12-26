@@ -8,11 +8,13 @@
  *   node scripts/sync-cost-figures.mjs --check  … 差分があれば異常終了する（CI用）
  *
  * 仕組み: data/cost-figures.json に「いま公開ページに書かれている文字列」を保持し、
- * 算出値と違えば、その文字列を公開ページ全体で置換して台帳を更新する。
+ * 小計はモデル別の既知掲載箇所を検証し、原文に対する一回の編集で同期する。
+ * 電気代の変更は同額の別モデルがあるため、掲載箇所の個別確認が必要。
  */
 import { readFileSync, writeFileSync, readdirSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import vm from 'node:vm';
+import { planSubtotals } from './cost-subtotal-slots.mjs';
 
 const require = createRequire(import.meta.url);
 const CM = require('../data/cost-model.js');
@@ -38,6 +40,7 @@ const ledger = JSON.parse(readFileSync(LEDGER, 'utf8'));
 const check = process.argv.includes('--check');
 const drift = [];
 const edits = [];
+const wanted = {};
 
 for (const [key, rec] of Object.entries(ledger.models)) {
   const s = CM.summarizeModel(key, PRODUCTS, ledger.unitPriceYen);
@@ -48,6 +51,7 @@ for (const [key, rec] of Object.entries(ledger.models)) {
   // サーモ制御機器を定格24時間連続で計上したモデルは、多めに見た金額であることを数値に添える
   const ub = s.upperBoundItems && s.upperBoundItems.length ? '（多めに見た金額）' : '';
   const want = { subtotal: yen(s.verifiedSubtotalYen) + unp, electricity: '約' + yen(s.monthlyElectricityYen) + ub };
+  wanted[key] = want;
   for (const field of ['subtotal', 'electricity']) {
     if (rec[field] !== want[field]) {
       drift.push(`${rec.label} ${field}: 台帳 ${rec[field]} → 算出 ${want[field]}`);
@@ -56,40 +60,35 @@ for (const [key, rec] of Object.entries(ledger.models)) {
   }
 }
 
-if (!drift.length) {
-  console.log('費用の金額は正本と一致しています（' + Object.keys(ledger.models).length + 'モデル）。');
-  process.exit(0);
-}
 
-if (check) {
-  console.error('公開ページの費用が正本とずれています。`node scripts/sync-cost-figures.mjs` で同期してください。');
-  drift.forEach(d => console.error('  - ' + d));
+// Always inspect static HTML, even when the ledger already agrees.
+const files = new Map(htmlFiles().map(f => [f, readFileSync(f, 'utf8')]));
+let plan;
+try {
+  plan = planSubtotals(files, ledger.models, wanted);
+} catch (error) {
+  console.error('小計の掲載箇所を確認してください: ' + error.message);
   process.exit(1);
 }
-
-const files = htmlFiles();
-let touched = 0, replaced = 0;
-for (const f of files) {
-  let t = readFileSync(f, 'utf8'); const before = t;
-  for (const e of edits) {
-    // ラベルと組になっている金額だけを置換する（無関係な同額を巻き込まない）
-    const pats = e.field === 'subtotal' ? [e.label + ' ' + e.from] : [e.from];
-    for (const pat of pats) {
-      if (!pat || !t.includes(pat)) continue;
-      const to = pat.replace(e.from, e.to);
-      const n = t.split(pat).length - 1;
-      t = t.split(pat).join(to); replaced += n;
-    }
-    // 数字のみの表記（JSON-LD や本文の「17,054円」）
-    const plain = s => s.replace(/¥([\d,]+)/, '$1円');
-    const plainFrom = plain(e.from).replace(/^約/, '');
-    const plainTo = plain(e.to).replace(/^約/, '');
-    if (t.includes(plainFrom)) { const n = t.split(plainFrom).length - 1; t = t.split(plainFrom).join(plainTo); replaced += n; }
-  }
-  if (t !== before) { writeFileSync(f, t); touched++; }
+const numSlots = [...plan.locations.values()].reduce((sum, n) => sum + n, 0);
+if (!drift.length && !plan.changes.size) {
+  console.log('費用台帳と小計の掲載箇所は正本と一致（' + Object.keys(ledger.models).length + 'モデル / ' + numSlots + '箇所）。');
+  process.exit(0);
 }
-
+for (const d of drift) console.error('  - ' + d);
+for (const [file, change] of plan.changes) console.error('  - ' + file + ': 小計 ' + change.edits.length + '箇所');
+if (check) process.exit(1);
+if (edits.some(e => e.field !== 'subtotal')) {
+  console.error('電気代の変更にはモデル別の掲載箇所の確認が必要です。書き込みは行いません。');
+  process.exit(1);
+}
+// Planning completed for every file before any write. Never rewrite a
+// non-target amount just because it happens to match a subtotal.
+let replaced = 0;
+for (const [file, change] of plan.changes) {
+  writeFileSync(file, change.text);
+  replaced += change.edits.length;
+}
 for (const e of edits) ledger.models[e.key][e.field] = e.to;
-writeFileSync(LEDGER, JSON.stringify(ledger, null, 2) + '\n');
-console.log(`同期しました: ${touched} ファイル / ${replaced} 箇所`);
-drift.forEach(d => console.log('  - ' + d));
+if (edits.length) writeFileSync(LEDGER, JSON.stringify(ledger, null, 2) + '\n');
+console.log(`同期しました: ${plan.changes.size} ファイル / ${replaced} 箇所`);
