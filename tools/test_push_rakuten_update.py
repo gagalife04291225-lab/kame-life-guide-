@@ -31,6 +31,7 @@ class GeneratedPushTests(unittest.TestCase):
         self.write(self.local, 'index.html', 'old reference\n')
         self.write(self.local, 'scripts/update-asset-versions.mjs', "import fs from 'node:fs'; if(!process.argv.includes('--check')) fs.writeFileSync('index.html','refreshed reference\\n');\n")
         self.write(self.local, 'scripts/run-offline-checks.py', 'raise SystemExit(0)\n')
+        self.write(self.local, 'scripts/sync-cost-figures.mjs', 'process.exit(0);\n')
         self.commit(self.local, 'base')
         git(self.local, 'push', 'origin', 'main')
         subprocess.run(['git', 'clone', str(self.remote), str(self.other)], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)

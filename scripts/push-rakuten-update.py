@@ -27,12 +27,21 @@ def main():
     if git('status', '--porcelain', capture=True).stdout.strip():
         raise RuntimeError('Expected a clean tree after the generated commit.')
     changed = git('diff-tree', '--no-commit-id', '--name-only', '-r', 'HEAD', capture=True).stdout.splitlines()
-    if not changed or any(p not in ('data/products.js', 'data/rakuten-diag.json') and not p.endswith('.html') for p in changed):
+    if not changed or any(p not in ('data/products.js', 'data/rakuten-diag.json', 'data/cost-figures.json') and not p.endswith('.html') for p in changed):
         raise RuntimeError('Refusing a commit outside generated data / HTML references.')
     original = git('rev-parse', 'HEAD', capture=True).stdout.strip()
     # Capture the generator output BEFORE any remote merge; never trust the
     # merged candidate as its own expected feed. Scoped to checker child only.
     generated_base = git('rev-parse', original + '^', capture=True).stdout.strip()
+    # The regular workflow-token push may not trigger a separate CI run.
+    # Validate the immutable generated ledger BEFORE allowing its new path,
+    # and check the entire current subtotal surface before the first push.
+    if 'data/cost-figures.json' in changed:
+        run('node', 'scripts/verify-rakuten-cost-ledger.mjs', generated_base, original)
+    run('node', 'scripts/sync-cost-figures.mjs', '--check')
+    run('node', 'scripts/update-asset-versions.mjs', '--check')
+    if git('status', '--porcelain', capture=True).stdout.strip():
+        raise RuntimeError('Checks modified the working tree; publication stopped.')
     for attempt in range(3):
         if git('push', 'origin', 'HEAD:refs/heads/main', check=False).returncode == 0:
             print('Generated update published with ordinary fast-forward push.')
