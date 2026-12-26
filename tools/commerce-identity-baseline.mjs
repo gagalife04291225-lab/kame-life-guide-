@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import vm from 'node:vm';
 import {readFileSync} from 'node:fs';
 import {execFileSync} from 'node:child_process';
+import {verifyRakutenCostLedger} from '../scripts/verify-rakuten-cost-ledger.mjs';
 // Explicitly verified model corrections; unrelated fields remain frozen.
 export function applyReviewedAmazonHolds(before,after){
  const repto=before.filter_turtle_clean, currentRepto=after.filter_turtle_clean;
@@ -244,7 +245,8 @@ function onlyFeedChanges(root,base,generated){
   assert.deepEqual(a[id],b[id],id+' generated update changed a non-feed field');
  }
  const paths=git(root,'diff','--name-only',base,generated).split('\n').filter(Boolean);
- assert.ok(paths.every(p=>['data/products.js','data/rakuten-diag.json'].includes(p)||p.endsWith('.html')),'Generated commit changed non-generated files');
+ assert.ok(paths.every(p=>['data/products.js','data/rakuten-diag.json','data/cost-figures.json'].includes(p)||p.endsWith('.html')),'Generated commit changed non-generated files');
+ if(paths.includes('data/cost-figures.json')) verifyRakutenCostLedger(root,base,generated);
 }
 
 // GitHub event JSON is supplied by the runner, not by the candidate tree. Local

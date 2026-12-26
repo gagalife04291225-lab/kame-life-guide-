@@ -45,6 +45,19 @@ class OfflineGateTests(unittest.TestCase):
         self.assertNotIn('git push --force', text)
         self.assertIn("IDENTITY_PROMOTE: ${{ github.event.inputs.identity_promote == 'true' && 'true' || 'false' }}", text)
 
+    def test_rakuten_cost_synchronizes_before_staging_only_in_write_mode(self):
+        text = (ROOT / '.github/workflows/rakuten-sync.yml').read_text(encoding='utf-8')
+        cost = text.split('- name: Synchronize and verify derived cost subtotals', 1)[1].split('- name: Check for changes', 1)[0]
+        self.assertIn("github.event.inputs.audit_images != 'true'", cost)
+        self.assertIn("github.event.inputs.identity_dryrun != 'true'", cost)
+        self.assertIn("github.event.inputs.dry_run != 'true'", cost)
+        self.assertIn('node scripts/sync-cost-figures.mjs\n          node scripts/sync-cost-figures.mjs --check', cost)
+        self.assertLess(text.index('Run Rakuten sync'), text.index('Synchronize and verify derived cost subtotals'))
+        self.assertLess(text.index('Check for changes'), text.index('Commit and push'))
+        self.assertIn('git add data/products.js data/rakuten-diag.json data/cost-figures.json', text)
+        self.assertIn("data/products.js data/rakuten-diag.json data/cost-figures.json '*.html'", text)
+        self.assertNotIn('secrets.', cost)
+
 
 if __name__ == '__main__':
     unittest.main()
