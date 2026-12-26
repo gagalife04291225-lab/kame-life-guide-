@@ -954,3 +954,12 @@ cloudの既存Pythonで同一PR HEADの全111テストPASS。PCのtzdata不足�
 
 ## 2026-11-13 PR #246 final integration
 - Integrated main 78112e33, preserving diagnosis #243 and keeper products #239. Resolved only append-only documentation conflicts; operations code unchanged. Updated published diagnosis evidence.
+
+## [2026-12-26] 飼育費用小計3区分の同期
+
+- **Actor:** ChatGPT Dot（修正・検証）
+- **Change:** 中型水棲 ¥30,187 → ¥29,807、大型水棲 ¥36,081 → ¥36,170、半水棲・ハコガメ ¥46,180 → ¥46,549。既存同期スクリプトで10 HTMLと費用台帳を整合。個別単価、商品、写真、リンク等は変更なし。
+- **Reason:** 楽天定期同期後、既存mainの費用整合チェックが失敗。正本の計算済み小計へ追従。
+- **PR/Commit:** branch `dot/cost-subtotal-sync-20261226`（本PR）。基準 `e9e0d9a3a5c99ec886cce5adadfdb87c61b8e4a8`。
+- **Approver:** Owner（2026-12-26 19:47 JST、別PRで小計と餌を公開することを承認）。
+- **Conforms:** Constitution v2.0、6モデル費用整合＋全オフライン検査 PASS。マージ・公開はPRの実測記録を根拠とする。
