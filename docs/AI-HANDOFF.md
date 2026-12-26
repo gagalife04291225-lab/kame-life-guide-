@@ -527,11 +527,11 @@
 
 | 項目 | 値 |
 |------|-----|
-| 今回の照合修正の基準 | main: `babfa17e624f70cfbd40c9a09f0187d68ae155ee` / 2026-12-22 JST |
+| 今回の照合修正の基準 | main: `e9e0d9a3a5c99ec886cce5adadfdb87c61b8e4a8` / 2026-12-26 JST |
 | 基準 | 文章レビュー修正の開始時 main: **c3b3789138c483a42522f77d62f7cc2a6eb122da**。PR #293 の読み取り基準: **38974807fdebd98810c644ba880687f0181dc788**。 |
 | サイトファイルの状態 | PR #235 のハッシュ対策は公開済み。法規 PR #240 と全119件用品 PR #241 は merge・Pages・本番確認済み。安全 #244/#242 と商品 #245 もmerge・本番確認済み。診断 #243 は本番確認済み。商品 #239 はmerge・Pages成功・公開本文HTTP200を確認済み。運営 #246 はmerge・公開確認済み。監査修正 #253 は本番確認済み。診断スマホ案内 #254 は本番確認済み。容器表記の横断修正 #255 は main・Pages 反映済み。追補PR #256はマージ・Pages成功済み。対象3ページの修正本文はOwner確認済み。飼育準備チェックの修正は候補で、公開確認前。 |
 | 確認方法 | 利用可能なら `origin/main`、なければ GitHub の `refs/heads/main` を読み取り専用で直接実測する |
-| 最終更新日 | 2026-12-22 JST |
+| 最終更新日 | 2026-12-26 JST |
 | 掲載種数 | **119種**（通常一覧 115 ＋ 参考掲載 4） |
 | 作業ブランチ | `dot/editorial-qa-293`（PR #293 に取り込むための確認用差分） |
 | 直近の ASIN 定期点検 | 2026-10-30 開始時 `origin/main` = **bc565b21017c2f73e13e8b7c9ff694f9c17ab5c4**／ブランチ `claude/asin-recheck-20261030` |
@@ -3036,3 +3036,8 @@ cloudの既存Pythonで同一PR HEADの全111テストPASS。PCのtzdata不足�
 - Browser observation: B0858Y7XJX, B09KLRGC1Y, B0CDLG5XF3, B0CZ42FLXM returned a product page not found. This is not proof of discontinuation.
 - Only those four direct Amazon CTAs are withheld; product selection, price, tracking ID configuration, approved photos and existing store searches are retained. The four ASINs stay in the daily audit.
 - Current alternatives remain unverified or unavailable. New purchase targets require exact match and current orderability. CI and deployment verification are tracked in the PR.
+
+### 2026-12-26 飼育費用小計の楽天同期追従（公開前）
+
+- 基準 main `e9e0d9a3a5c99ec886cce5adadfdb87c61b8e4a8`（12/25楽天同期）。餌の名称修正とは無関係に、変更前mainで `sync-cost-figures.mjs --check` が失敗することを独立した作業ツリーで再現。
+- 既存生成スクリプトのみで、小計中型水棲¥30,187→¥29,807、大型水棲¥36,081→¥36,170、半水棲・ハコガメ¥46,180→¥46,549。各未確認点数3・4・2は維持。商品正本・掲載リンク・写真・単価・トップの構成は変更なし。10HTMLと台帳は該当3数値だけ差分。6モデル照合と全オフライン検査PASS。既存NEXTは維持。公開確認はPRに記録。
