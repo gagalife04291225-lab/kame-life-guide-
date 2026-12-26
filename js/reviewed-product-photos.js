@@ -929,9 +929,9 @@ export const reviewedPhotos = {
     "itemCode": "chanet:11165658"
   },
   "B0F31WW4Q2": {
-    "label": "レプトミン（テトラ）",
+    "label": "テトラ レプトミン 大粒200g",
     "productId": "food_aquatic_premium",
-    "masterName": "レプトミン（テトラ）",
+    "masterName": "テトラ レプトミン 大粒200g",
     "image": "https://thumbnail.image.rakuten.co.jp/@0_mall/chanet/cabinet/3141/313678-1.jpg?_ex=128x128",
     "link": "https://hb.afl.rakuten.co.jp/hgc/g00pyjhn.nhbnncfa.g00pyjhn.nhbnodd2/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fchanet%2F313678%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fchanet%2Fi%2F11165667%2F&rafcid=wsc_i_is_fa8391ab-300d-4c4c-be83-ca2ddfdc47be",
     "itemCode": "chanet:11165667"

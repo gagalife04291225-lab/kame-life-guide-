@@ -2730,14 +2730,14 @@ const PRODUCTS = {
 
   food_aquatic_premium: {
     id: 'food_aquatic_premium',
-    name: 'レプトミン（テトラ）',
+    name: 'テトラ レプトミン 大粒200g',
     category: 'food',
     tier: 'budget',
     priceRange: '¥500–1,200',
     affiliateUrl: 'https://www.amazon.co.jp/dp/B0F31WW4Q2?tag=kamelife090e-22',
     asin: 'B0F31WW4Q2',
     image: '/assets/products/placeholder.webp',
-    why: '水棲ガメ定番の人工飼料。スティックタイプで食べさせやすく価格も手頃',
+    why: '甲長10cm以上の水棲ガメに適した成体向けフード。10cm未満は甲長や口の大きさに合った粒を選びましょう。',
     rating: 4.2,
     badge: 'Budget Pick',
     recommendedFor: ['semi_aquatic_small', 'beginner'],

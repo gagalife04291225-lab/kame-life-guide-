@@ -59,6 +59,35 @@ export function reviewedShrimpText(source){
  });
 }
 
+// Owner-approved manufacturer size guidance for the existing Large 200g offer.
+// Only these two copy fields may differ; price, links, identity and feed remain frozen.
+const REPTOMIN_COPY = Object.freeze({
+ name: ['レプトミン（テトラ）','テトラ レプトミン 大粒200g'],
+ why: ['水棲ガメ定番の人工飼料。スティックタイプで食べさせやすく価格も手頃','甲長10cm以上の水棲ガメに適した成体向けフード。10cm未満は甲長や口の大きさに合った粒を選びましょう。'],
+});
+function applyReviewedReptominCopy(before,after){
+ const id='food_aquatic_premium', old=before[id], now=after[id];
+ if(!old&&!now)return;
+ assert.equal(old.asin,'B0F31WW4Q2');
+ assert.equal(now.asin,old.asin);
+ assert.equal(now.affiliateUrl,old.affiliateUrl);
+ for(const [key,[oldValue,newValue]] of Object.entries(REPTOMIN_COPY)){
+  assert.equal(old[key],oldValue,id+' historical copy '+key);
+  assert.equal(now[key],newValue,id+' reviewed size copy '+key);
+  old[key]=newValue;
+ }
+}
+export function reviewedReptominText(source){
+ return source.replace(/(^  food_aquatic_premium: {\r?\n)[\s\S]*?(?=^  },)/m,block=>{
+  for(const [key,[oldValue,newValue]] of Object.entries(REPTOMIN_COPY)){
+   const oldLine=`    ${key}: '${oldValue}',`;
+   assert.equal(block.split(oldLine).length,2,'expected one reviewed ReptoMin source field: '+key);
+   block=block.replace(oldLine,`    ${key}: '${newValue}',`);
+  }
+  return block;
+ });
+}
+
 // Manufacturer-confirmed 2217 variants; this reviewed copy must not change offers.
 const EHEIM_2217_ID = 'filter_canister_premium';
 const EHEIM_2217_WAS = 'メーカー適合目安90〜150cm水槽（約101〜345L）、流量1000L/h、ろ材容量約6L。大型水棲ガメの高負荷水槽で余裕を取りやすい。2217-NEWはろ材別売のため別途ろ材が必要';
@@ -287,6 +316,7 @@ export function applyCommittedRakutenSync(before,after,root){
  applyReviewedRakutenWithdrawal(before,after);
  applyReviewedTank60Offer(before,after);
  applyReviewedEheim2217(before,after);
+ applyReviewedReptominCopy(before,after);
  for(const [id,product] of Object.entries(before))for(const key of RAKUTEN_FEED_KEYS){
   // The exact hold was validated above; all other products remain pinned to the trusted feed.
   if(id===INKBIRD_ID||id===THERMOPRO_ID||id===TANK60_ID||NO_RAKUTEN_IDS.includes(id))continue;
