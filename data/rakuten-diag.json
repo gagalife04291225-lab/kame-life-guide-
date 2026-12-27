@@ -1,12 +1,12 @@
 {
  "basking_100w": {
-  "date": "2026-12-26",
+  "date": "2026-12-27",
   "query": "GEX EXOTERRA サングロータイトビーム バスキングスポットランプ 100W",
   "resultCount": 3,
   "outcome": "REFRESHED_EXACT",
   "reason": "maker:GEX,100W,model:PT2138",
   "best": {
-   "itemName": "GEX サングロー タイトビーム バスキングス���ットランプ 100W PT2138 爬虫類 両生類用品 爬虫類用品 ジェックス EXO TERRA",
+   "itemName": "GEX サングロー タイトビーム バスキングスポットランプ 100W PT2138 爬虫類 両生類用品 爬虫類用品 ジェックス EXO TERRA",
    "price": 2280,
    "shop": "プロツールショップヤブモト"
   }
@@ -144,14 +144,14 @@
   }
  },
  "enclosure_glass_45": {
-  "date": "2026-12-16",
+  "date": "2026-12-27",
   "query": "GEX EXOTERRA グラステラリウム 4545",
   "resultCount": 2,
   "outcome": "KEPT_SEARCH_LEGACY_REJECT",
   "reason": "score=5.6 照明系(ランプ)",
   "best": {
    "itemName": "ジェックス EXO TERRA コンパクトトップ45N PT2226 26W(2灯式) 爬虫類・両生類用紫外線ランプ用照明器具 グラステラリウム4530/454",
-   "price": 6190,
+   "price": 6159,
    "shop": "スプラウツLLC 楽天市場店"
   }
  },
@@ -224,14 +224,14 @@
   "best": null
  },
  "filter_canister_medium": {
-  "date": "2026-12-26",
+  "date": "2026-12-27",
   "query": "EHEIM クラシック 2213 外部フィルター",
   "resultCount": 8,
   "outcome": "KEPT_SEARCH_LEGACY_REJECT",
   "reason": "score=8.8 入数(2),消耗品(ろ材)",
   "best": {
    "itemName": "エーハイム クラシックフィルター 2213 2213320 ろ材付き 45〜75cm水槽用 外部フィルター 50/60Hz共通 1個／2個セット／フローパイプ＆",
-   "price": 15260,
+   "price": 15240,
    "shop": "ミナトワークス"
   }
  },
@@ -568,9 +568,9 @@
   "best": null
  },
  "food_mazuri_tortoise": {
-  "date": "2026-12-26",
+  "date": "2026-12-27",
   "query": "Mazuri トータス ダイエット 560g 5M21-S",
-  "resultCount": 8,
+  "resultCount": 9,
   "outcome": "KEPT_SEARCH_LEGACY_EXACT",
   "reason": "score=4.6",
   "best": {
@@ -732,9 +732,9 @@
   }
  },
  "heater_panel_45": {
-  "date": "2026-10-08",
+  "date": "2026-12-27",
   "query": "みどり商会 ピタリ適温プラス 2号",
-  "resultCount": 8,
+  "resultCount": 9,
   "outcome": "REFRESHED_STRONG",
   "reason": "maker:みどり商会,2号,series:ピタリ適温プラス",
   "best": {
@@ -792,14 +792,14 @@
   }
  },
  "media_eheim_2211_coarse": {
-  "date": "2026-12-26",
+  "date": "2026-12-27",
   "query": "エーハイム 2211 粗目フィルターパッド",
   "resultCount": 10,
   "outcome": "KEPT_SEARCH_LEGACY_REJECT",
   "reason": "score=6.2 入数(2),適合表記(2211)",
   "best": {
    "itemName": "エーハイム 2211専用 粗目フィルターパッド 2枚入 2616112 [EHEIM 外部フィルター用]",
-   "price": 1550,
+   "price": 1520,
    "shop": "ミナトワークス"
   }
  },
@@ -840,38 +840,38 @@
   }
  },
  "media_eheim_2213_fine": {
-  "date": "2026-12-26",
+  "date": "2026-12-27",
   "query": "エーハイム 2213 細目フィルターパッド",
   "resultCount": 10,
   "outcome": "KEPT_SEARCH_LEGACY_REJECT",
   "reason": "score=6.8 入数(6),消耗品(ろ材),適合表記(2213)",
   "best": {
-   "itemName": "エーハイム　細目フィルターパッド　6枚入　2213専用ろ材���ろ材コンテナ専用）　関東当日便",
+   "itemName": "エーハイム　細目フィルターパッド　6枚入　2213専用ろ材（ろ材コンテナ専用）　関東当日便",
    "price": 1520,
    "shop": "charm 楽天市場店"
   }
  },
  "media_eheim_2215_coarse": {
-  "date": "2026-12-26",
+  "date": "2026-12-27",
   "query": "エーハイム 2215 粗目フィルターパッド",
   "resultCount": 10,
   "outcome": "KEPT_SEARCH_LEGACY_REJECT",
   "reason": "score=6.6 入数(2),適合表記(2215)",
   "best": {
    "itemName": "エーハイム 2215専用 粗目フィルターパッド 2枚入 2616151 [EHEIM 外部フィルター用]",
-   "price": 2540,
+   "price": 2510,
    "shop": "ミナトワークス"
   }
  },
  "media_eheim_2215_fine": {
-  "date": "2026-12-26",
+  "date": "2026-12-27",
   "query": "エーハイム 2215 細目フィルターパッド",
   "resultCount": 10,
   "outcome": "KEPT_SEARCH_LEGACY_REJECT",
   "reason": "score=6.2 入数(3),適合表記(2215)",
   "best": {
    "itemName": "エーハイム 2215専用 細目フィルターパッド 3枚入 2616155 [EHEIM 外部フィルター用]",
-   "price": 2620,
+   "price": 2590,
    "shop": "ミナトワークス"
   }
  },
@@ -920,14 +920,14 @@
   "best": null
  },
  "media_gex_2045_set": {
-  "date": "2026-12-18",
+  "date": "2026-12-27",
   "query": "GEX メガパワー 2045 交換ろ材セット",
   "resultCount": 10,
   "outcome": "KEPT_SEARCH_LEGACY_REJECT",
   "reason": "score=4.2 適合表記(2045)",
   "best": {
    "itemName": "ジェックス GEX メガパワー2045用 交換ろ材セット",
-   "price": 2514,
+   "price": 2312,
    "shop": "まんまるふれすた"
   }
  },
@@ -960,15 +960,15 @@
   "best": null
  },
  "shelter_gex_island_loft": {
-  "date": "2026-12-26",
+  "date": "2026-12-27",
   "query": "GEX カメ元気 カメの島 ロフトタイプ",
   "resultCount": 10,
   "outcome": "KEPT_SEARCH_LEGACY_STRONG",
   "reason": "score=4.2",
   "best": {
-   "itemName": "ジェックス カメ元気 カメの島ロフトタイプ カメ用浮��� 拡張性 陸地シェルター 吸盤固定式 はしご付き 日光浴 組立式",
-   "price": 2544,
-   "shop": "Dream Store78"
+   "itemName": "ジェックス カメ元気 カメの島ロフトタイプ カメ用浮島 拡張性 陸地シェルター 吸盤固定式 はしご付き 日光浴 組立式",
+   "price": 2016,
+   "shop": "Homey Shop 楽天市場店"
   }
  },
  "shelter_medium": {
@@ -1252,15 +1252,15 @@
   }
  },
  "thermometer_analog": {
-  "date": "2026-12-26",
+  "date": "2026-12-27",
   "query": "エキゾテラ アナログ温度計 爬虫類",
   "resultCount": 10,
   "outcome": "KEPT_SEARCH_LEGACY_EXACT",
   "reason": "score=7.7",
   "best": {
-   "itemName": "アナログ温度計 PT2465 ExoTerra（エキゾテラ） 爬虫類 両生類 温度管理 アナログ 両面テープ 温度計 トカゲ カエル ヘビ カメ",
-   "price": 710,
-   "shop": "爬虫類用品店 トップクリエイト"
+   "itemName": "GEX エキゾテラ アナログ温度計 PT2465 爬虫類 両生類 テラリウム用 温度管理 ExoTerra アナログ式 トカゲ カエル ケージ用品",
+   "price": 939,
+   "shop": "ウルマックス 楽天市場店"
   }
  },
  "thermometer_aqua": {
