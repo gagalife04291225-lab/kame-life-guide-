@@ -75,7 +75,10 @@ const reviewedRoutes = old('shindan/routes.js')
  .replace('水替えやフィルター管理はどのくらいできますか？','水換えやフィルターの手入れに、どのくらい時間を取れますか？')
  .replace('週1〜2回は水替えできる','こまめに水換えや手入れの時間を取れる')
  .replace('外部フィルターで月1回程度','定期的に時間は取れるが、こまめな手入れは難しい');
-assert.equal(read('shindan/routes.js'),reviewedRoutes,'only reviewed aquatic maintenance wording changed');
+assert.equal(read('shindan/routes.js'),reviewedRoutes.replace(
+ 'まだ決めていない人向け（全119種から候補を探す）',
+ 'まだ種類を決めていない方向け。飼育条件に合う候補を探します'
+),'only reviewed aquatic maintenance and all-route description wording changed');
 console.log('PASS: budget total excludes fish-only heater, exclusions visible, musk monthly reference only, 8 fallback tables unchanged, Home exact output, product, kit and species scoring unchanged; only reviewed diagnosis wording changed.');
 
 vm.runInContext(read('shindan/species.js')+';this.species=SPECIES;',after);
