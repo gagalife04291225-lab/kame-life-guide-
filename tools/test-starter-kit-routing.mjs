@@ -27,13 +27,14 @@ function fixture() {
       loadResultAssets: async () => { hits.loads++; },
     },
     document: {
-      getElementById: id => ({ 'starter-kit-section': kit, 'gate-stop-gap-list': gaps })[id] ?? null,
+      getElementById: id => ({ 'starter-kit-section': kit, 'gate-stop-gap-list': gaps, 'no-candidate-title': {focus(){}} })[id] ?? null,
       createElement: () => ({}),
     },
     console: { warn: (...args) => hits.warnings.push(args) },
     gtag() {},
     ga4Event: (name, params) => hits.events.push({ name, params }),
     saveResultToUrl() {},
+    clearResultUrl() {},
     calcMatchPercent: () => 100,
     show: id => hits.shown.push(id),
     LIFESPAN_DATA: {},
@@ -47,10 +48,10 @@ function fixture() {
   for (const path of ['data/products.js', 'js/starter-kit.js', 'shindan/species.js']) run(read(path));
   run(['resolveEquipmentKey', 'renderStarterKitV2', 'computeReadiness', 'setLoadStatus', 'mountResultKit',
     'setResultKitNavigation','showRenderedResultKitNavigation','finishQuiz', 'loadDiagnosisResult',
-    'renderGateStop', 'calcResult'].map(fn).join('\n'));
+    'renderGateStop', 'isDiagnosisCandidate', 'showNoDiagnosisCandidate', 'calcResult'].map(fn).join('\n'));
   run(`
     var readinessAnswers = [], scores = {}, selectedRoute, result, _diagnosisCompleted, _lastRunnerUp, _lastCandidateCount;
-    var finishState, diagnosisRun = 0, kitAttempt = 0, quizPhase, retryKit, resultCommerceAllowed;
+    var finishState, diagnosisRun = 0, kitAttempt = 0, quizPhase, retryKit, resultCommerceAllowed, resultReferenceOnly, resultSharePercent;
     function resultAssetsReady() { return typeof mountStarterKit === 'function'; }
     function showResult(sp) {
       hits.shown.push(sp.slug);
@@ -107,8 +108,6 @@ test('readiness A proceeds to the normal canonical aquatic result', async () => 
 
 for (const [name, setup] of [
   ['exotic beginner, existing aquatic candidate', "selectedRoute = { id: 'exotic', species: SPECIES.exotic }; scores = { beginner: 2 };"],
-  ['exotic beginner, no eligible aquatic candidate', "selectedRoute = { id: 'exotic', species: SPECIES.exotic }; scores = { beginner: 2 }; SPECIES.aquatic.length = 0;"],
-  ['generic fallback when no result resolves', "SPECIES.exotic.length = 0; selectedRoute = { id: 'exotic', species: [] };"],
 ]) {
   test(name + ' uses the same aquatic cards as the normal result', () => {
     const normal = fixture();
@@ -123,6 +122,26 @@ for (const [name, setup] of [
     assert.equal(actual.run('selectedRoute.id'), 'exotic', 'analytics route remains unchanged');
   });
 }
+
+test('empty eligible pool or missing eligible exotic fallback gives no recommendation and no kit', () => {
+  for(const setup of [
+    "selectedRoute = { id: 'exotic', species: SPECIES.exotic }; scores = { beginner: 2 }; SPECIES.aquatic.length = 0;",
+    "selectedRoute = { id: 'exotic', species: [] };",
+    "selectedRoute = { id: 'forest', species: [{...musk, recommendable:false, availability:'reference_only'}] };"
+  ]) {
+    const {run,hits,kit}=fixture();
+    run(setup+' calcResult();');
+    assert.deepEqual(hits.shown,['screen-no-candidate']);
+    assert.equal(run('result'),null);
+    assert.equal(run('resultCommerceAllowed'),false);
+    assert.equal(kit.innerHTML,'');
+    assert.equal(hits.events.length,0);
+    assert.equal(hits.warnings.length,0);
+  }
+  const empty=diagnosis.match(/<section id="screen-no-candidate"[\s\S]*?<\/section>/)?.[0];
+  assert.ok(empty);
+  assert.doesNotMatch(empty,/amazon\.co\.jp|rakuten\.co\.jp|amzn\.to|starter-kit/);
+});
 
 test('readiness STOP prevents results, product loads and commerce even on exotic beginner answers', async () => {
   const { run, hits, kit } = fixture();

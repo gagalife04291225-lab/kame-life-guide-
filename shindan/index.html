@@ -4,11 +4,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>あなたに合う亀診断 | カメライフガイド</title>
-<meta name="description" content="119種のカメ・リクガメから、5つのルートの質問であなたに合う1種を診断します。飼育費用やはじめての機材セット、種ごとの難易度もまとめてわかります。はじめての1匹選びや次に迎える種選びの参考にどうぞ。">
+<meta name="description" content="登録されたカメ・リクガメから、5つのルートの質問であなたに合う1種を診断します。飼育費用やはじめての機材セット、種ごとの難易度もまとめてわかります。はじめての1匹選びや次に迎える種選びの参考にどうぞ。">
 <link rel="canonical" href="https://kamelifeguide.com/shindan/">
 <!-- OGP -->
 <meta property="og:title" content="あなたに合う亀診断 | カメライフガイド">
-<meta property="og:description" content="5つのルートから自分に合う亀を診断。119種対応・5ルート診断。あなたに合う亀が見つかります。">
+<meta property="og:description" content="5つのルートから自分に合う亀を診断。5ルート診断。飼育条件に合う候補を探せます。">
 <meta property="og:url" content="https://kamelifeguide.com/shindan/">
 <meta property="og:image" content="https://kamelifeguide.com/shindan/ogp.png">
 <meta name="twitter:image" content="https://kamelifeguide.com/shindan/ogp.png">
@@ -18,14 +18,14 @@
 <!-- Twitter Card -->
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="あなたに合う亀診断 | カメライフガイド">
-<meta name="twitter:description" content="119種対応・5ルート診断。あなたに合う亀が見つかります。">
+<meta name="twitter:description" content="5ルート診断。飼育条件に合う候補を探せます。">
 <!-- JSON-LD -->
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "WebApplication",
   "name": "あなたに合う亀診断",
-  "description": "119種のカメ・リクガメから、5つのルートであなたに合う1種を診断します。飼育費用やはじめての機材セットもまとめてわかります。",
+  "description": "登録されたカメ・リクガメから、5つのルートであなたに合う1種を診断します。飼育費用やはじめての機材セットもまとめてわかります。",
   "url": "https://kamelifeguide.com/shindan/",
   "applicationCategory": "Quiz",
   "inLanguage": "ja",
@@ -140,7 +140,7 @@ body {
 .btn-back { background: none; border: 1px solid rgba(255,255,255,.18); color: var(--parchment); border-radius: 8px; padding: 8px 14px; font-size: 0.875rem; cursor: pointer; -webkit-tap-highlight-color: transparent; touch-action: manipulation; flex-shrink: 0; }
 
 /* ── TRUST-1: Readiness Gate ── */
-#screen-gate-stop { align-items: center; justify-content: center; text-align: left; }
+#screen-gate-stop, #screen-no-candidate { align-items: center; justify-content: center; text-align: left; }
 .gate-stop-inner { max-width: 560px; margin: 0 auto; padding: 32px 20px 48px; }
 .gate-stop-label { font-size: 0.875rem; letter-spacing: .12em; color: var(--accent-light, #d4a96a); margin-bottom: 10px; }
 .gate-stop-title { font-family: 'Noto Serif JP', serif; font-size: 1.45rem; line-height: 1.5; margin-bottom: 16px; }
@@ -1210,7 +1210,7 @@ body {
   <div class="logo-mark" aria-hidden="true"><svg class="klg-ico" aria-hidden="true"><use href="#klg-i-tortoise"/></svg></div>
   <h1 class="start-title">あなたに合う亀診断</h1>
   <p class="start-sub">カメライフガイド</p>
-  <div class="species-count" aria-label="対応種数">119種対応</div>
+  <div class="species-count" aria-label="登録種数">119種掲載</div>
   <div class="route-intro">
     <div class="route-intro-label" id="route-cards-label">ルートをタップして30秒で診断スタート</div>
     <div class="route-cards" id="route-cards" role="group" aria-labelledby="route-cards-label"></div>
@@ -1239,7 +1239,7 @@ body {
         <span class="jp-step-body">
           <span class="jp-step-label">Step 2</span>
           <span class="jp-step-title">条件で絞り込む</span>
-          <span class="jp-step-copy">119種から相性のいい候補を絞り込む</span>
+          <span class="jp-step-copy">飼育条件に合う候補を絞り込む</span>
         </span>
       </li>
       <li class="jp-step">
@@ -1297,6 +1297,18 @@ body {
     <div class="gate-stop-actions">
       <a class="gate-stop-link" href="../before-keeping.html">「飼う前に考えてほしいこと」を読む</a>
       <button class="btn-retry" id="btn-gate-retry" type="button">最初からやり直す</button>
+    </div>
+  </div>
+</section>
+
+<section id="screen-no-candidate" class="screen" aria-label="診断結果（該当候補なし）">
+  <div class="gate-stop-inner">
+    <p class="gate-stop-label">診断結果</p>
+    <h2 class="gate-stop-title" id="no-candidate-title" tabindex="-1">条件に合う候補が見つかりませんでした</h2>
+    <p class="gate-stop-lead">今の回答からは、飼育の候補としてご案内できる種を選べませんでした。飼育環境や条件を見直し、もう一度診断してください。</p>
+    <div class="gate-stop-actions">
+      <a class="gate-stop-link" href="../before-keeping.html">「飼う前に考えてほしいこと」を読む</a>
+      <button class="btn-retry" id="btn-no-candidate-retry" type="button">最初からやり直す</button>
     </div>
   </div>
 </section>
@@ -3070,6 +3082,24 @@ function applyAllRouteTagCompat(s) {
 }
 
 // ===== 結果計算 =====
+function isDiagnosisCandidate(sp) {
+  return !!sp && sp.recommendable !== false && sp.availability !== 'reference_only'
+    && sp.availability !== 'archive' && sp.availability !== 'redirect'
+    && sp.availability !== 'exclude' && sp.legal !== 'unknown_hold';
+}
+
+function showNoDiagnosisCandidate() {
+  result = null;
+  resultSharePercent = null;
+  resultReferenceOnly = true;
+  resultCommerceAllowed = false;
+  _lastCandidateCount = 0;
+  _lastRunnerUp = null;
+  clearResultUrl();
+  show('screen-no-candidate');
+  document.getElementById('no-candidate-title').focus();
+}
+
 function calcResult() {
   _diagnosisCompleted = true;
   try {
@@ -3083,12 +3113,12 @@ function calcResult() {
       applyAllRouteTagCompat(scores);
     }
 
-    // ── Step 1: archive / redirect を完全除外 ──
-    var candidates = (selectedRoute.species || []).filter(function(sp){
-      return sp.availability !== 'archive' && sp.availability !== 'redirect'
-             && sp.availability !== 'exclude' && sp.legal !== 'unknown_hold';
-    });
-    if (candidates.length === 0) candidates = (selectedRoute.species || []);
+    // ── Step 1: 参考掲載・推薦対象外・archived 等は全候補から除外 ──
+    var candidates = (selectedRoute.species || []).filter(isDiagnosisCandidate);
+    if (candidates.length === 0) {
+      showNoDiagnosisCandidate();
+      return;
+    }
 
     // ── Step 2: beginner_mode 判定 ──
     var beginner_mode = (scores.beginner || 0) >= 2;
@@ -3099,23 +3129,15 @@ function calcResult() {
       var exoFallback = null;
       if (SPECIES && SPECIES.aquatic) {
         var exoCandidates = SPECIES.aquatic.filter(function(sp){
-          return sp.availability === 'common' && (sp.difficulty||'').indexOf('入門') >= 0;
+          return isDiagnosisCandidate(sp) && sp.availability === 'common' && (sp.difficulty||'').indexOf('入門') >= 0;
         });
         if (exoCandidates.length > 0) exoFallback = exoCandidates[0];
       }
       if (exoFallback) {
         exoFallback = Object.assign({}, exoFallback, { equipmentRoute: 'aquatic' });
       } else {
-        exoFallback = {
-          name: 'ミシシッピニオイガメ', latin: 'Sternotherus odoratus', emoji: '🐢',
-          difficulty: '入門', size: 'S（〜14cm）', cites: null, legal: 'keepable',
-          reason: '特殊種ルートは経験者向けです。まず水棲・半水棲ガメから始めることをおすすめします。ミシシッピニオイガメははじめての1頭に最も適した定番種です。',
-          hasPage: true, slug: 'musk-turtle', links: [],
-          equipmentKey: 'semi_aquatic_small',
-          coreSpecs: { size: '最大14cm', temp: '25〜28℃', lifespan: '54年以上の飼育記録（平均は不明）', diet: '雑食' },
-          lifespanEvidence: { note: 'カナダの管理計画には、飼育下で54年以上生きた記録が載っています。平均寿命は分かっておらず、54年が長生きの限界というわけでもありません。', url: 'https://www.canada.ca/en/environment-climate-change/services/species-risk-public-registry/management-plans/eastern-musk-turtle-2024.html', source: 'カナダ環境・気候変動省（2024）' },
-          match: function(){ return true; }, score: function(){ return 0; }
-        };
+        showNoDiagnosisCandidate();
+        return;
       }
       result = exoFallback;
       _lastRunnerUp = null; // Phase 47-A: fallback経路では次点候補データがないため比較優位はリセット
@@ -3219,16 +3241,14 @@ function calcResult() {
       var allSps = (SPECIES && SPECIES[rId]) ? SPECIES[rId] : candidates;
       names.forEach(function(n){
         var found = allSps.filter(function(sp){
-          return sp.name === n && sp.availability !== 'archive' && sp.availability !== 'redirect' && sp.availability !== 'exclude' && sp.legal !== 'unknown_hold';
+          return sp.name === n && isDiagnosisCandidate(sp);
         });
         if (found.length) pool.push(found[0]);
       });
       // fallback pool が空の場合は archive/redirect/上級 以外の全種
       if (pool.length === 0) {
         pool = allSps.filter(function(sp){
-          return sp.availability !== 'archive' && sp.availability !== 'redirect'
-                 && sp.availability !== 'exclude' && sp.legal !== 'unknown_hold'
-                 && (sp.difficulty || '') !== '上級';
+          return isDiagnosisCandidate(sp) && (sp.difficulty || '') !== '上級';
         }).slice(0, 3);
       }
       return pool;
@@ -3281,7 +3301,7 @@ function calcResult() {
     _lastCandidateCount = scored.length; // Phase 16: scarcity message用
     _lastRunnerUp = scored.length > 1 ? scored[1].sp : null; // Phase 47-A: 次点候補（比較優位の算出用）
     var best = scored.length > 0 ? scored[0].sp : null;
-    if (!best) throw new Error('no species resolved');
+    if (!best) { showNoDiagnosisCandidate(); return; }
 
     result = best;
     var pct = calcMatchPercent(best, scores);
@@ -3299,18 +3319,7 @@ function calcResult() {
 
   } catch(err) {
     console.warn('[calcResult fallback]', err);
-    var fallbackSp = {
-      name: 'ミシシッピニオイガメ', latin: 'Sternotherus odoratus', emoji: '🐢',
-      difficulty: '入門', size: 'S（〜14cm）', cites: null, legal: 'keepable',
-      reason: 'はじめての1頭に最も適した水棲ガメです。小型で管理しやすく、国内での流通量も多い定番種です。',
-      hasPage: true, slug: 'musk-turtle', links: [], equipmentKey: 'semi_aquatic_small',
-      coreSpecs: { size: '最大14cm', temp: '25〜28℃', lifespan: '54年以上の飼育記録（平均は不明）', diet: '雑食' },
-      lifespanEvidence: { note: 'カナダの管理計画には、飼育下で54年以上生きた記録が載っています。平均寿命は分かっておらず、54年が長生きの限界というわけでもありません。', url: 'https://www.canada.ca/en/environment-climate-change/services/species-risk-public-registry/management-plans/eastern-musk-turtle-2024.html', source: 'カナダ環境・気候変動省（2024）' },
-      match: function(){ return true; }, score: function(){ return 0; }
-    };
-    result = fallbackSp;
-    _lastRunnerUp = null; // Phase 47-A: fallback経路では次点候補データがないため比較優位はリセット
-    showResult(fallbackSp, null);
+    showNoDiagnosisCandidate();
   }
 }
 
@@ -4369,7 +4378,7 @@ function showResult(sp, pct, runners, restored) {
 
   // ── Phase 48: あなたに合う他の候補（2位・3位）──
   // 既存の scored 配列から渡された runners を描画するだけ。scoreの再計算はしない。
-  renderRunnerUps(resultGuard.blocksCommerce || resultGuard.spaceUnverified ? null : runners);
+  renderRunnerUps(resultGuard.blocksCommerce || resultGuard.spaceUnverified || !isDiagnosisCandidate(sp) ? null : runners);
 }
 
 // 第2・第3候補カードを描画。runnersが空/未指定なら非表示。
@@ -4380,6 +4389,8 @@ function renderRunnerUps(runners) {
   wrap.innerHTML = '';
   wrap.hidden = true;
   if (!runners || !runners.length) return;
+  runners = runners.filter(isDiagnosisCandidate);
+  if (!runners.length) return;
 
   var frag = document.createDocumentFragment();
   runners.forEach(function(sp, idx) {
@@ -4516,6 +4527,7 @@ function resetToStart() {
 document.getElementById('btn-retry').addEventListener('click', resetToStart);
 var _btnGateRetry = document.getElementById('btn-gate-retry');
 if (_btnGateRetry) _btnGateRetry.addEventListener('click', resetToStart);
+document.getElementById('btn-no-candidate-retry').addEventListener('click', resetToStart);
 document.getElementById('btn-diagnosis-load').addEventListener('click', function () {
   loadDiagnosisResult(finishState, true);
 });
