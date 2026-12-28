@@ -166,7 +166,7 @@ const ROUTES = [
   },
   {
     id: 'all', icon: 'klg-i-help', name: '全カテゴリ診断',
-    desc: 'まだ決めていない人向け（全119種から候補を探す）', qCount: 8,
+    desc: 'まだ種類を決めていない方向け。飼育条件に合う候補を探します', qCount: 8,
     get species(){ return SPECIES.all; },
     questions: [
       { text: '飼育環境の主な環境タイプを選んでください。', choices: [
