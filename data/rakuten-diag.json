@@ -1,12 +1,12 @@
 {
  "basking_100w": {
-  "date": "2026-12-27",
+  "date": "2026-12-29",
   "query": "GEX EXOTERRA サングロータイトビーム バスキングスポットランプ 100W",
   "resultCount": 3,
   "outcome": "REFRESHED_EXACT",
   "reason": "maker:GEX,100W,model:PT2138",
   "best": {
-   "itemName": "GEX サングロー タイトビーム バスキングスポットランプ 100W PT2138 爬虫類 両生類用品 爬虫類用品 ジェックス EXO TERRA",
+   "itemName": "【限定フラッシュクーポン実施★1/1〜3】GEX サングロー タイトビーム バスキングスポットランプ 100W PT2138 爬虫類 両生類用品 爬虫類用品 ジ",
    "price": 2280,
    "shop": "プロツールショップヤブモト"
   }
@@ -356,9 +356,9 @@
   "best": null
  },
  "fixture_exoterra_light_dome_14": {
-  "date": "2026-11-28",
+  "date": "2026-12-29",
   "query": "GEX エキゾテラ ライトドーム 14cm PT2055",
-  "resultCount": 2,
+  "resultCount": 1,
   "outcome": "KEPT_SEARCH_LEGACY_EXACT",
   "reason": "score=6.2",
   "best": {
@@ -452,15 +452,15 @@
   }
  },
  "food_gex_tortoise_balance_400": {
-  "date": "2026-12-26",
+  "date": "2026-12-29",
   "query": "GEX EXOTERRA リクガメの栄養バランスフード 400g",
-  "resultCount": 6,
+  "resultCount": 7,
   "outcome": "KEPT_SEARCH_LEGACY_STRONG",
   "reason": "score=4.2",
   "best": {
-   "itemName": "GEX EXOTERRA リクガメの栄養バランスフード 400g 毎日の健康食 高繊維質フード よく食べる 高嗜好性 送料無料",
-   "price": 2264,
-   "shop": "SooTune"
+   "itemName": "GEX EXOTERRA リクガメの栄養バランスフード 400g 毎日の健康食 高繊維質フード よく食べる 高嗜好性",
+   "price": 1482,
+   "shop": "kichibei"
   }
  },
  "food_gex_tortoise_blend_400": {
@@ -744,9 +744,9 @@
   }
  },
  "heater_panel_60": {
-  "date": "2026-11-28",
+  "date": "2026-12-29",
   "query": "みどり商会 ピタリ適温プラス 3号",
-  "resultCount": 4,
+  "resultCount": 3,
   "outcome": "REFRESHED_STRONG",
   "reason": "maker:みどり商会,3号,series:ピタリ適温プラス",
   "best": {
@@ -960,15 +960,15 @@
   "best": null
  },
  "shelter_gex_island_loft": {
-  "date": "2026-12-27",
+  "date": "2026-12-29",
   "query": "GEX カメ元気 カメの島 ロフトタイプ",
   "resultCount": 10,
   "outcome": "KEPT_SEARCH_LEGACY_STRONG",
   "reason": "score=4.2",
   "best": {
    "itemName": "ジェックス カメ元気 カメの島ロフトタイプ カメ用浮島 拡張性 陸地シェルター 吸盤固定式 はしご付き 日光浴 組立式",
-   "price": 2016,
-   "shop": "Homey Shop 楽天市場店"
+   "price": 2544,
+   "shop": "Dream Store78"
   }
  },
  "shelter_medium": {
@@ -1252,21 +1252,21 @@
   }
  },
  "thermometer_analog": {
-  "date": "2026-12-27",
+  "date": "2026-12-29",
   "query": "エキゾテラ アナログ温度計 爬虫類",
   "resultCount": 10,
   "outcome": "KEPT_SEARCH_LEGACY_EXACT",
   "reason": "score=7.7",
   "best": {
-   "itemName": "GEX エキゾテラ アナログ温度計 PT2465 爬虫類 両生類 テラリウム用 温度管理 ExoTerra アナログ式 トカゲ カエル ケージ用品",
-   "price": 939,
-   "shop": "ウルマックス 楽天市場店"
+   "itemName": "アナログ温度計 PT2465 ExoTerra（エキゾテラ） 爬虫類 両生類 温度管理 アナログ 両面テープ 温度計 トカゲ カエル ヘビ カメ",
+   "price": 710,
+   "shop": "爬虫類用品店 トップクリエイト"
   }
  },
  "thermometer_aqua": {
-  "date": "2026-12-25",
+  "date": "2026-12-29",
   "query": "INKBIRD 水温計 Bluetooth",
-  "resultCount": 10,
+  "resultCount": 9,
   "outcome": "KEPT_SEARCH_LEGACY_AMBIGUOUS",
   "reason": "score=3.5",
   "best": {
@@ -1420,13 +1420,13 @@
   "best": null
  },
  "uvb_t5_desert_12": {
-  "date": "2026-12-24",
+  "date": "2026-12-29",
   "query": "GEX EXOTERRA レプタイルUVB150 26W",
   "resultCount": 10,
   "outcome": "REFRESHED_EXACT",
   "reason": "maker:GEX,26W,model:UVB150,series:レプタイルuvb150",
   "best": {
-   "itemName": "GEX レプタイルUVB150 26W PT2189 爬虫類 両生類用品 爬虫類用品 ジェックス EXO TERRA",
+   "itemName": "【1/1〜3★最大3000円OFFクーポン対象】GEX レプタイルUVB150 26W PT2189 爬虫類 両生類用品 爬虫類用品 ジェックス EXO TER",
    "price": 3520,
    "shop": "ハッピードライブヤブモト"
   }
@@ -1456,14 +1456,14 @@
   "best": null
  },
  "water_test_tetra_6in1": {
-  "date": "2026-12-19",
+  "date": "2026-12-29",
   "query": "テトラ テスト 6in1 試験紙 25枚",
   "resultCount": 10,
   "outcome": "KEPT_SEARCH_LEGACY_EXACT",
   "reason": "score=6.2",
   "best": {
    "itemName": "テトラ (Tetra) テスト 6 in 1 試験紙 25枚 水槽の水質を一瞬で測定 スマートフォンアプリ対応で誰でも簡単水質測定ができる 総硬",
-   "price": 2364,
+   "price": 2311,
    "shop": "kichibei"
   }
  },
