@@ -248,14 +248,14 @@
   }
  },
  "filter_canister_xl": {
-  "date": "2026-12-23",
+  "date": "2026-12-30",
   "query": "GEX メガパワー 6090 外部フィルター",
   "resultCount": 10,
   "outcome": "REFRESHED_EXACT",
   "reason": "maker:GEX,model:6090,series:メガパワー",
   "best": {
    "itemName": "外部フィルター　GEX　メガパワー　6090　水槽用外部フィルター　ジェックス　関東当日便",
-   "price": 9820,
+   "price": 7980,
    "shop": "charm 楽天市場店"
   }
  },
@@ -684,14 +684,14 @@
   }
  },
  "heater_gex_heatnavi_160": {
-  "date": "2026-12-12",
+  "date": "2026-12-30",
   "query": "GEX NEW セーフカバー ヒートナビ 160",
   "resultCount": 10,
   "outcome": "REFRESHED_STRONG",
   "reason": "maker:GEX,series:セーフカバー",
   "best": {
    "itemName": "GEX　NEW　セーフカバー　ヒートナビ160　〜60cm水槽用　縦設置可能　ヒーター、サーモ一体型　熱帯魚　関東当日便",
-   "price": 3780,
+   "price": 3600,
    "shop": "charm 楽天市場店"
   }
  },
@@ -1252,15 +1252,15 @@
   }
  },
  "thermometer_analog": {
-  "date": "2026-12-29",
+  "date": "2026-12-30",
   "query": "エキゾテラ アナログ温度計 爬虫類",
   "resultCount": 10,
   "outcome": "KEPT_SEARCH_LEGACY_EXACT",
   "reason": "score=7.7",
   "best": {
-   "itemName": "アナログ温度計 PT2465 ExoTerra（エキゾテラ） 爬虫類 両生類 温度管理 アナログ 両面テープ 温度計 トカゲ カエル ヘビ カメ",
-   "price": 710,
-   "shop": "ペットと園芸のホムセントックリ"
+   "itemName": "エキゾテラ GEX EXOTERRA アナログ温度計 PT2465 簡単設置 爬虫類・両生類の温度管理",
+   "price": 978,
+   "shop": "Homey Shop 楽天市場店"
   }
  },
  "thermometer_aqua": {
@@ -1336,14 +1336,14 @@
   }
  },
  "thermostat_digital": {
-  "date": "2026-12-12",
+  "date": "2026-12-30",
   "query": "GEX エキゾテラ タイマーサーモ RTT-1",
   "resultCount": 10,
   "outcome": "REFRESHED_EXACT",
   "reason": "maker:GEX,model:RTT-1,series:タイマーサーモ",
   "best": {
    "itemName": "GEX　エキゾテラ　タイマーサーモ　RTT−1　爬虫類　サーモスタット　関東当日便",
-   "price": 9350,
+   "price": 8880,
    "shop": "charm 楽天市場店"
   }
  },
