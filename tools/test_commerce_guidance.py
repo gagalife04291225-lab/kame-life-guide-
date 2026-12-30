@@ -47,6 +47,19 @@ class CommerceGuidanceTest(unittest.TestCase):
   self.assertEqual(len(descriptions),2)
   self.assertEqual(descriptions[0],descriptions[1])
   self.assertIn(json.dumps(descriptions[0],ensure_ascii=False),s)
+ def test_suisaku_turtle_filter_plus_s_fit(self):
+  # Manufacturer model JAN 4974105030407, not adjacent Space Power Fit Plus M.
+  s=(ROOT/'water-filter-best10.html').read_text(encoding='utf-8')
+  cards=re.split(r'<div class="rank-num" aria-label="掲載番号 (\d+)">',s)
+  card=dict(zip(cards[1::2],cards[2::2]))['2']
+  self.assertIn('タートルフィルタープラス S',card)
+  self.assertIn('30〜40cm水槽',card)
+  self.assertIn('23L以下',card)
+  self.assertIn('本体が完全に水没',card)
+  self.assertIn('本体と砂の間を2cm以上',card)
+  self.assertNotRegex(card,r'45〜60cm|55L')
+  self.assertIn('data-photo-asin="B00XA2MG8Y"',card)
+  self.assertIn('data-asin="B00XA2MG8Y"',card)
  def test_jsonld_valid(self):
   for p in PAGES:
    for raw in re.findall(r'<script type="application/ld\+json">(.*?)</script>',p.read_text(encoding='utf-8'),re.S):json.loads(raw)
