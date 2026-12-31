@@ -464,14 +464,14 @@
   }
  },
  "food_gex_tortoise_blend_400": {
-  "date": "2026-12-29",
+  "date": "2026-12-31",
   "query": "GEX EXOTERRA RepDeli リクガメブレンドフード 400g",
   "resultCount": 3,
   "outcome": "KEPT_SEARCH_LEGACY_STRONG",
   "reason": "score=4.6",
   "best": {
    "itemName": "GEX EXOTERRA RepDeli リクガメブレンドフード 400g リクガメ本来の食性である草本類が主原料 草食性爬虫類の主食 ポリフェノールたっぷり ",
-   "price": 2037,
+   "price": 2150,
    "shop": "LifeForest"
   }
  },
@@ -1200,9 +1200,9 @@
   }
  },
  "supplement_probiotics": {
-  "date": "2026-12-29",
+  "date": "2026-12-31",
   "query": "ジェックス カメ元気 プロバイオフード 180g",
-  "resultCount": 4,
+  "resultCount": 3,
   "outcome": "KEPT_SEARCH_LEGACY_STRONG",
   "reason": "score=3.6",
   "best": {
@@ -1388,15 +1388,15 @@
   }
  },
  "uvb_led_bar": {
-  "date": "2026-12-29",
+  "date": "2026-12-31",
   "query": "UVB LED ライト バー 爬虫類",
   "resultCount": 7,
   "outcome": "KEPT_SEARCH_LEGACY_AMBIGUOUS",
   "reason": "score=5.6",
   "best": {
-   "itemName": "ANJOJOA 爬虫類 紫外線ライト LED UVA UVB フック式 2025US高い人気 モデル メッシュカバー付き爬虫類飼育ケージに使用 ライト選択 光量",
-   "price": 4858,
-   "shop": "松陰屋 楽天市場店"
+   "itemName": "爬虫類 紫外線ライト LED UVA UVB フック式 2025US高い人気 モデル メッシュカバー付き爬虫類飼育ケージに使用 ライト選択 光量調整 タイマー ",
+   "price": 6380,
+   "shop": "カシキド楽天市場店"
   }
  },
  "uvb_mvb_100": {
