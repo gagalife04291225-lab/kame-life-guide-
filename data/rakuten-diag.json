@@ -452,15 +452,15 @@
   }
  },
  "food_gex_tortoise_balance_400": {
-  "date": "2026-12-29",
+  "date": "2027-01-01",
   "query": "GEX EXOTERRA リクガメの栄養バランスフード 400g",
-  "resultCount": 7,
+  "resultCount": 6,
   "outcome": "KEPT_SEARCH_LEGACY_STRONG",
   "reason": "score=4.2",
   "best": {
-   "itemName": "GEX EXOTERRA リクガメの栄養バランスフード 400g 毎日の健康食 高繊維質フード よく食べる 高嗜好性",
-   "price": 1482,
-   "shop": "kichibei"
+   "itemName": "GEX EXOTERRA リクガメの栄養バランスフード 400g 毎日の健康食 高繊維質フード よく食べる 高嗜好性 送料無料",
+   "price": 2264,
+   "shop": "SooTune"
   }
  },
  "food_gex_tortoise_blend_400": {
@@ -932,9 +932,9 @@
   }
  },
  "media_gex_6090_set": {
-  "date": "2026-11-14",
+  "date": "2027-01-01",
   "query": "GEX メガパワー 6090 交換ろ材セット",
-  "resultCount": 10,
+  "resultCount": 9,
   "outcome": "KEPT_SEARCH_LEGACY_EXACT",
   "reason": "score=4.2",
   "best": {
@@ -1188,26 +1188,26 @@
   "best": null
  },
  "supplement_multivitamin": {
-  "date": "2026-12-10",
+  "date": "2027-01-01",
   "query": "GEX EXOTERRA マルチビタミン 30g",
   "resultCount": 10,
   "outcome": "REFRESHED_STRONG",
   "reason": "maker:GEX,容量一致,series:マルチビタミン",
   "best": {
    "itemName": "エキゾテラ GEX EXOTERRA マルチビタミン 30g PT1860 不足しがちなビタミンやミネラルなど10種類以上を含有したパウダーサプリ",
-   "price": 941,
+   "price": 752,
    "shop": "hanatomori楽天市場店"
   }
  },
  "supplement_probiotics": {
-  "date": "2026-12-31",
+  "date": "2027-01-01",
   "query": "ジェックス カメ元気 プロバイオフード 180g",
   "resultCount": 3,
   "outcome": "KEPT_SEARCH_LEGACY_STRONG",
   "reason": "score=3.6",
   "best": {
    "itemName": "ジェックス カメ元気 プロバイオフード 180g",
-   "price": 3270,
+   "price": 3940,
    "shop": "グラムスキー薬局 2号店"
   }
  },
@@ -1252,15 +1252,15 @@
   }
  },
  "thermometer_analog": {
-  "date": "2026-12-30",
+  "date": "2027-01-01",
   "query": "エキゾテラ アナログ温度計 爬虫類",
   "resultCount": 10,
   "outcome": "KEPT_SEARCH_LEGACY_EXACT",
   "reason": "score=7.7",
   "best": {
-   "itemName": "エキゾテラ GEX EXOTERRA アナログ温度計 PT2465 簡単設置 爬虫類・両生類の温度管理",
-   "price": 978,
-   "shop": "Homey Shop 楽天市場店"
+   "itemName": "アナログ温度計 PT2465 ExoTerra（エキゾテラ） 爬虫類 両生類 温度管理 アナログ 両面テープ 温度計 トカゲ カエル ヘビ カメ",
+   "price": 710,
+   "shop": "ペットと園芸のホムセントックリ"
   }
  },
  "thermometer_aqua": {
