@@ -219,7 +219,7 @@ export const categoryPhotos = {
     "itemCode": "chanet:11140656"
   },
   "kotobuki_leglass_flat_f600s": {
-    "label": "コトブキ レグラスフラット F-600S（浅型）",
+    "label": "コトブキ レグラスフラット F-600S（標準型・高さ36cm）",
     "image": "https://thumbnail.image.rakuten.co.jp/@0_mall/plantstech/cabinet/141/13707-1.jpg?_ex=128x128",
     "link": "https://hb.afl.rakuten.co.jp/hgc/g00ukygn.nhbnnbd9.g00ukygn.nhbnoe51/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fplantstech%2F13707%2F&m=http%3A%2F%2Fm.rakuten.co.jp%2Fplantstech%2Fi%2F10000789%2F&rafcid=wsc_i_is_fa8391ab-300d-4c4c-be83-ca2ddfdc47be",
     "itemCode": "plantstech:10000789"

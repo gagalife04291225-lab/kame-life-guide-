@@ -681,7 +681,7 @@ export const reviewedPhotos = {
     "itemCode": "chanet:10032779"
   },
   "B07DJFGVBY": {
-    "label": "コトブキ レグラスフラット F-600S（浅型水棲ガメ水槽）",
+    "label": "コトブキ レグラスフラット F-600S（標準型・高さ36cm）",
     "productId": null,
     "masterName": null,
     "image": "https://thumbnail.image.rakuten.co.jp/@0_mall/plantstech/cabinet/141/13707-1.jpg?_ex=128x128",
